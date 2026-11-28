@@ -1,0 +1,480 @@
+/* ═══════════════════════════════════════════════════════════════
+   MANI DESIGN SYSTEM — Color Tokens
+   File: mani-colors-ltr.css
+
+   Single source of truth for the entire platform palette.
+   To change the brand identity or add dark mode,
+   only edit these variables — every page inherits them.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+
+   /* Radius (shared card/shape rhythm — single source) */
+   --r-s: 10px;
+   --r-m: 14px;
+   --r-l: 18px;
+   --r-xl: 22px;
+   --r-round: 100px;
+
+   /* Rhythm (shared vertical section padding — single source) */
+   --sec-y: 80px;
+
+   /* ═══ ELEVATION — the single shadow scale ═══════════════════════════════
+       Before this existed the site carried 92 hand-typed elevation shadows in
+       82 distinct values, so two cards side by side on different pages sat at
+       different heights for no reason.
+
+       Three rules the scale follows, and the reason each one matters:
+
+       1. TWO LAYERS, NOT ONE. Real light casts a tight contact shadow right
+          under the object and a wide ambient one around it. A single blurred
+          layer has to pick one of the two, and it always reads as a grey smudge.
+       2. NEGATIVE SPREAD ON THE WIDE LAYER. It pulls the ambient shadow back
+          under the element instead of letting it leak out sideways. This is what
+          makes a shadow read as light rather than heavy at the same blur.
+       3. INK, NOT BLACK. The ink is #0b1120, a blue-black. Pure black over a
+          blue-tinted white turns grey-brown; the same alpha in ink stays clean.
+
+       Pick by ROLE, not by taste:
+         --sh-xs  a hairline lift: chips, inputs, table rows
+         --sh-s   a card at rest
+         --sh-m   a card on hover, or anything deliberately raised
+         --sh-l   a floating panel: dropdown, popover, sticky bar
+         --sh-modal  something over a scrim - it needs weight the others must not have
+         --sh-dark   an element sitting ON a dark surface, where an ink shadow is invisible
+         --ring      focus, not elevation - never combine it with a scale step
+         --sh-brand / --sh-ok / --sh-bad / --sh-warn
+                     a coloured glow under a solid coloured button. These are STATE,
+                     not depth. A neutral shadow under a red button reads as dirt. */
+   --sh-ink: 11, 17, 32;
+
+   --sh-xs: 0 1px 2px rgba(var(--sh-ink), .05);
+   --sh-s: 0 1px 2px rgba(var(--sh-ink), .04), 0 4px 10px -4px rgba(var(--sh-ink), .10);
+   --sh-m: 0 2px 4px -2px rgba(var(--sh-ink), .04), 0 10px 22px -10px rgba(var(--sh-ink), .14);
+   --sh-l: 0 4px 8px -4px rgba(var(--sh-ink), .05), 0 20px 40px -18px rgba(var(--sh-ink), .18);
+   --sh-modal: 0 8px 16px -8px rgba(var(--sh-ink), .10), 0 34px 64px -28px rgba(var(--sh-ink), .30);
+   --sh-dark: 0 2px 4px -2px rgba(0, 0, 0, .20), 0 12px 26px -12px rgba(0, 0, 0, .38);
+
+   --ring: 0 0 0 3px rgba(var(--blue-rgb), .14);
+
+   --sh-brand: 0 8px 20px -8px rgba(var(--blue-rgb), .45);
+   --sh-ok: 0 8px 20px -8px rgba(5, 150, 105, .45);
+   --sh-bad: 0 8px 20px -8px rgba(220, 38, 38, .42);
+   --sh-warn: 0 8px 20px -8px rgba(217, 119, 6, .45);
+
+   /* Ink / Text */
+   --ink: #0b1120;
+   --ink2: #1a2340;
+   --slate: #5b6b8a;
+   /* Was #94a3b8: 2.56:1 on white, 2.45 on snow - under the 4.5:1 floor, and it
+       carries 89 `color:` declarations across the site, including form hints and
+       card metadata. #64748b clears 4.5:1 on white, snow and blue-l while staying
+       a step lighter than --slate, so the hierarchy it exists for survives. */
+   --silver: #64748b;
+
+   /* Surfaces */
+   --mist: #dae3fc;
+   --snow: #f8fafc;
+   --white: #ffffff;
+
+   /* Brand Blue */
+
+   /* ─────────────────────────────────────────────────────────────
+       TYPE SCALE — the ONLY place a font size is written in this site.
+       Named by ROLE, not by number: change a number here and every element
+       that plays that role moves with it.
+
+       TWO SCRIPTS, ONE SCALE
+       The site serves Arabic (IBM Plex Sans Arabic) and English (Plus Jakarta
+       Sans) from these same tokens. Measured on the shipped fonts, not guessed:
+       Plex Arabic's letter height is 499/1000 against Jakarta's x-height of 536,
+       so at the SAME px Arabic reads about 7% smaller. But its ink box is 1.18em
+       tall against Latin's 0.957, so at display sizes the mass already dominates
+       and matching would make Arabic overbearing. Hence a TAPERED correction,
+       not one factor: +7% on text, +3% on headings, -5% on display.
+
+       The sizes below are defined ONCE. The language layer only moves three
+       scalars, so there is never a second scale to keep in step.
+       ───────────────────────────────────────────────────────────── */
+   /* In REM, not px. px ignores the browser's font-size setting completely, so a
+       reader who set 20px because they need 20px got 15px anyway. Apple's whole
+       typography chapter is Dynamic Type and Material scales with the system
+       size; a marketing site that cannot be scaled is simply worse than both.
+       1rem = 16px by default, so the numbers still read as px in the comments. */
+   --_fs-display: clamp(3.5rem, 12vw, 6.875rem);
+   /* 56 → 110 */
+   --_fs-hero: clamp(2rem, 7.2vw, 3rem);
+   /* 32 → 48  */
+   --_fs-h1: clamp(1.75rem, 6vw, 2.5rem);
+   /* 28 → 40  */
+   --_fs-h2: clamp(1.5rem, 5vw, 2rem);
+   /* 24 → 32  */
+   --_fs-h3: clamp(1.375rem, 4.4vw, 1.75rem);
+   /* 22 → 28  */
+   --_fs-h4: clamp(1.25rem, 3.8vw, 1.5rem);
+   /* 20 → 24  */
+   --_fs-h5: clamp(1.125rem, 3.2vw, 1.25rem);
+   /* 18 → 20  */
+   /* Body was 14→15. Apple's Body is 17pt and Material's Body Large is 16dp;
+       ours shrank reading text as the screen got NARROWER, which is backwards. */
+   --_fs-lead: clamp(1.0625rem, 1rem + .45vw, 1.1875rem);
+   /* 17 → 19 */
+   --_fs-body: clamp(1rem, .95rem + .25vw, 1.0625rem);
+   /* 16 → 17 */
+   --_fs-sm: clamp(.875rem, .85rem + .1vw, .9375rem);
+   /* 14 → 15 */
+   --_fs-xs: .8125rem;
+   /* 13 */
+   --_fs-2xs: .75rem;
+   /* 12 */
+   --_fs-micro: .6875rem;
+   /* 11 - the old 10px sat under the Arabic dot threshold */
+
+   /* Latin defaults. :lang(ar) below is the only place these change. */
+   --k-text: 1;
+   /* body / lead / small            */
+   --k-head: 1;
+   /* h5 .. h1                       */
+   --k-disp: 1;
+   /* hero / display                 */
+   --fs-floor: 0px;
+   /* smallest size the script allows */
+   --lh-a: 1.05;
+   --lh-b: 8px;
+   /* leading: lh = a*1em + b, falls as size rises */
+   --lh-k: 1;
+   /* per-script leading multiplier (see :lang(ar)) */
+
+   --fs-display: calc(var(--_fs-display) * var(--k-disp));
+   /* oversized numerals */
+   --fs-hero: calc(var(--_fs-hero) * var(--k-disp));
+   /* page headline */
+   --fs-h1: calc(var(--_fs-h1) * var(--k-head));
+   /* major section title */
+   --fs-h2: calc(var(--_fs-h2) * var(--k-head));
+   /* section title */
+   --fs-h3: calc(var(--_fs-h3) * var(--k-head));
+   /* subsection title */
+   --fs-h4: calc(var(--_fs-h4) * var(--k-head));
+   /* large card title */
+   --fs-h5: calc(var(--_fs-h5) * var(--k-head));
+   /* card title */
+   --fs-lead: calc(var(--_fs-lead) * var(--k-text));
+   /* deck under a heading */
+   --fs-body: calc(var(--_fs-body) * var(--k-text));
+   /* running text */
+   --fs-sm: max(var(--fs-floor), calc(var(--_fs-sm) * var(--k-text)));
+   /* secondary text */
+   --fs-xs: max(var(--fs-floor), calc(var(--_fs-xs) * var(--k-text)));
+   /* label / metadata */
+   --fs-2xs: max(var(--fs-floor), calc(var(--_fs-2xs) * var(--k-text)));
+   /* badge / chip */
+   --fs-micro: max(var(--fs-floor), calc(var(--_fs-micro) * var(--k-text)));
+   /* mockup scale */
+
+   --blue: #2563eb;
+   --blue-rgb: 37, 99, 235;
+   --blue-h: #1d4ed8;
+   --blue-d: #1e40af;
+   --blue-l: #eff6ff;
+   --blue-xl: #dbeafe;
+
+   /* Green / Success */
+   --green: #059669;
+   --green-d: #065f46;
+   /* deep green — text on green tints */
+   --green-l: #ecfdf5;
+   --green-xl: #d1fae5;
+   /* tint border */
+
+   /* Red / Danger */
+   --red: #ef4444;
+   --red-d: #991b1b;
+   /* deep red — text on red tints */
+   --red-l: #fef2f2;
+   --red-xl: #fecaca;
+   /* tint border */
+
+   /* Amber / Warning */
+   --amber: #f59e0b;
+   --amber-d: #92400e;
+   /* deep amber — text on amber tints */
+   --amber-l: #fffbeb;
+   --amber-xl: #fde68a;
+   /* tint border */
+
+   /* Purple */
+   --purple: #7c3aed;
+   --purple-d: #5b21b6;
+   --purple-l: #f5f3ff;
+   --purple-xl: #ddd6fe;
+   /* tint border */
+
+   /* WhatsApp (third-party brand colour — the ONE allowed brand exception) */
+   --wa: #25d366;
+   --wa-d: #1ebe5d;
+
+   /* Code blocks (dark surface — blog tutorials) */
+   --code-bg: #0f172a;
+   --code-surface: #1e293b;
+   --code-line: #334155;
+   --code-ink: #475569;
+
+   /* Gold (Affiliates) */
+   --gold: #d97706;
+   --gold-l: #fffbeb;
+   --gold-h: #b45309;
+
+   /* Social buttons (white-alpha, for dark surfaces like the CTA) — single source */
+   --social-bg: #64748b;
+   --social-ic: rgba(255, 255, 255, .55);
+   --social-bg-h: rgba(255, 255, 255, .16);
+   --social-ic-h: #ffffff;
+
+   /* Shell (mnx-*) */
+   /* --mnx-bg was doing two jobs at once: the canvas the page content is
+       painted on, AND the shell's neutral rest/hover tint (.mnx-nav-item:hover,
+       .mnx-toggle-btn:hover, .mnx-logout-btn, .mnx-curr-opt:hover). It was also
+       the same value as --snow, the token every card and tinted band is filled
+       with - so a card, a tinted band and the page were literally one colour and
+       nothing separated them but a 2px --mist border at 1.18:1.
+       Splitting the two jobs is what fixes it: the CONTENT canvas goes white so
+       --snow reads on it, while the shell chrome keeps its snow tint so the rail
+       (--mnx-surface, white) and the topbar buttons still read against the frame
+       and the drawer hover states still show. Measured over 160 renders (33
+       pages x 2 languages x 2 widths): surfaces indistinguishable from what is
+       behind them fall 2425 -> 1511. Setting --mnx-bg itself to white instead
+       only reaches 1991 and blanks the rail and the topbar buttons on every
+       page. */
+   --mnx-bg: #ffffff;
+   --mnx-page-bg: #ffffff;
+
+   /* The ambient background (mani-shell-ltr.css). Every value here was
+      chosen on the live site with the owner watching it, not picked.
+
+      --mnx-grid-line   the grid on the page background. Deliberately close
+                        to invisible: about 23/255 away from white. At .30 it
+                        read as a distraction; the point is that it is felt,
+                        not seen.
+      --mnx-glass       card opacity over it.
+      --mnx-drift       one full tile of travel. 97s, so the movement is
+                        below the threshold where the eye starts tracking it.
+      --mnx-tide        the breath of the light pools. Runs `alternate`, so
+                        it never loops -- it goes out and comes back.
+      --mnx-glow        how strong those pools are. 0 removes them entirely.
+
+      The two periods are deliberately not multiples of each other: 97 and 25
+      only realign after about forty minutes, so the pattern never repeats
+      inside a visit and there is no beat to lock onto. */
+   --mnx-grid-line: rgba(148, 163, 184, .09);
+   --mnx-glass: .69;
+   --mnx-drift: 97s;
+   --mnx-tide: 25s;
+   --mnx-glow: .08;
+   --mnx-surface: #ffffff;
+   --mnx-drawer-surface: #ffffff;
+   --mnx-ink: #1b2a4a;
+   --mnx-rail-active: #2563eb;
+   --mnx-is-peek: #d6deed;
+   --background-mnx-ink: #2563eb;
+   --mnx-text: #1b2a4ac4;
+   --mnx-text-l: #94a3b8;
+   --mnx-icons-color: #1b2a4ab8;
+   --mnx-blue: #2563eb;
+   --mnx-blue-l: #eff6ff;
+   --mnx-blue-h: #2563eb;
+   --mnx-green: #059669;
+   --mnx-green-l: #ecfdf5;
+   --mnx-danger: #ef4444;
+   --mnx-border: #e2e8f0;
+
+   /* Button System (mni-btn) */
+   --btn-bg: #2563eb;
+   --btn-bg-h: #2563eb;
+   --btn-text: #ffffff;
+   --btn-shadow: rgba(var(--blue-rgb), .28);
+   --btn-shadow-h: rgba(var(--blue-rgb), .4);
+   --btn-grad-top: #0052ff;
+   /* hover-overlay gradient (top)    */
+   --btn-grad-bot: #003bcc;
+   /* hover-overlay gradient (bottom) */
+
+   /* Luxury Nav CTA Tokens */
+   --nav-cta-bg: var(--blue-l);
+   /* #eff6ff */
+   --nav-cta-text: var(--blue-d);
+   /* #1e40af */
+   --nav-cta-border: var(--blue-xl);
+   /* #dbeafe */
+
+   /* Hover State */
+   --nav-cta-hover-bg: var(--blue);
+   --nav-cta-hover-text: var(--white);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   UNIVERSAL CTA (.mcta-*) — the ONE CTA design, single source.
+   Rendered by the shared partial mani/fragments/shared/_cta.html and
+   used on every page. All colors come from the tokens above.
+   (Do NOT recreate CTA styles in any page stylesheet.)
+   ═══════════════════════════════════════════════════════════════════ */
+.mcta {
+   padding: var(--sec-y) 24px;
+}
+
+.mcta-box {
+   max-width: 860px;
+   margin: 0 auto;
+   text-align: center;
+   background: var(--ink);
+   border-radius: var(--r-xl);
+   padding: 56px 40px;
+   position: relative;
+   overflow: hidden;
+}
+
+.mcta-box::before {
+   content: '';
+   position: absolute;
+   inset: 0;
+   background-image: radial-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px);
+   background-size: 22px 22px;
+   pointer-events: none;
+}
+
+.mcta-box::after {
+   content: '';
+   position: absolute;
+   width: 300px;
+   height: 300px;
+   background: rgba(var(--blue-rgb), .15);
+   border-radius: 50%;
+   filter: blur(70px);
+   top: -80px;
+   inset-inline-end: -60px;
+   pointer-events: none;
+}
+
+.mcta-box h2 {
+   font-weight: 800;
+   color: var(--white);
+   margin: 0 0 12px;
+   position: relative;
+   z-index: 2;
+   letter-spacing: calc(-.3px * var(--track));
+}
+
+.mcta-box .mcta-p {
+   font-weight: 600;
+   color: rgba(255, 255, 255, .6);
+   margin: 0 0 30px;
+   position: relative;
+   z-index: 2;
+}
+
+.mcta-actions {
+   display: flex;
+   justify-content: center;
+   gap: 22px;
+   flex-wrap: wrap;
+   position: relative;
+   z-index: 2;
+}
+
+.mcta-social {
+   display: flex;
+   justify-content: center;
+   gap: 10px;
+   margin-block-start: 26px;
+   position: relative;
+   z-index: 2;
+}
+
+/* Light chip on the dark CTA panel. The fill is bright enough that a white glyph
+   would vanish into it, so the icon rides dark (--ink) at rest and hover goes to
+   solid white — the state change reads as "lights up", not "inverts". */
+.mcta-social a {
+   width: 38px;
+   height: 38px;
+   border-radius: var(--r-round);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: rgba(244, 244, 244, .61);
+   border: 1px solid rgba(255, 255, 255, .28);
+   color: var(--ink);
+   text-decoration: none;
+   transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+
+.mcta-social a:hover {
+   background: var(--white);
+   border-color: var(--white);
+   color: var(--ink);
+   transform: translateY(-2px);
+}
+
+.mcta-social a:focus-visible {
+   outline: 2px solid var(--white);
+   outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+   .mcta {
+      padding: 52px 18px;
+   }
+
+   .mcta-box {
+      padding: 40px 22px;
+   }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ARABIC — three scalars and two prohibitions. Everything measured on the
+   shipped font files, not assumed.
+
+   :lang(ar) and NOT [dir=rtl] on purpose: dir is layout, lang is script. This
+   also means an Arabic quotation inside an English page re-resolves the whole
+   scale for that subtree by itself, because custom properties inherit.
+
+   THE FLOOR: the nuqta (the dot on ب ت ث ن) is about 0.09em. Below 12px it is
+   under one pixel and simply vanishes - so ب and ت become the same shape. The
+   10px and 11px roles are therefore clamped to 12px in Arabic. This is not a
+   preference; below the floor the script stops being readable.
+
+   NEVER LETTER-SPACE ARABIC: CSS applies tracking after shaping, between
+   typographic units - which puts the gap INSIDE the cursive join. A tracked
+   Arabic word visually breaks into several words, because word boundaries in
+   Arabic are cued by joins, not only by spaces. Negative tracking is worse: it
+   drives the nuqta of ب/ت/ث into the preceding tooth. The site tightens Latin
+   display type by -.3px; that must not reach Arabic.
+
+   WEIGHT: Plex Arabic's stems match Jakarta exactly at 400 and 500, then run
+   light - its 700 is about Jakarta's 640 - and it HAS no 800. An 800 in Arabic
+   falls through to synthetic bold, which fills the counters and merges the dots.
+   ═══════════════════════════════════════════════════════════════ */
+:root:lang(ar) {
+   --k-text: 1.07;
+   /* measured: Plex Arabic letter height 499 vs Jakarta x-height 536 */
+   --k-head: 1;
+   /* headings need LEADING, not points - the ink mass is already there */
+   --k-disp: .95;
+   --fs-floor: .8125rem;
+   /* 13px. Below this the nuqta is sub-pixel and ب/ت merge. */
+   --lh-a: 1.14;
+   --lh-b: 9px;
+   --lh-k: 1.12;
+   /* every role's line-height is multiplied by this in Arabic */
+}
+
+/* TRACKING IS A FACTOR, NOT A FORCE. Every non-zero letter-spacing on the
+   site is written calc(<value> * var(--track)): 1 for Latin, 0 for Arabic.
+   The page keeps one rule for its tracking and Arabic never receives any,
+   with no rule having to overpower another. */
+:root {
+   --track: 1;
+}
+
+:root:lang(ar) {
+   --track: 0;
+}

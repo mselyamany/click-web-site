@@ -1,0 +1,411 @@
+/* ═══════════════════════════════════════════════════════════════
+   INDUSTRIES — mani-industries-ltr.css
+   Markup: templates/mani/fragments/shared/_industries.html
+
+   One question, "What do you run?", and one answer at a time: the
+   visitor picks a sector from the chips, and beside them (under them on
+   a phone) the sector's problem, the question its owners ask us first
+   as a short exchange, the apps it runs and the way to its own page.
+   Quiet like the home page; the exchange is the one bold thing.
+   Logical properties only: one file for both directions.
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-ind {
+    --patch-blue: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2211%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23bfdbfe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-green: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2224%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23a7f3d0%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-amber: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2237%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fde68a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-violet: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2250%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23ddd6fe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-rose: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2263%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fecdd3%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --ind-line: var(--mist);
+    color: var(--ink2);
+    background: var(--white);
+}
+
+.ind-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ── The question ─────────────────────────────────────────────── */
+.ind-hero {
+    position: relative;
+    padding: 84px 0 40px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.ind-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(148, 163, 184, .10) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .10) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000 0, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 0, #000 0, transparent 70%);
+}
+
+.ind-hero > * {
+    position: relative;
+}
+
+.ind-q {
+    margin: 0 0 22px;
+    font-size: clamp(42px, 6.4vw, 80px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.ind-q span {
+    padding: 0 .22em .04em;
+    background: var(--brush-blue) no-repeat 50% 90% / 100% 42%;
+}
+
+.ind-sub {
+    max-width: 34em;
+    margin: 0 auto;
+    font-size: var(--fs-h5);
+    line-height: 1.75;
+    color: var(--ink2);
+    text-wrap: pretty;
+}
+
+/* ── The picker ───────────────────────────────────────────────── */
+.ind-pick-sec {
+    padding: 24px 0 var(--sec-y);
+}
+
+.ind-pick {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.ind-chips {
+    display: grid;
+    gap: 22px;
+}
+
+.ind-group-t {
+    margin: 0 0 10px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--silver);
+}
+
+.ind-group-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ind-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--ind-line);
+    border-radius: var(--r-round);
+    background: var(--white);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink2);
+    text-decoration: none;
+    transition: border-color .15s, background-color .15s, color .15s;
+}
+
+.ind-chip i {
+    font-size: var(--fs-xs);
+    color: var(--silver);
+    transition: color .15s;
+}
+
+.ind-chip:hover {
+    border-color: var(--blue-xl);
+    background: var(--blue-l);
+}
+
+.ind-chip.is-on {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: var(--white);
+}
+
+.ind-chip.is-on i {
+    color: var(--white);
+}
+
+.ind-chip:focus-visible,
+.ind-app:focus-visible,
+.ind-more:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+/* The answer. Sticky beside the chips on a wide screen. */
+.ind-panels {
+    display: grid;
+    gap: 24px;
+}
+
+.pg-ind.is-live .ind-panels {
+    position: sticky;
+    top: 96px;
+}
+
+.ind-panel {
+    padding: 32px;
+    border: 1px solid var(--ind-line);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    box-shadow: var(--sh-s);
+    scroll-margin-top: 96px;
+}
+
+.ind-panel[hidden] {
+    display: none;
+}
+
+.pg-ind.is-live .ind-panel {
+    animation: ind-in .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes ind-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.ind-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.ind-panel-ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-m);
+    background: var(--blue-l);
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.ind-panel h2 {
+    margin: 0;
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+}
+
+.ind-pain {
+    margin: 0 0 24px;
+    font-size: var(--fs-body);
+    line-height: 1.75;
+    color: var(--slate);
+}
+
+/* The exchange: their question on one side, our answer on the other,
+   the way it would read in a chat. */
+.ind-talk {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.ind-msg {
+    max-width: 88%;
+    margin: 0;
+    padding: 14px 18px;
+    font-size: var(--fs-body);
+    line-height: 1.75;
+}
+
+.ind-msg--them {
+    justify-self: start;
+    border-radius: 18px 18px 18px 4px;
+    background: var(--snow);
+    border: 1px solid var(--ind-line);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.ind-msg--us {
+    justify-self: end;
+    border-radius: 18px 18px 4px 18px;
+    background: var(--blue-l);
+    border: 1px solid var(--blue-xl);
+    color: var(--ink2);
+}
+
+[dir="rtl"] .ind-msg--them {
+    border-radius: 18px 18px 4px 18px;
+}
+
+[dir="rtl"] .ind-msg--us {
+    border-radius: 18px 18px 18px 4px;
+}
+
+.ind-msg--us b {
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.ind-apps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.ind-apps-t {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--silver);
+    margin-inline-end: 4px;
+}
+
+.ind-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: var(--r-round);
+    background: var(--snow);
+    border: 1px solid var(--ind-line);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--ink2);
+    text-decoration: none;
+}
+
+.ind-app:hover {
+    color: var(--blue);
+    border-color: var(--blue-xl);
+}
+
+.ind-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ── Made to fit ──────────────────────────────────────────────── */
+.ind-fit-sec {
+    padding: var(--sec-y) 0;
+    background: var(--snow);
+}
+
+.ind-fit {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--ind-line);
+    border-radius: var(--r-xl);
+    background: var(--ind-line);
+    overflow: hidden;
+}
+
+.ind-fit li {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    background: var(--white);
+}
+
+.ind-fit-n {
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--blue);
+    margin-bottom: 18px;
+}
+
+.ind-fit h3 {
+    margin: 0 0 8px;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.ind-fit p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--slate);
+}
+
+.ind-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.ind-more i {
+    font-size: var(--fs-xs);
+}
+
+/* ── Smaller screens ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .ind-pick {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .pg-ind.is-live .ind-panels {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .ind-mx {
+        padding: 0 16px;
+    }
+
+    .ind-hero {
+        padding: 56px 0 28px;
+    }
+
+    .ind-panel {
+        padding: 22px 18px;
+    }
+
+    .ind-msg {
+        max-width: 94%;
+    }
+
+    .ind-fit {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pg-ind.is-live .ind-panel {
+        animation: none;
+    }
+
+    .ind-chip,
+    .ind-chip i {
+        transition: none;
+    }
+}

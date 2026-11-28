@@ -1,0 +1,879 @@
+/* ============================================================
+   HOW / WHY PAGE
+   Namespace: frag-hom / hom-*
+   File: mani-how-ltr.css
+   ============================================================ */
+
+.frag-hom {
+    --tr: .22s ease;
+
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+:where(.frag-hom) a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.hom-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    letter-spacing: calc(.2em * var(--track));
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    background: var(--blue-l);
+    border: 1px solid var(--blue-xl);
+    border-radius: 100px;
+}
+
+.hom-title {
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: calc(-.5px * var(--track));
+    line-height: var(--lh-head, 1.2);
+    margin: 0 0 16px;
+}
+
+.hom-sub {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* ── HERO ── */
+.hom-hero {
+    padding: 96px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+}
+
+.hom-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+.hom-hero::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(var(--blue-rgb), .2) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+.hom-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.hom-hero h1 {
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: calc(-2.5px * var(--track));
+    line-height: var(--lh-head, 1.06);
+    margin: 0 0 22px;
+}
+
+.hom-hero h1 em {
+    font-style: normal;
+}
+
+.hom-hero-sub {
+    font-weight: 600;
+    color: rgba(255, 255, 255, .5);
+    line-height: 1.75;
+    max-width: 580px;
+    margin: 0 auto 40px;
+}
+
+.hom-trust {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .4);
+}
+
+.hom-trust-ck {
+    color: var(--green);
+    margin-inline-end: 5px;
+}
+
+/* ── STATS ── */
+.hom-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--mist);
+    border-bottom: 1px solid var(--mist);
+}
+
+.hom-stat {
+    padding: 32px 16px;
+    text-align: center;
+    background: var(--white);
+    transition: var(--tr);
+}
+
+.hom-stat:hover {
+    background: var(--blue-l);
+}
+
+.hom-stat-val {
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: calc(-1.5px * var(--track));
+    line-height: 1;
+}
+
+.hom-stat-lbl {
+    font-weight: 600;
+    color: var(--silver);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: calc(.1em * var(--track));
+}
+
+/* ── VIDEO (inline) ── */
+.hom-video-wrap {
+    padding: var(--sec-y) 24px;
+    text-align: center;
+    background: var(--snow);
+}
+
+.hom-video-inner {
+    max-width: 840px;
+    margin: 0 auto;
+}
+
+.hom-video-frame {
+    margin-top: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--mist);
+    box-shadow: var(--sh-modal);
+    position: relative;
+    aspect-ratio: 16/9;
+    background: var(--ink);
+}
+
+.hom-video-poster {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hom-video-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hom-play-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.hom-video-poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 17, 32, .55);
+    z-index: 1;
+    transition: .3s;
+}
+
+.hom-video-poster:hover::after {
+    background: rgba(11, 17, 32, .4);
+}
+
+.hom-play-circle {
+    width: 72px;
+    height: 72px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition: var(--tr);
+    animation: hom-pulse-ring 2.5s ease-in-out infinite;
+}
+
+@keyframes hom-pulse-ring {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(var(--blue-rgb), .4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 18px rgba(var(--blue-rgb), 0);
+    }
+}
+
+.hom-video-poster:hover .hom-play-circle {
+    transform: scale(1.12);
+}
+
+.hom-play-label {
+    font-weight: 800;
+    color: var(--white);
+    opacity: .7;
+    letter-spacing: calc(.15em * var(--track));
+    text-transform: uppercase;
+}
+
+.hom-video-frame iframe {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    border: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ARGUMENT (.arg-*) - the four reasons to move.
+
+   REPLACED A TWO-COLUMN "OLD vs NEW" GRID. That device puts eight cards on the
+   page to make four points, and it asks the reader to hold a pair in their head
+   to get one idea. Here each reason is ONE card that carries its own contrast:
+   what it replaces sits above the claim, in smaller, quieter type, so the
+   comparison is read in a single line instead of across a gutter.
+
+   The numbers are real structure - four reasons, weighed in order - so they earn
+   the numbering. Written as <ol> for the same reason.
+
+   Logical properties throughout -> RTL-safe with no overrides.
+   ══════════════════════════════════════════════════════════════ */
+
+.arg-wrap {
+    padding: var(--sec-y) 24px;
+}
+
+.arg-head {
+    max-width: 1100px;
+    margin: 0 auto 44px;
+    text-align: start;
+}
+
+/* The head reads from the start edge, so its paragraph does too. `.hom-sub`
+   is centred by `margin: 0 auto` for the centred heads elsewhere on the page;
+   left that way here it floated in the middle under a start-aligned title. */
+.arg-head .hom-sub {
+    max-width: 62ch;
+    margin-inline: 0;
+}
+
+.arg-grid {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 1100px;
+    display: grid;
+    /* TWO, NOT auto-fit. There are exactly four arguments and there always will
+       be: auto-fit gave three across at this width and left the fourth stranded
+       alone on its own row, which reads as a card someone forgot to delete. */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.arg-card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 30px 28px;
+    transition: border-color .25s cubic-bezier(.22, 1, .36, 1),
+                box-shadow .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.arg-card:hover {
+    border-color: var(--blue-xl);
+    box-shadow: var(--sh-m);
+}
+
+/* Pinned to the corner rather than sitting in the flow: it is an index, not a
+   heading, and it must never push the claim off its own baseline. */
+.arg-num {
+    position: absolute;
+    inset-block-start: 26px;
+    inset-inline-end: 26px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: calc(.06em * var(--track));
+    color: var(--blue-xl);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+/* WHAT IT REPLACES. Quiet on purpose - it is the setup, not the point, and a
+   reader who already agrees should be able to skip it in one glance. */
+.arg-was {
+    /* Clears the corner index, on whichever side the language puts it. */
+    margin: 0 0 10px;
+    margin-inline-end: 52px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--silver);
+}
+
+.arg-was span {
+    font-weight: 800;
+    color: var(--slate);
+}
+
+.arg-claim {
+    margin: 0 0 12px;
+    font-weight: 800;
+    line-height: var(--lh-head, 1.4);
+    letter-spacing: calc(-.2px * var(--track));
+    color: var(--ink);
+    text-wrap: balance;
+}
+
+.arg-how {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.85;
+    color: var(--slate);
+}
+
+/* THE PROOF. Named things the reader can go and check - never adjectives. */
+.arg-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0 0;
+    padding: 0;
+}
+
+.arg-chips li {
+    font-weight: 700;
+    color: var(--ink2);
+    background: var(--snow);
+    border: 1.5px solid var(--mist);
+    border-radius: var(--r-round);
+    padding: 5px 12px;
+}
+
+/* The exit line. Given its own rule and its own colour because it is the one
+   claim that costs us something to make, and that is exactly why it persuades. */
+.arg-exit {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    max-width: 1100px;
+    margin: 22px auto 0;
+    padding: 18px 22px;
+    background: var(--blue-l);
+    border: 1.5px solid var(--blue-xl);
+    border-radius: var(--r-l);
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--blue-d);
+    text-align: start;
+}
+
+.arg-exit i {
+    color: var(--blue);
+    margin-block-start: 5px;
+    flex: none;
+}
+
+.arg-more {
+    max-width: 1100px;
+    margin: 28px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+}
+
+/* Secondary route out. NOT .mni-btn--text: the button base sets `color: white`
+   with !important, which no modifier can undo, so every "text button" on a light
+   ground renders as an unreadable slab. A link is a link. */
+.arg-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+    border-block-end: 2px solid transparent;
+    transition: border-color .15s ease;
+}
+
+.arg-link:hover {
+    border-block-end-color: var(--blue-xl);
+}
+
+@media (max-width: 860px) {
+    .arg-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .arg-card {
+        padding: 26px 20px;
+    }
+
+    .arg-num {
+        inset-block-start: 22px;
+        inset-inline-end: 20px;
+    }
+}
+
+.hom-mobile-wrap {
+    padding: var(--sec-y) 24px;
+    border-bottom: 1px solid var(--mist);
+}
+
+.hom-mobile-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.hom-mobile-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hom-mobile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.hom-mobile-badge-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--blue-l);
+    border: 1px solid var(--blue-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+.hom-mobile-img {
+    display: flex;
+    justify-content: center;
+}
+
+.hom-mobile-img img {
+    width: 60%;
+    border-radius: 24px;
+    border: 1px solid var(--mist);
+}
+
+.hom-mobile-em {
+    font-style: normal;
+    color: var(--blue);
+}
+
+.hom-mobile-p {
+    max-width: 100%;
+    margin: 0 0 28px;
+    font-weight: 600;
+    color: var(--ink2);
+    line-height: 1.75;
+}
+
+@media (max-width: 600px) {
+    .hom-mobile-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hom-mobile-wrap {
+        padding: 64px 20px;
+    }
+
+    .hom-mobile-txt {
+        text-align: center;
+    }
+
+    .hom-mobile-badges {
+        align-items: center;
+    }
+
+    .hom-mobile-img img {
+        width: 80%;
+    }
+}
+
+/* ── MODULES ── */
+.hom-modules-wrap {
+    padding: var(--sec-y) 24px;
+    border-bottom: 1px solid var(--mist);
+    background: var(--snow);
+}
+
+.hom-mods-head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.hom-mod-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.hom-mod-item {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 28px 16px;
+    text-align: center;
+    transition: .25s cubic-bezier(.22, 1, .36, 1);
+    cursor: default;
+}
+
+.hom-mod-item:hover {
+    border-color: var(--blue-xl);
+    box-shadow: var(--sh-m);
+    transform: translateY(-4px);
+}
+
+.hom-mod-item img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    margin: 0 auto 14px;
+    display: block;
+    transition: .25s;
+}
+
+.hom-mod-item:hover img {
+    transform: scale(1.08);
+}
+
+.hom-mod-item h3 {
+    color: var(--ink2);
+    margin: 0;
+    line-height: var(--lh-head, 1.4);
+}
+
+.hom-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 1100px;
+    margin: 28px auto 0;
+    justify-content: center;
+}
+
+.hom-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    font-weight: 700;
+    color: var(--ink2);
+    transition: var(--tr);
+}
+
+.hom-chip:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-l);
+}
+
+.hom-chip i {
+    color: var(--green);
+}
+
+/* ── CLIENTS ── */
+.hom-clients-wrap {
+    padding: 80px 0 72px;
+    overflow: hidden;
+}
+
+.hom-clients-head {
+    text-align: center;
+    padding: 0 24px;
+    margin-bottom: 48px;
+}
+
+.hom-clients-cta {
+    text-align: center;
+    margin-top: 44px;
+    padding: 0 24px;
+}
+
+/* ── COMPARE ── */
+.hom-cmp-wrap {
+    padding: var(--sec-y) 24px;
+}
+
+.hom-cmp-head {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.hom-cmp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.hom-cmp-card {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: .28s cubic-bezier(.22, 1, .36, 1);
+}
+
+.hom-cmp-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.hom-cmp-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hom-cmp-icon--blue {
+    background: var(--blue-l);
+    color: var(--blue-d);
+}
+
+.hom-cmp-icon--green {
+    background: var(--green-l);
+    color: var(--green);
+}
+
+.hom-cmp-icon--amber {
+    background: var(--amber-l);
+    color: var(--amber-d);
+}
+
+.hom-cmp-icon--purple {
+    background: var(--purple-l);
+    color: var(--purple);
+}
+
+.hom-cmp-icon--red {
+    background: var(--red-l);
+    color: var(--red);
+}
+
+.hom-cmp-card-name {
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: calc(-.2px * var(--track));
+}
+
+.hom-cmp-versus {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.hom-cmp-side {
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.hom-cmp-side--other {
+    background: var(--snow);
+}
+
+.hom-cmp-side--us {
+    background: var(--green-l);
+}
+
+.hom-cmp-side-label {
+    font-weight: 700;
+    letter-spacing: calc(.1em * var(--track));
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.hom-cmp-side--other .hom-cmp-side-label {
+    color: var(--silver);
+}
+
+.hom-cmp-side--us .hom-cmp-side-label {
+    color: var(--green);
+}
+
+.hom-cmp-side-text {
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.hom-cmp-side--other .hom-cmp-side-text {
+    color: var(--red-d);
+}
+
+.hom-cmp-side--us .hom-cmp-side-text {
+    color: var(--green-d);
+}
+
+/* Compare CTA */
+.hom-cmp-cta {
+    max-width: 960px;
+    margin: 40px auto 0;
+    padding: 28px 32px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.hom-cmp-cta-text {
+    font-weight: 600;
+    color: var(--ink2);
+    margin: 0;
+    line-height: 1.6;
+    text-align: start;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+    .hom-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hom-mod-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hom-hero {
+        padding: 72px 20px 60px;
+    }
+
+    .hom-hero h1 {
+        letter-spacing: calc(-1.5px * var(--track));
+    }
+
+    .hom-cmp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hom-mod-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .arg-wrap,
+    .hom-cmp-wrap,
+    .hom-video-wrap,
+    .hom-modules-wrap {
+        padding: 64px 20px;
+    }
+
+    .hom-clients-wrap {
+        padding: 64px 0 56px;
+    }
+
+    .hom-cmp-versus {
+        grid-template-columns: 1fr;
+    }
+
+    .hom-cmp-cta {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hom-video-frame {
+        border-radius: 14px;
+    }
+}
+/* ═══════════════════════════════════════════════════════════════
+   FROM THE TEMPLATE
+   These were style="" attributes in fragments/{en,ar}/. Each is a class
+   on the same element now, written after the element's own class so it
+   still wins where the attribute did.
+   ═══════════════════════════════════════════════════════════════ */
+
+.frag-hom .hom-ico-gap {
+    margin-inline-start: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RIGHT TO LEFT
+   The logical properties above mirror this page for Arabic by
+   themselves. What follows is what the Arabic page does differently
+   on purpose, not by mirroring.
+   ═══════════════════════════════════════════════════════════════ */
+
+[dir="rtl"] .hom-label {
+    font-weight: 600;
+}
+
+/* Cards rise into place as they scroll in; the script switches the class. */
+.frag-hom .is-pending {
+    opacity: 0;
+}
+
+.frag-hom .is-revealed {
+    animation: mni-rise .5s cubic-bezier(.22, 1, .36, 1) both;
+}

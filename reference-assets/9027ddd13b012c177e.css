@@ -1,0 +1,622 @@
+/* ═══════════════════════════════════════════════════════════════
+   WHAT IS MANAGELY — mani-what-is-managely-ltr.css
+   Markup: templates/mani/fragments/shared/_what_is.html
+
+   The page answers its own question in the first sentence, then draws
+   the whole system once (.wim-map): what the team uses on top, the one
+   company data in the middle band, what carries and prepares it below.
+   That map is the one bold thing on the page; the rest stays quiet and
+   uses the site's section head (.mni-word / .mni-say) like the home page.
+
+   One file for both directions: logical properties only.
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-wim {
+    --patch-blue: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2211%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23bfdbfe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-green: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2224%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23a7f3d0%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-amber: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2237%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fde68a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-violet: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2250%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23ddd6fe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-rose: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2263%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fecdd3%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --wim-line: var(--mist);
+    color: var(--ink2);
+    background: var(--white);
+}
+
+.wim-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.wim-mx--narrow {
+    max-width: 820px;
+}
+
+/* ── Hero: the question, and the answer in one sentence ───────── */
+.wim-hero {
+    position: relative;
+    padding: 84px 0 56px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.wim-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(148, 163, 184, .10) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .10) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000 0, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 0, #000 0, transparent 70%);
+}
+
+.wim-hero > * {
+    position: relative;
+}
+
+.wim-q {
+    margin: 0 0 26px;
+    /* The question is the page: it stands a step above every section word. */
+    font-size: clamp(42px, 6.4vw, 80px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.wim-q span {
+    padding: 0 .22em .04em;
+    background: var(--brush-blue) no-repeat 50% 90% / 100% 42%;
+}
+
+.wim-a {
+    max-width: 34em;
+    margin: 0 auto;
+    font-size: var(--fs-h5);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--ink2);
+    text-wrap: pretty;
+}
+
+.wim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.wim-note {
+    margin: 18px 0 0;
+    font-size: var(--fs-sm);
+    color: var(--silver);
+}
+
+/* ── The map ──────────────────────────────────────────────────── */
+.wim-map-sec,
+.wim-flow-sec,
+.wim-start-sec,
+.wim-faq-sec {
+    padding: var(--sec-y) 0;
+}
+
+.wim-map-sec {
+    padding-top: 40px;
+}
+
+.wim-map {
+    margin-top: 40px;
+    border: 1px solid var(--wim-line);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    box-shadow: var(--sh-s);
+    overflow: hidden;
+}
+
+.wim-cap {
+    margin: 0;
+    padding: 12px 24px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--silver);
+    background: var(--snow);
+    text-align: center;
+}
+
+.wim-map > .wim-cap:first-child {
+    border-bottom: 1px solid var(--wim-line);
+}
+
+.wim-map > .wim-cap:last-child {
+    border-top: 1px solid var(--wim-line);
+}
+
+/* Zones are cells of one sheet, split by hairlines: one system, not a
+   row of separate products. */
+.wim-zones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--wim-line);
+}
+
+.wim-zone {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 24px 24px;
+    background: var(--white);
+}
+
+.wim-zone-t {
+    margin: 0 0 6px;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.wim-zone-t span {
+    padding: 2px 10px;
+    margin-inline-start: -10px;
+    background: no-repeat center / 100% 82%;
+}
+
+.wim-zone--blue .wim-zone-t span { background-image: var(--patch-blue); }
+.wim-zone--green .wim-zone-t span { background-image: var(--patch-green); }
+.wim-zone--amber .wim-zone-t span { background-image: var(--patch-amber); }
+.wim-zone--violet .wim-zone-t span { background-image: var(--patch-violet); }
+
+.wim-zone-d {
+    margin: 0 0 16px;
+    font-size: var(--fs-sm);
+    color: var(--slate);
+}
+
+.wim-zone-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wim-zone-list li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 10px;
+    align-items: baseline;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--ink2);
+}
+
+.wim-zone-list i {
+    font-size: var(--fs-xs);
+    color: var(--silver);
+    text-align: center;
+}
+
+.wim-zone-list a {
+    color: var(--ink2);
+    text-decoration: underline;
+    text-decoration-color: var(--wim-line);
+    text-underline-offset: 4px;
+    transition: color .15s, text-decoration-color .15s;
+}
+
+.wim-zone-list a:hover {
+    color: var(--blue);
+    text-decoration-color: currentColor;
+}
+
+.wim-zone-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.wim-zone-more i {
+    font-size: var(--fs-xs);
+    transition: transform .15s;
+}
+
+.wim-zone-more:hover i {
+    transform: translateX(3px);
+}
+
+[dir="rtl"] .wim-zone-more:hover i {
+    transform: translateX(-3px);
+}
+
+.wim-zone-more:focus-visible,
+.wim-zone-list a:focus-visible,
+.wim-faq summary:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    border-radius: 6px;
+}
+
+/* The band: the one data everything sits on. */
+.wim-band {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 22px 24px;
+    background: var(--blue-l);
+    border-block: 1px solid var(--blue-xl);
+    color: var(--blue-d);
+}
+
+.wim-band-ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    /* A bare line icon, as tall as the text beside it (the script in the
+       markup keeps the two in step; 48px is the size without it). */
+    width: 48px;
+    height: 48px;
+    color: var(--blue);
+}
+
+.wim-band-ico svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.6;
+}
+
+.wim-band b {
+    display: block;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* The text line only: a bare `.wim-band span` also caught the icon tile
+   (same element type, higher specificity) and painted the icon blue on blue. */
+.wim-band-txt span {
+    font-size: var(--fs-sm);
+    color: var(--blue-d);
+}
+
+/* ── One order through the system ─────────────────────────────── */
+.wim-flow-sec,
+.wim-faq-sec {
+    background: var(--snow);
+}
+
+.wim-flow {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The line the order travels along, behind the numbers. */
+.wim-flow::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    inset-inline: 8%;
+    height: 2px;
+    background: var(--wim-line);
+}
+
+.wim-step {
+    position: relative;
+    text-align: center;
+}
+
+.wim-step-n {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 2px solid var(--wim-line);
+    background: var(--white);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* A thick marker loop around each number, in its part's colour, each at its
+   own angle so they read as drawn by hand. Where the browser can tie an
+   animation to scrolling, the loops draw one after another as the order
+   moves down the steps. */
+.wim-step-n {
+    position: relative;
+    border-color: transparent;
+    background: var(--snow);
+}
+
+.wim-ring {
+    position: absolute;
+    inset: -11px;
+    width: calc(100% + 22px);
+    height: calc(100% + 22px);
+    overflow: visible;
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .55;
+}
+
+.wim-step--blue .wim-ring { stroke: var(--blue); }
+.wim-step--green .wim-ring { stroke: var(--green); }
+.wim-step--amber .wim-ring { stroke: var(--amber); }
+.wim-step--violet .wim-ring { stroke: var(--purple); }
+
+.wim-step:nth-child(2) .wim-ring { transform: rotate(70deg); }
+.wim-step:nth-child(3) .wim-ring { transform: rotate(150deg) scaleX(-1); }
+.wim-step:nth-child(4) .wim-ring { transform: rotate(-40deg); }
+.wim-step:nth-child(5) .wim-ring { transform: rotate(200deg); }
+.wim-step:nth-child(6) .wim-ring { transform: rotate(110deg) scaleX(-1); }
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .wim-ring path {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: wim-draw linear both;
+            animation-timeline: view();
+            animation-range: entry 20% cover 45%;
+        }
+
+        .wim-step:nth-child(2) .wim-ring path { animation-range: entry 30% cover 48%; }
+        .wim-step:nth-child(3) .wim-ring path { animation-range: entry 40% cover 51%; }
+        .wim-step:nth-child(4) .wim-ring path { animation-range: entry 50% cover 54%; }
+        .wim-step:nth-child(5) .wim-ring path { animation-range: entry 60% cover 57%; }
+        .wim-step:nth-child(6) .wim-ring path { animation-range: entry 70% cover 60%; }
+    }
+}
+
+@keyframes wim-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.wim-step-by {
+    display: inline-block;
+    padding: 1px 10px;
+    margin-bottom: 8px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--ink);
+    background: no-repeat center / 100% 82%;
+}
+
+.wim-step--blue .wim-step-by { background-image: var(--patch-blue); }
+.wim-step--green .wim-step-by { background-image: var(--patch-green); }
+.wim-step--amber .wim-step-by { background-image: var(--patch-amber); }
+.wim-step--violet .wim-step-by { background-image: var(--patch-violet); }
+
+.wim-step p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--slate);
+}
+
+/* The conclusion is written by hand, like the home page's notes: a slight
+   tilt in the note's blue, and a check drawn in one stroke. */
+.wim-flow-end {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 40px 0 0;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    color: var(--blue-h);
+    transform: rotate(-2deg);
+}
+
+.wim-flow-tick {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-block-start: -8px;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── How to start ─────────────────────────────────────────────── */
+.wim-start {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--wim-line);
+    border-radius: var(--r-xl);
+    background: var(--wim-line);
+    overflow: hidden;
+}
+
+.wim-start li {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    background: var(--white);
+}
+
+.wim-start-n {
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--blue);
+    margin-bottom: 18px;
+}
+
+.wim-start h3 {
+    margin: 0 0 8px;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.wim-start p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--slate);
+}
+
+/* ── Questions ────────────────────────────────────────────────── */
+.wim-faq {
+    margin-top: 32px;
+    border-top: 1px solid var(--wim-line);
+}
+
+.wim-faq details {
+    border-bottom: 1px solid var(--wim-line);
+}
+
+.wim-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 4px;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.wim-faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.wim-faq summary::after {
+    content: "+";
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--wim-line);
+    font-size: var(--fs-body);
+    font-weight: 500;
+    color: var(--slate);
+    transition: transform .2s;
+}
+
+.wim-faq details[open] summary::after {
+    transform: rotate(45deg);
+    color: var(--blue);
+}
+
+.wim-faq details p {
+    margin: 0;
+    padding: 0 4px 22px;
+    max-width: 62ch;
+    font-size: var(--fs-sm);
+    line-height: 1.8;
+    color: var(--slate);
+}
+
+/* ── Smaller screens ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .wim-zones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wim-flow {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 32px;
+    }
+
+    .wim-flow::before {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .wim-mx {
+        padding: 0 16px;
+    }
+
+    .wim-hero {
+        padding: 56px 0 36px;
+    }
+
+    .wim-zones,
+    .wim-start {
+        grid-template-columns: 1fr;
+    }
+
+    /* Short items sit two to a row, so a zone is not a long column. */
+    .wim-zone-list {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        column-gap: 16px;
+    }
+
+    .wim-band {
+        justify-content: flex-start;
+        text-align: start;
+    }
+
+    /* The order reads down a line on a phone. */
+    .wim-flow {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+    }
+
+    .wim-flow::before {
+        display: block;
+        top: 18px;
+        bottom: 18px;
+        inset-inline: 17px auto;
+        width: 2px;
+        height: auto;
+    }
+
+    .wim-step {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        column-gap: 14px;
+        text-align: start;
+    }
+
+    .wim-step-n {
+        grid-row: span 2;
+        margin: 0;
+    }
+
+    .wim-step-by {
+        justify-self: start;
+        margin: 6px 0 4px;
+    }
+
+    .wim-step p {
+        grid-column: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wim-zone-more i,
+    .wim-faq summary::after,
+    .wim-zone-list a {
+        transition: none;
+    }
+}

@@ -1,0 +1,261 @@
+/* ═══════════════════════════════════════════════════════════════
+   PAGE: Partners (Coming Soon) | Namespace: ptr-*
+   FILE: /static/css/shell/mani-partners-ltr.css
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-partners {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Hero ── */
+.ptr-hero {
+    position: relative;
+    z-index: 1;
+    padding: 72px 24px 68px;
+    text-align: center;
+}
+
+.ptr-hero-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Badge */
+.ptr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue-l);
+    color: var(--blue-d);
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--blue-xl);
+    letter-spacing: calc(.5px * var(--track));
+}
+
+.ptr-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    animation: hmSimPulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+/* H1 */
+.ptr-h1 {
+    color: var(--ink, var(--ink));
+    margin: 0;
+}
+
+.ptr-h1 em {
+    color: var(--blue, var(--blue));
+    font-style: normal;
+}
+
+/* Sub */
+.ptr-sub {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.75;
+    max-width: 540px;
+    margin: 0;
+}
+
+.ptr-sub strong {
+    color: var(--ink, var(--ink));
+}
+
+/* Security Pills */
+.ptr-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ptr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 700;
+    border: 1px solid;
+}
+
+.ptr-pill--yes {
+    background: var(--green-l);
+    color: var(--green-d);
+    border-color: var(--green-xl);
+}
+
+/* ── Hero Join Button ── */
+.ptr-btn-join {
+    gap: 9px;
+    font-weight: 700;
+    padding: 13px 30px;
+    border-radius: 14px;
+    margin-top: 4px;
+}
+
+/* ── Layout Helper ── */
+.ptr-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* ── Coming Section ── */
+.ptr-coming {
+    position: relative;
+    z-index: 1;
+    padding: var(--sec-y) 24px;
+    background: var(--white, var(--white));
+}
+
+/* ── Cards Grid ── */
+.ptr-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.ptr-card {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 28px 22px;
+    text-align: center;
+    transition: border-color .25s, box-shadow .25s;
+    opacity: 0;
+    animation: none;
+}
+
+.ptr-card.hm-vis {
+    animation: mni-rise .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.ptr-card:hover {
+    border-color: var(--mist);
+    box-shadow: var(--sh-m);
+}
+
+.ptr-card-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--blue-l);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    color: var(--blue, var(--blue));
+}
+
+.ptr-card h3 {
+    font-weight: 700;
+    color: var(--ink, var(--ink));
+    margin: 0 0 8px;
+}
+
+.ptr-card p {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── AI Card ── */
+.ptr-card--ai {
+    grid-column: span 2;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    text-align: start;
+}
+
+.ptr-card-ai-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.ptr-card-ai-top h3 {
+    margin: 0;
+}
+
+.ptr-card-icon--ai {
+    background: var(--purple-l);
+    color: var(--purple-d);
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ptr-card-ai-label {
+    font-weight: 700;
+    color: var(--purple-d);
+    background: var(--purple-l);
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+.ptr-card--ai h3 {
+    color: var(--purple-d);
+}
+
+.ptr-card-ai-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ptr-card-ai-pills span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    color: var(--green-d);
+    background: var(--green-l);
+    border: 1px solid var(--green-xl);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .ptr-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ptr-card--ai {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .ptr-cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin-inline-start: auto;
+        margin-inline-end: auto;
+    }
+
+    .ptr-card--ai {
+        grid-column: span 1;
+    }
+
+    .ptr-hero {
+        padding: 48px 20px 56px;
+    }
+}

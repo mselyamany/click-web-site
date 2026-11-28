@@ -1,0 +1,741 @@
+/* ═══════════════════════════════════════════════════════════════
+   PAGE: pos | Namespace: ps-* | File: /static/css/shell/mani-pos-ltr.css
+   Logical properties throughout → RTL-safe without a second file.
+
+   The page argues one thing: the till keeps selling when the line is
+   down. So it is built to look like an instrument, not a brochure —
+   dense, calm, one accent, no gradients behind headlines.
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-pos {
+    --app-accent: var(--blue);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+/* ── 01. The hook: what happens with them, what happens with us ──
+   Deliberately not styled as an alarm. The fact is alarming enough, and
+   red panels on a page about reliability read as a competitor attack ad. */
+
+.ps-hook {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-block-start: 34px;
+}
+
+.ps-hook-col {
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    padding: 26px 24px;
+    background: var(--white);
+}
+
+.ps-hook-col--them {
+    background: var(--snow);
+}
+
+.ps-hook-col--us {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-l);
+}
+
+.ps-hook-eye {
+    display: block;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    letter-spacing: calc(.04em * var(--track));
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-block-end: 12px;
+}
+
+.ps-hook-col--us .ps-hook-eye {
+    color: var(--blue-d);
+}
+
+.ps-hook-h {
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    line-height: var(--lh-head, 1.4);
+    margin: 0 0 14px;
+    color: var(--ink);
+}
+
+.ps-hook-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ps-hook-list li {
+    position: relative;
+    padding-inline-start: 24px;
+    margin-block-end: 10px;
+    font-size: var(--fs-sm);
+    color: var(--slate);
+}
+
+.ps-hook-list li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 4px;
+    inset-block-start: .62em;
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    background: var(--mist);
+}
+
+.ps-hook-col--us .ps-hook-list li::before {
+    background: var(--blue);
+}
+
+.ps-hook-kicker {
+    margin: 18px 0 0;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.55;
+}
+
+/* ── 02. The demo. The visitor cuts the line themselves ── */
+
+.ps-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 26px;
+    align-items: start;
+    margin-block-start: 34px;
+}
+
+.ps-till {
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    box-shadow: var(--sh-m);
+    overflow: hidden;
+    position: relative;
+}
+
+/* The status strip. It is the only thing on the till that changes colour,
+   because it is the only thing the demo is about. */
+.ps-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-block-end: 1px solid var(--mist);
+    background: var(--snow);
+}
+
+.ps-dot {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: #10b981;
+    flex: none;
+    transition: background .3s;
+}
+
+.ps-till.is-off .ps-dot {
+    background: #f59e0b;
+    animation: psBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes psBlink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .3; }
+}
+
+.ps-state {
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    color: var(--ink2);
+}
+
+.ps-queue {
+    margin-inline-start: auto;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    color: var(--blue-d);
+    background: var(--blue-l);
+    padding: 4px 10px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.ps-queue.is-on {
+    opacity: 1;
+}
+
+.ps-lines {
+    padding: 8px 0;
+    min-block-size: 176px;
+}
+
+.ps-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    font-size: var(--fs-sm);
+    animation: psIn .32s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes psIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.ps-line-n {
+    flex: 1;
+    min-inline-size: 0;
+    color: var(--ink2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ps-line-q {
+    font-size: var(--fs-micro);
+    color: var(--silver);
+    flex: none;
+}
+
+.ps-line-p {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--ink);
+    flex: none;
+    direction: ltr;
+}
+
+.ps-empty {
+    padding: 56px 16px;
+    text-align: center;
+    font-size: var(--fs-sm);
+    color: var(--silver);
+}
+
+.ps-total {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 16px;
+    border-block-start: 1px solid var(--mist);
+    background: var(--snow);
+}
+
+.ps-total span {
+    font-size: var(--fs-2xs);
+    color: var(--silver);
+}
+
+.ps-total b {
+    margin-inline-start: auto;
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    color: var(--ink);
+}
+
+.ps-keys {
+    display: flex;
+    gap: 9px;
+    padding: 14px 16px 16px;
+    flex-wrap: wrap;
+}
+
+.ps-key {
+    flex: 1;
+    min-inline-size: 108px;
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid var(--mist);
+    background: var(--white);
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+
+.ps-key:hover {
+    border-color: var(--blue);
+    background: var(--blue-l);
+}
+
+.ps-key--go {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+}
+
+.ps-key--go:hover {
+    background: var(--ink2);
+    border-color: var(--ink2);
+    color: var(--white);
+}
+
+.ps-key:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+.ps-key:disabled:hover {
+    border-color: var(--mist);
+    background: var(--white);
+}
+
+.ps-key--go:disabled:hover {
+    background: var(--ink);
+}
+
+/* The side panel: the switch, and the log of what the branch did. */
+.ps-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ps-cut {
+    inline-size: 100%;
+    padding: 15px 18px;
+    border-radius: var(--r-m);
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--white);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s, border-color .18s;
+}
+
+.ps-cut:hover {
+    background: var(--ink2);
+    border-color: var(--ink2);
+}
+
+.ps-cut.is-back {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.ps-cut.is-back:hover {
+    background: var(--blue-d);
+    border-color: var(--blue-d);
+}
+
+.ps-log {
+    border: 1px solid var(--mist);
+    border-radius: var(--r-m);
+    background: var(--white);
+    padding: 14px 16px;
+    min-block-size: 208px;
+}
+
+.ps-log-h {
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    letter-spacing: calc(.04em * var(--track));
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-block-end: 10px;
+}
+
+.ps-log-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.ps-log-list li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: var(--fs-2xs);
+    color: var(--slate);
+    line-height: 1.5;
+    animation: psIn .3s ease both;
+}
+
+.ps-log-list li b {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.ps-tick {
+    flex: none;
+    inline-size: 15px;
+    block-size: 15px;
+    margin-block-start: 2px;
+    color: var(--blue);
+}
+
+.ps-note {
+    font-size: var(--fs-micro);
+    color: var(--silver);
+    text-align: center;
+    margin-block-start: 14px;
+}
+
+/* ── 03. The three places work happens ── */
+
+.ps-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-block-start: 30px;
+}
+
+.ps-tier {
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    background: var(--white);
+    padding: 26px 24px;
+}
+
+.ps-tier-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 10px;
+    background: var(--blue-l);
+    color: var(--blue-d);
+    font-weight: 700;
+    font-size: var(--fs-2xs);
+    margin-block-end: 14px;
+}
+
+.ps-tier h3 {
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--ink);
+}
+
+.ps-tier-w {
+    display: block;
+    font-size: var(--fs-micro);
+    color: var(--silver);
+    margin-block-end: 12px;
+}
+
+.ps-tier p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--slate);
+    line-height: 1.7;
+}
+
+.ps-rule {
+    margin-block-start: 26px;
+    padding: 22px 26px;
+    border-radius: var(--r-l);
+    background: var(--ink);
+    color: var(--white);
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.ps-rule small {
+    display: block;
+    margin-block-start: 8px;
+    font-size: var(--fs-2xs);
+    font-weight: 400;
+    color: #93a4c0;
+}
+
+/* ── 04. Pillars: consequence as the heading ── */
+
+/* Two columns, but not two equal ones. The body column carries a heading,
+   a paragraph and up to six points; the quote column carries three lines.
+   Splitting the row 50/50 and centring the short side left a half-screen of
+   empty white beside every pillar -- the layout was promising a column of
+   content and delivering a caption.
+
+   So: the body takes the larger share, both columns start at the top, and
+   the quote sticks while the points scroll past it. The whitespace that is
+   left reads as a margin instead of as a gap. `:has()` is what lets the two
+   sides swap places pillar to pillar without a modifier class -- the width
+   follows the quote wherever the markup puts it. */
+.ps-pillar {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr);
+    gap: 56px;
+    align-items: start;
+    padding-block: 44px;
+    border-block-start: 1px solid var(--mist);
+}
+
+.ps-pillar:has(> .ps-say:first-child) {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+}
+
+.ps-pillar:first-of-type {
+    border-block-start: 0;
+}
+
+.ps-pillar-eye {
+    display: block;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    letter-spacing: calc(.04em * var(--track));
+    text-transform: uppercase;
+    color: var(--blue-d);
+    margin-block-end: 10px;
+}
+
+.ps-pillar h3 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: var(--lh-head, 1.35);
+    margin: 0 0 12px;
+    color: var(--ink);
+}
+
+.ps-pillar > div > p {
+    margin: 0 0 16px;
+    font-size: var(--fs-body);
+    color: var(--slate);
+    line-height: 1.75;
+}
+
+.ps-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ps-points li {
+    position: relative;
+    padding-inline-start: 26px;
+    margin-block-end: 11px;
+    font-size: var(--fs-sm);
+    color: var(--slate);
+    line-height: 1.6;
+}
+
+.ps-points li b {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.ps-points li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 6px;
+    inset-block-start: .55em;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 2px;
+    background: var(--blue);
+}
+
+/* The quoted consequence — one per pillar, and the only pull quote on the page. */
+.ps-say {
+    border-inline-start: 3px solid var(--blue);
+    padding-inline-start: 18px;
+    margin: 0;
+    position: sticky;
+    inset-block-start: 26px;
+    font-size: var(--fs-h5);
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--ink);
+}
+
+.ps-say cite {
+    display: block;
+    margin-block-start: 10px;
+    font-style: normal;
+    font-size: var(--fs-2xs);
+    font-weight: 400;
+    color: var(--silver);
+}
+
+/* ── 05. The dense capability grid — the awkward items ── */
+
+/* The hairlines are drawn by the cells, not by a gap over a tinted
+   container. With `gap: 1px` on a `background: var(--mist)` panel, the 13
+   items in a 4-column auto-fill grid left three empty cells at the end --
+   and those showed up as a solid grey block, which read as a rendering
+   fault rather than as an empty slot.
+
+   Each cell paints its own start and top hairline and is pulled back 1px so
+   neighbouring borders land on each other; the panel's own border swallows
+   the outer ones. The column count stays free to change with the viewport,
+   and a row that does not fill is simply white. */
+.ps-caps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 0;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    overflow: hidden;
+    margin-block-start: 30px;
+}
+
+.ps-cap {
+    padding: 20px 20px 22px;
+    border-inline-start: 1px solid var(--mist);
+    border-block-start: 1px solid var(--mist);
+    margin-inline-start: -1px;
+    margin-block-start: -1px;
+}
+
+.ps-cap h4 {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+}
+
+.ps-cap p {
+    margin: 0;
+    font-size: var(--fs-2xs);
+    color: var(--slate);
+    line-height: 1.65;
+}
+
+/* ── 06. Sectors ── */
+
+.ps-sectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block-start: 26px;
+}
+
+.ps-sector {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: 1px solid var(--mist);
+    border-radius: 30px;
+    background: var(--white);
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    color: var(--ink2);
+}
+
+.ps-sector i {
+    color: var(--blue);
+    font-size: var(--fs-micro);
+}
+
+/* ── 07. Objections ── */
+
+.ps-faq {
+    margin-block-start: 26px;
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    background: var(--white);
+    overflow: hidden;
+}
+
+.ps-q {
+    border-block-end: 1px solid var(--mist);
+}
+
+.ps-q:last-child {
+    border-block-end: 0;
+}
+
+.ps-q summary {
+    cursor: pointer;
+    padding: 18px 22px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ps-q summary::-webkit-details-marker {
+    display: none;
+}
+
+.ps-q summary::after {
+    content: '+';
+    margin-inline-start: auto;
+    font-size: var(--fs-h5);
+    font-weight: 400;
+    color: var(--silver);
+    line-height: 1;
+    flex: none;
+}
+
+.ps-q[open] summary::after {
+    content: '\2212';
+}
+
+.ps-q summary:hover {
+    background: var(--snow);
+}
+
+.ps-a {
+    padding: 0 22px 20px;
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--slate);
+    line-height: 1.75;
+}
+
+/* ── 08. Narrow screens ──
+   The demo stacks and the till goes first: the switch is meaningless
+   before the visitor has seen what it acts on. */
+
+@media (max-width: 900px) {
+    .ps-hook,
+    .ps-demo,
+    .ps-pillar {
+        grid-template-columns: 1fr;
+    }
+
+    .ps-tiers {
+        grid-template-columns: 1fr;
+    }
+
+    .ps-pillar {
+        gap: 22px;
+        padding-block: 32px;
+    }
+
+    .ps-pillar:has(> .ps-say:first-child) {
+        grid-template-columns: 1fr;
+    }
+
+    .ps-say {
+        border-inline-start-width: 3px;
+        /* one column: there is nothing beside it to stay level with */
+        position: static;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ps-line,
+    .ps-log-list li,
+    .ps-till.is-off .ps-dot {
+        animation: none;
+    }
+}
+
+/* A quieter line in the live sale log. */
+#psLog .is-muted {
+    opacity: .6;
+}

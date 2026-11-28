@@ -1,0 +1,71 @@
+/* mani-shell-rtl.css
+   The shell's own rules are written in logical properties (inline-start,
+   inline-end), so the rail, the drawer and the currency menu mirror for
+   Arabic by themselves. What is left here is what the Arabic shell does on
+   purpose, not by mirroring. */
+
+/* Tooltips beside the rail open towards the page, which is on the left. */
+[dir="rtl"] .mnx-rail-btn[data-tip]:hover::after {
+    left: auto;
+    right: calc(100% + 14px);
+}
+
+[dir="rtl"] .mnx-rail-btn[data-tip]:hover::before {
+    left: auto;
+    right: calc(100% + 7px);
+    border-right-color: transparent;
+    border-left-color: var(--mnx-ink);
+}
+
+[dir="rtl"] .mnx-rail-btn.is-peek::after {
+    right: auto;
+    left: -7px;
+    border-left: none;
+    border-right: 7px solid var(--mnx-rail-active);
+}
+
+@keyframes peek-arrow-pulse {
+    0%, 100% { opacity: 0.4; transform: translateY(-50%) translateX(0); }
+    50%       { opacity: 0.9; transform: translateY(-50%) translateX(-2px); }
+}
+
+[dir="rtl"] .mnx-top-btn {
+    justify-content: center;
+}
+
+/* Currency codes and amounts read left to right in both languages. The menu
+   is therefore a left-to-right box, so its position is given in physical
+   terms: a logical "end" would resolve against its own direction. */
+[dir="rtl"] .mnx-curr-dropdown {
+    direction: ltr;
+    left: 0;
+    right: auto;
+}
+
+[dir="rtl"] .mnx-bc-sep {
+    display: inline-block;
+}
+
+[dir="rtl"] .mnx-user-meta {
+    text-align: right;
+}
+
+@keyframes mnx-soft-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+[dir="rtl"] .mnx-nav-section.is-active {
+    animation: mnx-soft-fade 0.2s ease-in-out forwards;
+}
+
+@media (max-width: 900px) {
+    /* The drawer's shadow falls on the page side. */
+    [dir="rtl"] .mnx-drawer {
+        box-shadow: -8px 0 24px rgba(0, 0, 0, .08);
+    }
+
+    [dir="rtl"] .mnx-app.drawer-closed .mnx-drawer {
+        box-shadow: none;
+    }
+}

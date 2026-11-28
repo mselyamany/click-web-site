@@ -1,0 +1,5 @@
+/* PAGE: store | uses shared .appx-* from globals; accent from design tokens */
+.pg-store {
+    --app-accent: var(--blue);
+}
+

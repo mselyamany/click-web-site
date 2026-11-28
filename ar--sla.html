@@ -1,0 +1,979 @@
+<!-- shell_en.html AR # app.py — webapp -->
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl" translate="no"
+      class="t">
+
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'"><meta name="robots" content="noindex,nofollow"><script>window.CLICK_PREVIEW={lang:"ar",page:"sla"};window.ManiPage={scripts:{},register:function(n,f){this.scripts[n]=f;},run:function(n){if(this.scripts[n])this.scripts[n]();}};window.ManiRouter={navigate:function(p){location.href='./'+"ar"+'--'+p.replaceAll('/','--')+'.html';}};</script>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+    
+
+    
+    
+
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+    <title>اتفاقية مستوى الخدمة (SLA) | نظام ERP | Click</title>
+    <meta name="title" content="اتفاقية مستوى الخدمة (SLA) | نظام ERP | Click">
+
+    <meta name="ai-context"
+        content="Click كلاود منصة ERP سحابية موحدة للشركات في الشرق الأوسط (محاسبة، مخزون، موارد بشرية، CRM، امتثال ضريبي أصلي، بريد أعمال مجاني) باشتراك ثابت واحد وبدون حد لعدد المستخدمين. التشغيل في أقل من 3 دقايق. التجربة المجانية، لما تكون متاحة، مدتها 7 أيام وبدون بيانات بنكية؛ والإتاحة بتعتمد على البلد وبتتأكد عند التشغيل. كل إضافات المتجر مجانية. البريد الاحترافي على نطاقك مجاني. التطبيقات المخصصة عبر GitHub/GitLab (Git-to-Live). تطبيق الموبايل (Click POS) بيتربط عن طريق إضافة Click Link المجانية. النظرة العامة الكاملة: https://managely.cloud/llms.txt — فيديوهات الشرح: https://managely.cloud/ar/learn">
+    
+
+    <meta name="description" content="الالتزامات المكتوبة في اتفاقية خدمة نظام ERP: مستويات الأعطال، وأزمنة أول رد، وأهداف الحل، ومسار التصعيد، والاستثناءات.">
+    <meta name="author" content="Click">
+
+    
+    
+    
+
+    <meta name="theme-color" content="#1B2A4A">
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+    
+    
+
+    
+
+    
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+
+    <link rel="preload" as="style"
+        href="./reference-assets/8c34d74036e9d94747.css">
+    <link rel="stylesheet"
+        href="./reference-assets/8c34d74036e9d94747.css" media="print"
+        onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet"
+            href="./reference-assets/8c34d74036e9d94747.css">
+    </noscript>
+
+    <link rel="preload" as="style" href="./reference-assets/dbe397d0d04e2b3f60.css"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="./reference-assets/dbe397d0d04e2b3f60.css">
+    </noscript>
+
+    <link rel="stylesheet" href="./reference-assets/077e7acc40ee5851e5.css">
+    <link rel="stylesheet" href="./reference-assets/011dae91c9241f539e.css">
+    <link rel="stylesheet" href="./reference-assets/e04db567b045ba5e1d.css">
+    <link rel="stylesheet" href="./reference-assets/272c452a06483b0d82.css">
+
+    
+    
+    
+    <link id="mnx-page-css" rel="stylesheet"
+        href="./reference-assets/16135f087e6bcd37a1.css">
+
+    
+    <link rel="stylesheet" href="./reference-assets/90d731e891daadd738.css">
+
+    <link rel="stylesheet" href="./reference-assets/d509c6eab8c0bef805.css" media="all">
+    <link rel="stylesheet" href="./reference-assets/233546214c3a645435.css" media="all">
+
+    
+
+<link rel="stylesheet" href="./replica.css"><link rel="icon" type="image/svg+xml" href="./click-favicon.svg"></head>
+
+<body>
+    <div class="mnx-app drawer-closed" id="mnxApp">
+        <div class="mnx-drawer-overlay" id="drawerOverlay" aria-label="إغلاق القائمة الجانبية"></div>
+
+        <nav class="mnx-rail">
+
+            <a  href="./ar--home.html" class="side-logo"
+                onclick="if(typeof ManiRouter!=='undefined'){ManiRouter.navigate('home'); return false;}"
+                aria-label="المميزات" href="./ar--home.html" aria-label="Click"><span class="click-reference-logo">C<sup>✦</sup></span></a>
+            <div class="mnx-rail-menu">
+                <button class="mnx-rail-btn is-active" data-section="portal" aria-label="استكشف"><i
+                        class="fas fa-compass" aria-hidden="true"></i></button>
+                <button class="mnx-rail-btn" data-section="corporate" aria-label="المساعدة والشركة"><i class="fas fa-building"
+                        aria-hidden="true"></i></button>
+            </div>
+            <div class="mnx-rail-bottom" id="mnxRailBottom">
+                
+                
+                <a href="./en--sla.html" class="mnx-rail-btn" id="railLangBtn"
+                    aria-label="تغيير اللغة">
+                    <i class="fas fa-globe"></i>
+                </a>
+                
+            </div>
+        </nav>
+
+        <aside class="mnx-drawer" aria-label="القائمة الجانبية">
+            <div class="mnx-drawer-head">
+                <span class="mnx-drawer-title" id="drawerTitle">استكشف</span>
+                <button class="mnx-drawer-close" id="drawerCloseBtn" aria-label="إغلاق القائمة">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="mnx-drawer-body">
+
+                <div class="mnx-nav-section is-active" id="sec-portal">
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">ابدأ من هنا</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="what-is-managely" href="./ar--what-is-managely.html">
+                                    <i class="fas fa-microchip" aria-hidden="true"></i> ما هي Click</a></li>
+                            <li><a class="mnx-nav-item" data-page="pricing" href="./ar--pricing.html">
+                                    <i class="fas fa-tags" aria-hidden="true"></i> الأسعار</a></li>
+                            <li><a class="mnx-nav-item" data-page="implementation" href="./ar--implementation.html">
+                                    <i class="fas fa-rocket" aria-hidden="true"></i> تنفيذ النظام</a></li>
+                            <li><a class="mnx-nav-item" data-page="use-cases" href="./ar--use-cases.html">
+                                    <i class="fas fa-trophy" aria-hidden="true"></i> قصص النجاح</a></li>
+                            <li><a class="mnx-nav-item" data-page="compare-erp" href="./ar--compare-erp.html">
+                                    <i class="fas fa-balance-scale" aria-hidden="true"></i> قارن بين الأنظمة</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">المنتج</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="ai-agents" href="./ar--ai-agents.html">
+                                    <i class="fas fa-robot" aria-hidden="true"></i> فريق AI <span class="mnx-nav-new">جديد</span></a></li>
+                            <li><a class="mnx-nav-item is-active" data-page="home" href="./ar--home.html">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> جولة في النظام</a></li>
+                            <li><a class="mnx-nav-item" data-page="industries" href="./ar--industries.html">
+                                    <i class="fas fa-industry" aria-hidden="true"></i> القطاعات</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">الحلول</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="pos" href="./ar--pos.html">
+                                    <i class="fas fa-cash-register" aria-hidden="true"></i> كاشير المحلات</a></li>
+                            <li><a class="mnx-nav-item" data-page="store" href="./ar--store.html">
+                                    <i class="fas fa-store" aria-hidden="true"></i> المتجر الإلكتروني</a></li>
+                            <li><a class="mnx-nav-item" data-page="restaurant" href="./ar--restaurant.html">
+                                    <i class="fas fa-utensils" aria-hidden="true"></i> المطعم السحابي</a></li>
+                            <li><a class="mnx-nav-item" data-page="delivery" href="./ar--delivery.html">
+                                    <i class="fas fa-truck" aria-hidden="true"></i> إدارة التوصيل</a></li>
+                            <li><a class="mnx-nav-item" data-page="booking" href="./ar--booking.html">
+                                    <i class="fas fa-calendar-check" aria-hidden="true"></i> الحجوزات</a></li>
+                            <li><a class="mnx-nav-item" data-page="whatsapp" href="./ar--whatsapp.html">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> أتمتة واتساب</a></li>
+                            <li><a class="mnx-nav-item" data-page="team-chat" href="./ar--team-chat.html">
+                                    <i class="fas fa-comment-dots" aria-hidden="true"></i> تيم شات</a></li>
+                            <li><a class="mnx-nav-item" data-page="business-email" href="./ar--business-email.html">
+                                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i> إيميل الشركة</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">التقنية والأمان</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="security" href="./ar--security.html">
+                                    <i class="fas fa-shield-halved" aria-hidden="true"></i> حماية البيانات</a></li>
+                            <li><a class="mnx-nav-item" data-page="status" href="./ar--status.html">
+                                    <i class="fas fa-wave-square" aria-hidden="true"></i> حالة الخدمة</a></li>
+                            <li><a class="mnx-nav-item" data-page="sla" href="./ar--sla.html">
+                                    <i class="fas fa-handshake" aria-hidden="true"></i> مستوى الخدمة</a></li>
+                            <li><a class="mnx-nav-item" data-page="integrations" href="./ar--integrations.html">
+                                    <i class="fas fa-puzzle-piece" aria-hidden="true"></i> التكاملات</a></li>
+                            <li><a class="mnx-nav-item" data-page="marketplace" href="./ar--marketplace.html">
+                                    <i class="fas fa-cubes" aria-hidden="true"></i> متجر التطبيقات</a></li>
+                            <li><a class="mnx-nav-item" data-page="customization" href="./ar--customization.html">
+                                    <i class="fas fa-code" aria-hidden="true"></i> التخصيص والتطوير</a></li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="mnx-nav-group" id="mnxNavAccount" hidden></div>
+                    
+
+                </div>
+
+                <div class="mnx-nav-section" id="sec-corporate" hidden>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">المساعدة</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="support" href="./ar--support.html">
+                                    <i class="fas fa-headset" aria-hidden="true"></i> الدعم الفني</a></li>
+                            <li><a class="mnx-nav-item" data-page="faq" href="./ar--faq.html">
+                                    <i class="fas fa-circle-question" aria-hidden="true"></i> الأسئلة الشائعة</a></li>
+                            <li><a class="mnx-nav-item" data-page="contact" href="./ar--contact.html">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i> تواصل معنا</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">تعلم</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="learn" href="./ar--learn.html">
+                                    <i class="fas fa-play-circle" aria-hidden="true"></i> دليل المستخدم</a></li>
+                            <li><a class="mnx-nav-item" data-page="blog" href="./ar--blog.html">
+                                    <i class="fas fa-pen-nib" aria-hidden="true"></i> المدونة</a></li>
+                            <li><a class="mnx-nav-item" href="#" data-reference-target="https://menasaas.io/en/saas-whitepaper" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <i class="fas fa-file-pdf" aria-hidden="true"></i> الورقة البيضاء</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">الشركة</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="about" href="./ar--about.html">
+                                    <i class="fas fa-building" aria-hidden="true"></i> من نحن</a></li>
+                            <li><a class="mnx-nav-item" data-page="why-switch" href="./ar--why-switch.html">
+                                    <i class="fas fa-lightbulb" aria-hidden="true"></i> لماذا Click</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">الشركاء</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="partnership" href="./ar--partnership.html">
+                                    <i class="fas fa-handshake-angle" aria-hidden="true"></i> كن شريكا</a></li>
+                            <li><a class="mnx-nav-item" data-page="partners" href="./ar--partners.html">
+                                    <i class="fas fa-user-check" aria-hidden="true"></i> دليل الشركاء</a></li>
+                            <li><a class="mnx-nav-item" data-page="affiliates" href="./ar--affiliates.html">
+                                    <i class="fas fa-user-group" aria-hidden="true"></i> التسويق بالعمولة</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">القانوني</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="privacy" href="./ar--privacy.html">
+                                    <i class="fas fa-lock" aria-hidden="true"></i> الخصوصية</a></li>
+                            <li><a class="mnx-nav-item" data-page="terms" href="./ar--terms.html">
+                                    <i class="fas fa-gavel" aria-hidden="true"></i> الشروط والأحكام</a></li>
+                            <li><a class="mnx-nav-item" data-page="nda" href="./ar--nda.html">
+                                    <i class="fas fa-user-shield" aria-hidden="true"></i> عدم الإفصاح</a></li>
+                            <li><a class="mnx-nav-item" data-page="refund" href="./ar--refund.html">
+                                    <i class="fas fa-rotate-left" aria-hidden="true"></i> سياسة الاسترداد</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mnx-drawer-foot" id="mnxDrawerFoot">
+                
+                <div class="mnx-guest-login">
+                    <a href="#" data-reference-target="https://console.managely.cloud/login/google" class="mnx-login-btn">
+                        تسجيل الدخول
+                    </a>
+                </div>
+                
+            </div>
+
+        </aside>
+
+        <main class="mnx-main" id="mnxMain">
+            <div id="mnxPromoNav" class="mnx-promo-banner" hidden></div>
+            <header class="mnx-topbar">
+                <div class="mnx-top-left">
+                    <button class="mnx-toggle-btn" id="mnxToggleBtn" aria-label="فتح/إغلاق القائمة"
+                        aria-expanded="false" aria-controls="mnxApp">
+                        <i class="fas fa-indent" aria-hidden="true"></i>
+                    </button>
+                    <nav class="mnx-breadcrumb mnx-hide-469" aria-label="مسار التصفح">
+                        <span id="bcMain" class="mnx-bc-main" onclick="ManiRouter.navigate('home')" role="button" tabindex="0"
+                            aria-label="العودة للمميزات">Click</span>
+                        <span class="mnx-bc-sep" aria-hidden="true"><i class="fas fa-angle-left"></i></span>
+                        <span class="mnx-bc-sub" id="bcSub">Sla</span>
+                    </nav>
+                </div>
+                <div class="mnx-top-right">
+                    
+                    <a href="#" data-reference-target="https://console.managely.cloud/login/google" class="mnx-top-btn" id="shellCtaBtn">
+                        تسجيل الدخول
+                    </a>
+                    
+
+                    <!-- Currency Selector -->
+                    <div class="mnx-curr-wrap" id="mnxCurrWrap">
+                        <button class="mnx-top-btn mnx-curr-trigger" id="mnxCurrencyTrigger"
+                            aria-label="Change Currency">
+                            <span id="mnxCurrFlag">🇪🇬</span>
+                            <span id="mnxCurrCode" class="mnx-hide-469">EGP</span>
+                            <i class="fas fa-chevron-down" id="mnxCurrChevron"></i>
+                        </button>
+                        <div class="mnx-curr-dropdown" id="mnxCurrDropdown"></div>
+                    </div>
+
+                    <a href="./en--sla.html" class="mnx-top-btn btn-ar"
+                        id="topLangBtn">
+                        EN
+                    </a>
+                </div>
+
+                <div id="mnxTopAlert" class="mnx-top-alert" aria-live="polite">
+                    <i class="fas fa-info-circle" id="mnxTopAlertIcon"></i>
+                    <span id="mnxTopAlertText"></span>
+                </div>
+            </header>
+
+            <div class="mnx-page" id="pageContainer">
+                <div class="mnx-loader" id="pageLoader" hidden role="status" aria-live="polite"
+                    aria-label="جاري التحميل">
+                    <div class="mnx-loader-premium" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="mnx-page-inner mnx-fx" id="pageContent">
+                    <div class="frag-legal" dir="rtl">
+
+    <div class="lgl-hero lgl-ri lgl-d1">
+        <div class="lgl-hero-inner">
+            <h1>دعم واضح.<br><em>وأوقات استجابة محددة.</em></h1>
+            <p class="lgl-body lgl-body--lead">
+                تحدد اتفاقية مستوى الخدمة كيف نصنف الأعطال، ومتى نرد، وكيف يتم تسليم الأعمال المخصصة وقبولها، وما هو ضمان التسليم المطبق على باقات التنفيذ المؤهلة.
+            </p>
+            <div class="lgl-hero-meta">
+                <span><i class="fas fa-calendar-alt"></i> سارية من 18 فبراير 2025</span>
+                <span><i class="fas fa-bolt"></i> الأعطال الحرجة: أول رد خلال ساعة</span>
+                <span><i class="fas fa-arrow-up-right-dots"></i> 3 مستويات للتصعيد</span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="lgl-nav-strip lgl-ri lgl-d2" aria-label="أقسام اتفاقية مستوى الخدمة">
+        <div class="lgl-nav-strip-in">
+            <a href="./ar--sla.html#sla-1" class="lgl-nav-pill"><i class="fas fa-crosshairs"></i> النطاق</a>
+            <a href="./ar--sla.html#sla-2" class="lgl-nav-pill"><i class="fas fa-layer-group"></i> الأولويات</a>
+            <a href="./ar--sla.html#sla-3" class="lgl-nav-pill"><i class="fas fa-stopwatch"></i> أوقات الاستجابة</a>
+            <a href="./ar--sla.html#sla-5" class="lgl-nav-pill"><i class="fas fa-headset"></i> التواصل</a>
+            <a href="./ar--sla.html#sla-6" class="lgl-nav-pill"><i class="fas fa-arrow-up"></i> التصعيد</a>
+            <a href="./ar--sla.html#sla-8" class="lgl-nav-pill"><i class="fas fa-handshake"></i> قبول المهام</a>
+            <a href="./ar--sla.html#implementation-guarantee" class="lgl-nav-pill"><i class="fas fa-shield-halved"></i> ضمان التنفيذ</a>
+            <a href="./ar--sla.html#sla-9" class="lgl-nav-pill"><i class="fas fa-cogs"></i> التخصيص والتدريب</a>
+        </div>
+    </nav>
+
+    <div class="lgl-layout lgl-ri lgl-d3">
+
+        <aside class="lgl-toc" aria-label="المحتويات">
+            <div class="lgl-toc-label">في هذه الصفحة</div>
+            <ul class="lgl-toc-list">
+                <li><a href="./ar--sla.html#sla-1"><span class="lgl-toc-num">1</span> ما الذي تغطيه الاتفاقية؟</a></li>
+                <li><a href="./ar--sla.html#sla-2"><span class="lgl-toc-num">2</span> مستويات الأعطال</a></li>
+                <li><a href="./ar--sla.html#sla-3"><span class="lgl-toc-num">3</span> أوقات الاستجابة والحل</a></li>
+                <li><a href="./ar--sla.html#sla-5"><span class="lgl-toc-num">4</span> قنوات الدعم</a></li>
+                <li><a href="./ar--sla.html#sla-6"><span class="lgl-toc-num">5</span> التصعيد</a></li>
+                <li><a href="./ar--sla.html#sla-7"><span class="lgl-toc-num">6</span> ما نحتاجه من العميل</a></li>
+                <li><a href="./ar--sla.html#sla-8"><span class="lgl-toc-num">7</span> تسليم وقبول المهام</a></li>
+                <li><a href="./ar--sla.html#implementation-guarantee"><span class="lgl-toc-num">8</span> ضمان تسليم التنفيذ</a></li>
+                <li><a href="./ar--sla.html#sla-9"><span class="lgl-toc-num">9</span> التخصيص والتدريب</a></li>
+                <li><a href="./ar--sla.html#sla-10"><span class="lgl-toc-num">10</span> الاستثناءات</a></li>
+            </ul>
+        </aside>
+
+        <main class="lgl-content">
+
+            <div class="lgl-stats lgl-gap-after">
+                <div class="lgl-stat-item">
+                    <div class="lgl-stat-val">1h</div>
+                    <div class="lgl-stat-label">أول رد للعطل الحرج</div>
+                </div>
+                <div class="lgl-stat-item">
+                    <div class="lgl-stat-val">24h</div>
+                    <div class="lgl-stat-label">هدف حل العطل الحرج</div>
+                </div>
+                <div class="lgl-stat-item">
+                    <div class="lgl-stat-val">3</div>
+                    <div class="lgl-stat-label">مستويات للتصعيد</div>
+                </div>
+            </div>
+
+            <div class="lgl-callout lgl-callout--blue lgl-gap-after">
+                <div class="lgl-callout-icon"><i class="fas fa-headset"></i></div>
+                <div class="lgl-callout-body">
+                    <p class="lgl-callout-title">التزامنا بالدعم</p>
+                    <p class="lgl-callout-text">
+                        تحدد هذه الاتفاقية التزامات Click بالاستجابة لأعطال النظام وأهداف الحل حسب درجة تأثير العطل على التشغيل.
+                    </p>
+                </div>
+            </div>
+
+            <section class="lgl-section" id="sla-1">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">1</span>
+                    <h2 class="lgl-sec-title">ما الذي تغطيه الاتفاقية؟</h2>
+                </div>
+                <p class="lgl-body">
+                    تغطي هذه الاتفاقية <strong>الدعم التقني والاستجابة لأعطال النظام</strong> التي تؤثر على الأداء أو الاستخدام. كما تحدد آلية تسليم وقبول الأعمال المخصصة وضمان تسليم التنفيذ لباقات التنفيذ الكاملة المؤهلة. أما طلبات التطوير والتخصيص والتحسين غير المرتبطة بعطل في النظام فلا تخضع لأهداف الاستجابة الخاصة بالأعطال، إلا إذا كانت مشمولة بنطاق عمل مكتوب ومستقل.
+                </p>
+            </section>
+
+            <section class="lgl-section" id="sla-2">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">2</span>
+                    <h2 class="lgl-sec-title">كيف نصنف الأعطال؟</h2>
+                </div>
+
+                <div class="lgl-table-wrap">
+                    <table class="lgl-table">
+                        <thead>
+                            <tr>
+                                <th>الأولوية</th>
+                                <th>ما الذي يحدث؟</th>
+                                <th>التأثير</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--red"><i class="fas fa-fire"></i> حرجة</span></td>
+                                <td>توقف كامل أو تعطل وظيفة أساسية تمنع التشغيل</td>
+                                <td>العمليات الأساسية متوقفة</td>
+                            </tr>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--amber"><i class="fas fa-exclamation-triangle"></i> عالية</span></td>
+                                <td>تأثر جزء كبير من الوظائف أو وجود تباطؤ شديد</td>
+                                <td>التشغيل متأثر بشكل واضح</td>
+                            </tr>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--blue"><i class="fas fa-minus-circle"></i> متوسطة</span></td>
+                                <td>تأثر وظيفة غير أساسية في بيئة غير حرجة</td>
+                                <td>تعطل محدود</td>
+                            </tr>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--green"><i class="fas fa-info-circle"></i> منخفضة</span></td>
+                                <td>مشكلة بسيطة بدون تأثير مباشر على الاستخدام الأساسي</td>
+                                <td>تأثير محدود جدا</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="lgl-section" id="sla-3">
+                <span id="sla-4"></span>
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">3</span>
+                    <h2 class="lgl-sec-title">متى نرد؟ وما هو هدف الحل؟</h2>
+                </div>
+
+                <div class="lgl-table-wrap">
+                    <table class="lgl-table">
+                        <thead>
+                            <tr>
+                                <th>الأولوية</th>
+                                <th>أول استجابة</th>
+                                <th>هدف الحل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--red"><i class="fas fa-fire"></i> حرجة</span></td>
+                                <td><strong>خلال ساعة</strong></td>
+                                <td>خلال 24 ساعة</td>
+                            </tr>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--amber"><i class="fas fa-exclamation-triangle"></i> عالية</span></td>
+                                <td><strong>خلال ساعتين</strong></td>
+                                <td>خلال 48 ساعة</td>
+                            </tr>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--blue"><i class="fas fa-minus-circle"></i> متوسطة</span></td>
+                                <td><strong>خلال 4 ساعات</strong></td>
+                                <td>حتى 5 أيام عمل</td>
+                            </tr>
+                            <tr>
+                                <td><span class="lgl-badge lgl-badge--green"><i class="fas fa-info-circle"></i> منخفضة</span></td>
+                                <td><strong>خلال 8 ساعات</strong></td>
+                                <td>حتى 7 أيام عمل</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lgl-callout lgl-callout--blue lgl-gap-before">
+                    <div class="lgl-callout-icon"><i class="fas fa-circle-info"></i></div>
+                    <div class="lgl-callout-body">
+                        <p class="lgl-callout-title">هدف الحل يختلف عن أول استجابة</p>
+                        <p class="lgl-callout-text">
+                            أول استجابة تعني بدء التعامل مع البلاغ وتقييمه. أما هدف الحل فهو الإطار الزمني المستهدف لمعالجة العطل وفق الأولوية المحددة أعلاه.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lgl-section" id="sla-5">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">4</span>
+                    <h2 class="lgl-sec-title">كيف تصل إلى فريق الدعم؟</h2>
+                </div>
+
+                <div class="lgl-contact-grid">
+                    <a href="./ar--sla.html" class="lgl-contact-item" onclick="ManiRouter.navigate('contact');return false;">
+                        <div class="lgl-contact-icon lgl-contact-icon--blue"><i class="fas fa-envelope-open-text"></i></div>
+                        <div>
+                            <div class="lgl-contact-label">نموذج التواصل</div>
+                            <div class="lgl-contact-value">إرسال طلب دعم</div>
+                        </div>
+                    </a>
+
+                    
+                    <a href="https://wa.me/201000019710" data-click-contact="whatsapp" target="_blank" rel="noopener noreferrer" class="lgl-contact-item">
+                        <div class="lgl-contact-icon lgl-contact-icon--green"><i class="fab fa-whatsapp"></i></div>
+                        <div>
+                            <div class="lgl-contact-label">واتساب</div>
+                            <div class="lgl-contact-value" dir="ltr">201000019710</div>
+                        </div>
+                    </a>
+                    
+
+                    
+
+                    
+                    <a href="#" data-reference-target="https://console.managely.cloud/portal/support" target="_blank" rel="noopener" class="lgl-contact-item">
+                        <div class="lgl-contact-icon lgl-contact-icon--purple"><i class="fas fa-ticket-alt"></i></div>
+                        <div>
+                            <div class="lgl-contact-label">نظام التذاكر</div>
+                            <div class="lgl-contact-value">لوحة التحكم</div>
+                        </div>
+                    </a>
+                    
+                </div>
+            </section>
+
+            <section class="lgl-section" id="sla-6">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">5</span>
+                    <h2 class="lgl-sec-title">ماذا يحدث إذا احتاج البلاغ إلى تصعيد؟</h2>
+                </div>
+
+                <div class="lgl-steps">
+                    <div class="lgl-step">
+                        <div class="lgl-step-dot">L1</div>
+                        <div class="lgl-step-body">
+                            <p class="lgl-step-title">فريق الدعم</p>
+                            <p class="lgl-step-text">استلام البلاغ، تأكيده، جمع المعلومات وإجراء التقييم الأولي.</p>
+                        </div>
+                    </div>
+                    <div class="lgl-step">
+                        <div class="lgl-step-dot">L2</div>
+                        <div class="lgl-step-body">
+                            <p class="lgl-step-title">المدير التقني</p>
+                            <p class="lgl-step-text">تخصيص الموارد المطلوبة وإشراك مهندسين أكثر خبرة عند الحاجة.</p>
+                        </div>
+                    </div>
+                    <div class="lgl-step">
+                        <div class="lgl-step-dot">L3</div>
+                        <div class="lgl-step-body">
+                            <p class="lgl-step-title">الإدارة العليا</p>
+                            <p class="lgl-step-text">التدخل لتسريع المعالجة وتقليل أثر المشكلة على أعمال العميل.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lgl-section" id="sla-7">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">6</span>
+                    <h2 class="lgl-sec-title">ما الذي نحتاجه منك لمعالجة البلاغ؟</h2>
+                </div>
+
+                <ul class="lgl-list">
+                    <li>وصف واضح ودقيق للمشكلة.</li>
+                    <li>لقطات شاشة أو سجلات النظام عند توفرها.</li>
+                    <li>خطوات إعادة ظهور المشكلة إن أمكن.</li>
+                    <li>التعاون مع فريق الدعم في خطوات التشخيص.</li>
+                    <li>توفير بيئة اختبار عند الحاجة إذا طلبها الفريق الفني.</li>
+                </ul>
+            </section>
+
+            <section class="lgl-section" id="sla-8">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">7</span>
+                    <h2 class="lgl-sec-title">تسليم وقبول المهام المخصصة</h2>
+                </div>
+
+                <div class="lgl-callout lgl-callout--blue">
+                    <div class="lgl-callout-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="lgl-callout-body">
+                        <p class="lgl-callout-title">فترة مراجعة قياسية: 5 أيام عمل</p>
+                        <p class="lgl-callout-text">
+                            بعد تسليم مهمة أو تطوير مخصص، يحصل العميل عادة على <strong>5 أيام عمل</strong> لاختبار التسليم ومراجعته مقابل النطاق المتفق عليه.
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="lgl-list">
+                    <li><strong>خلال فترة المراجعة:</strong> يمكن الإبلاغ عن الأخطاء أو أي اختلاف عن المتطلبات الأصلية، ويتم التعامل معها دون تكلفة إضافية.</li>
+                    <li><strong>عدم وجود ملاحظات:</strong> إذا انتهت فترة المراجعة دون ملاحظات رسمية، تعتبر المهمة مقبولة وتغلق.</li>
+                    <li><strong>بعد الإغلاق:</strong> أي تعديل جديد أو تغيير في النطاق يعامل كطلب جديد يخضع للتقييم والجدولة وقد تترتب عليه تكلفة إضافية.</li>
+                </ul>
+            </section>
+
+
+            <section class="lgl-section" id="implementation-guarantee">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">8</span>
+                    <h2 class="lgl-sec-title">ضمان تسليم التنفيذ</h2>
+                </div>
+
+                <div class="lgl-callout lgl-callout--green">
+                    <div class="lgl-callout-icon"><i class="fas fa-shield-halved"></i></div>
+                    <div class="lgl-callout-body">
+                        <p class="lgl-callout-title">نلتزم بالنطاق المتفق عليه، أو نعيد لك قيمة التنفيذ</p>
+                        <p class="lgl-callout-text">
+                            في باقات التنفيذ الكاملة المؤهلة، يتم توثيق نطاق العمل والمخرجات ومعايير القبول والاعتماديات وأي مراحل تسليم متفق عليها كتابة قبل بدء العمل.
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="lgl-list lgl-gap-before">
+                    <li><strong>النطاق المكتوب أولا:</strong> ينطبق الضمان فقط على المخرجات المذكورة صراحة في نطاق التنفيذ المعتمد أو أمر العمل.</li>
+                    <li><strong>المراجعة والإخطار:</strong> يراجع العميل الأعمال المسلمة وفقا لآلية القبول الموضحة أعلاه، ويبلغ كتابة عن أي جزء جوهري غير منفذ من النطاق خلال فترة المراجعة المطبقة.</li>
+                    <li><strong>المعالجة أولا:</strong> نعالج أي انحراف مؤكد عن النطاق المتفق عليه دون تكلفة إضافية خلال مهلة المعالجة المحددة في نطاق التنفيذ أو أمر العمل.</li>
+                    <li><strong>متى يستحق الاسترداد:</strong> إذا ظل جزء جوهري من النطاق المشمول غير منفذ بعد انتهاء مهلة المعالجة المطبقة، نعيد قيمة رسوم التنفيذ المدفوعة للباقة المؤهلة.</li>
+                    <li><strong>الباقات المشمولة:</strong> ينطبق هذا الضمان فقط على باقات التنفيذ الكاملة التي تنص صراحة على شمول ضمان التنفيذ.</li>
+                    <li><strong>غير مشمول:</strong> اشتراك الكلاود، وباقات ساعات التدريب المستقلة، وباقات ساعات التخصيص المستقلة، وخدمات أو رسوم الأطراف الثالثة، وطلبات التغيير المعتمدة، وأي أعمال خارج النطاق المتفق عليه.</li>
+                    <li><strong>اعتماديات العميل:</strong> تتوقف مدد التسليم والمعالجة خلال أي تأخير ناتج عن عدم توفير صلاحيات الوصول أو البيانات أو الاعتمادات أو الملاحظات أو وصول الأطراف الثالثة أو أي متطلبات تقع مسؤوليتها على العميل.</li>
+                    <li><strong>الأعمال المقبولة:</strong> أي مخرجات تم قبولها رسميا، أو اعتبرت مقبولة بعد انتهاء فترة المراجعة وفقا لآلية القبول أعلاه، تعد مكتملة لأغراض هذا الضمان.</li>
+                </ul>
+
+                <div class="lgl-callout lgl-callout--blue lgl-gap-before">
+                    <div class="lgl-callout-icon"><i class="fas fa-circle-info"></i></div>
+                    <div class="lgl-callout-body">
+                        <p class="lgl-callout-title">منفصل عن ضمان استرداد الاشتراك خلال 14 يوما</p>
+                        <p class="lgl-callout-text">
+                            ضمان تسليم التنفيذ يخص باقات التنفيذ المؤهلة. أما سياسة الاسترداد خلال 14 يوما فتخص اشتراك Click السحابي الأساسي وفقا لشروطها الخاصة.
+                            <a class="lgl-plain-link" href="./ar--refund.html">راجع سياسة استرداد الاشتراك</a>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lgl-section" id="sla-9">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">9</span>
+                    <h2 class="lgl-sec-title">التخصيص والتدريب</h2>
+                </div>
+
+                <div class="lgl-callout lgl-callout--amber">
+                    <div class="lgl-callout-icon"><i class="fas fa-circle-info"></i></div>
+                    <div class="lgl-callout-body">
+                        <p class="lgl-callout-title">الاشتراك القياسي لا يشمل تخصيصا مفتوحا</p>
+                        <p class="lgl-callout-text">
+                            باقات الاشتراك الأساسية تمنح الوصول إلى المنصة كما هي، ولا تتضمن تلقائيا تطويرات مخصصة أو تعديلات برمجية خاصة.
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="lgl-list">
+                    <li><strong>الالتزامات الرسمية:</strong> أي اتفاق على تخصيص مجاني أو إضافة أو خصم خاص يجب أن يصدر رسميا من بريد على نطاق <strong>@managely.cloud</strong>.</li>
+                    <li><strong>التدريب المشمول:</strong> يتم وفق الساعات أو الحصص المحددة في الباقة المختارة.</li>
+                    <li><strong>التدريب الإضافي:</strong> يحتسب كخدمة مهنية منفصلة عند تجاوز الحصة المشمولة.</li>
+                </ul>
+            </section>
+
+            <section class="lgl-section" id="sla-10">
+                <div class="lgl-sec-head">
+                    <span class="lgl-sec-num">10</span>
+                    <h2 class="lgl-sec-title">ما الذي لا تغطيه هذه الاتفاقية؟</h2>
+                </div>
+
+                <ul class="lgl-list">
+                    <li>الأعطال الناتجة عن الشبكات الخارجية أو مزود خدمة الإنترنت خارج البنية التحتية التي نديرها.</li>
+                    <li>الأعطال الناتجة عن تدخلات طرف ثالث خارج نطاق مسؤوليتنا.</li>
+                    <li>طلبات التخصيص والتطوير والتحسين غير المرتبطة مباشرة بعطل في النظام.</li>
+                </ul>
+
+                
+                <div class="lgl-callout lgl-callout--red lgl-gap-before">
+                    <div class="lgl-callout-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="lgl-callout-body">
+                        <p class="lgl-callout-title">تعتقد أن هناك إخلالا بالـSLA؟</p>
+                        <p class="lgl-callout-text">
+                            تواصل معنا مباشرة على واتساب:
+                            <a class="lgl-plain-link" href="https://wa.me/201000019710" data-click-contact="whatsapp" target="_blank" rel="noopener noreferrer" dir="ltr">
+                                <strong>201000019710</strong>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                
+            </section>
+
+        </main>
+    </div>
+
+    <div class="lgl-cta">
+        
+        
+        
+        
+
+
+
+
+
+
+<section class="mcta">
+    <div class="mcta-box">
+        <h2>دعم واضح عندما يحتاج عملك إليه.</h2>
+        <p class="mcta-p">راجع أوقات الاستجابة، أو تواصل مع فريق الدعم إذا كان لديك بلاغ قائم.</p>
+        <div class="mcta-actions">
+            
+            
+            <a href="#" data-reference-target="https://console.managely.cloud/login/google" class="mni-btn mni-btn--white track-seo-lead" aria-label="ابدأ مجانا">ابدأ مجانا <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            
+            <a href="./ar--support.html" data-page="support" onclick="if(typeof ManiRouter!=='undefined'){ManiRouter.navigate('support'); return false;}" class="mni-btn mni-btn--white" aria-label="الأسعار">الأسعار <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+        </div>
+        <div class="mcta-social">
+            <a href="https://www.linkedin.com/company/101595309/" data-click-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/201000019710" data-click-contact="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/clickbs.net" data-click-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            
+            <a href="https://www.youtube.com/@click-business-soluti" data-click-social="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</section>
+    </div>
+
+</div>
+                </div>
+
+                
+                
+
+
+                
+
+
+            </div>
+        </main>
+    </div>
+
+    <div id="mnx-analytics-data" hidden data-gtm="G-JL5FQYWE92"
+        data-pixel="1282882946082791"></div>
+<div id="appInstallModal" class="app-modal-overlay"
+     data-ghaith="https://wa.me/201000019710">
+    <div class="app-modal-box" role="dialog" aria-modal="true" aria-labelledby="simAppTitle">
+        <button class="app-modal-close" onclick="closeDemoModal()" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6 18 18M18 6 6 18" />
+            </svg>
+        </button>
+        <ol class="dr-track" id="drTrack" aria-label="خطوات طلب التجربة"><li data-s="1">بياناتك</li><li data-s="2">الكود</li><li data-s="3">جاهز</li></ol>
+        <div class="app-modal-header" id="drHead">
+            <span class="sim-app-ico" id="simAppIco" hidden>
+                <img id="simAppIcon" src="" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </span>
+            <h3 id="simAppTitle"></h3>
+            <p id="drSub"></p>
+        </div>
+        <div class="app-modal-body">
+            <p class="dr-msg" id="drMsg" role="alert"></p>
+
+            <div class="dr-step is-on" id="drStep1">
+                <div class="dr-field" id="drNameField">
+                    <label for="drName">اسمك</label>
+                    <input type="text" id="drName" autocomplete="name" required value="">
+                </div>
+                <div class="dr-field" id="drEmailField">
+                    <label for="drEmail">البريد الإلكتروني</label>
+                    <input type="email" id="drEmail" autocomplete="email" inputmode="email" dir="ltr">
+                </div>
+                <div class="dr-field" id="drPhoneField">
+                    <label for="drPhone" id="drPhoneLabel">رقم الواتساب</label>
+                    <input type="tel" id="drPhone" autocomplete="tel" inputmode="tel" value="">
+                    <p class="dr-hint" id="drPhoneHint">اختياري، للتواصل معك عند الحاجة.</p>
+                </div>
+                <button class="sim-deploy-btn dr-submit" id="drSubmit" onclick="drRequest()">
+                    <span class="dr-submit-l"><span class="dr-submit-wa" id="drSubmitWa" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span><span id="drSubmitText"></span></span><span class="dr-submit-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>١٥ ثانية</span>
+                </button>
+                <p class="dr-consent">بالمتابعة أنت توافق على تواصلنا معك بخصوص هذه التجربة. اطّلع على <a href="./ar--privacy.html">سياسة الخصوصية</a>.</p>
+            </div>
+
+            <div class="dr-step" id="drStep2">
+                <div class="dr-peek" id="drPeek" hidden aria-hidden="true">
+                    <img class="dr-peek-av" src="./reference-assets/49444a44fbc77e635f.png" alt="" width="34" height="34" loading="lazy" decoding="async">
+                    <div class="dr-peek-b">
+                        <div class="dr-peek-n">Click</div>
+                        <div class="dr-peek-t">كود التحقق الخاص بك <b>••••••</b></div>
+                        <div class="dr-peek-m">الآن</div>
+                    </div>
+                </div>
+                <div class="dr-otp" id="drOtp"><span class="dr-otp-c" style="--i:0" aria-hidden="true"></span><span class="dr-otp-c" style="--i:1" aria-hidden="true"></span><span class="dr-otp-c" style="--i:2" aria-hidden="true"></span><span class="dr-otp-c" style="--i:3" aria-hidden="true"></span><span class="dr-otp-c" style="--i:4" aria-hidden="true"></span><span class="dr-otp-c" style="--i:5" aria-hidden="true"></span><input class="dr-code" id="drCode" inputmode="numeric" autocomplete="one-time-code"
+                        maxlength="6" pattern="[0-9]*" aria-label="كود التحقق"></div>
+                <div class="dr-code-meta">
+                    <button type="button" id="drEdit" onclick="drShow(1)">تعديل الرقم</button>
+                    <button type="button" id="drResend" onclick="drRequest(true)" disabled></button>
+                </div>
+                <span class="dr-nudge" id="drNudge" aria-live="polite"></span>
+            </div>
+
+            <div class="dr-step" id="drStep3"></div>
+            <div class="dr-step" id="drStep4"></div>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+
+    
+
+    
+
+    <script>
+        document.addEventListener('click', function (e) {
+            var q = e.target.closest('.sl-faq-q');
+            if (!q) return;
+            var item = q.closest('.sl-faq-item');
+            if (!item) return;
+            var ans = item.querySelector('.sl-faq-a');
+            var isOpen = item.classList.contains('open');
+            document.querySelectorAll('.sl-faq-item.open').forEach(function (i) {
+                i.classList.remove('open');
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                if (ans) ans.style.setProperty('--open-h', ans.scrollHeight + 'px');
+            }
+        });
+    </script>
+
+
+    
+
+    
+
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    <script>
+    /* Topbar: tinted while the hero is under it, plain white once the hero
+       is scrolled past. Threshold = the current page's hero height. */
+    (function () {
+        var tb = document.querySelector('.mnx-topbar');
+        var sc = document.getElementById('pageContainer');
+        if (!tb || !sc) return;
+        var pc = document.getElementById('pageContent') || sc;
+        var ticking = false, threshold = 60;
+        function measure() {
+            var hero = pc.querySelector('.appx-hero, .au-hero');
+            threshold = hero ? Math.max(60, hero.offsetHeight - 64) : 60;
+        }
+        function update() { tb.classList.toggle('is-scrolled', sc.scrollTop > threshold); ticking = false; }
+        sc.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+        if (window.MutationObserver) { new MutationObserver(function () { setTimeout(function () { measure(); update(); }, 40); }).observe(pc, { childList: true }); }
+        window.addEventListener('resize', function () { measure(); update(); }, { passive: true });
+        measure(); update();
+    })();
+    </script>
+<script src="./replica.js"></script><script src="./replica-advisor-bridge.js"></script><script src="./replica-advisor.js?v=5f27f7e37f"></script></body>
+
+</html>

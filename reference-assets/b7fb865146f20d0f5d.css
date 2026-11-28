@@ -1,0 +1,964 @@
+/* ═══════════════════════════════════════════════════════════════
+   PAGE: Blog | Namespace: blg-* | File: /static/css/shell/mani-blog-ltr.css
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-blog {
+    color: var(--ink2);
+    line-height: 1.6;
+}
+
+:where(.pg-blog) a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ── Layout ── */
+.blg-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BLOG INDEX
+   ════════════════════════════════════════════════════════════════ */
+.blg-index-hero {
+    padding: 64px 24px 32px;
+    text-align: center;
+    background: var(--white);
+}
+
+.blg-index-h1 {
+    font-weight: 700;
+    color: var(--ink);
+    line-height: var(--lh-head, 1.2);
+    letter-spacing: calc(-.5px * var(--track));
+    margin-bottom: 12px;
+}
+
+.blg-index-sub {
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* ── Cards Grid ── */
+.blg-grid-section {
+    padding: 48px 24px 80px;
+}
+
+.blg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.blg-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 32px 28px;
+    text-decoration: none;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.blg-card:hover {
+    border-color: var(--mist);
+    box-shadow: var(--sh-m);
+}
+
+.blg-card-category {
+    display: inline-block;
+    align-self: flex-start;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: calc(0.5px * var(--track));
+    color: var(--blue);
+    background: var(--blue-l);
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    border: 1px solid var(--blue-xl);
+}
+
+.blg-card-title {
+    font-weight: 700;
+    color: var(--ink);
+    line-height: var(--lh-head, 1.3);
+    letter-spacing: calc(-.3px * var(--track));
+    margin-bottom: 10px;
+}
+
+.blg-card-desc {
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.blg-card-meta {
+    display: flex;
+    gap: 22px;
+    font-weight: 700;
+    color: var(--silver);
+}
+
+@media (max-width: 900px) {
+    .blg-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 720px;
+    }
+}
+
+@media (max-width: 600px) {
+    .blg-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BLOG ARTICLE
+   ════════════════════════════════════════════════════════════════ */
+.blg-article-wrap {
+    padding: 48px 0px 80px;
+    background: var(--white);
+}
+
+.blg-article {
+    max-width: 760px;
+    margin: 0 auto;
+    /* The wrapper (.blg-article-wrap) is deliberately 0 on the sides, and .blg-interaction
+       carries its own 24px — the article body had NO gutter at all, so on any viewport
+       narrower than 760px the text ran into the screen edges. border-box keeps the desktop
+       column at exactly 760px so nothing below it shifts. */
+    padding-inline: 24px;
+    box-sizing: border-box;
+}
+
+/* ── Header ── */
+.blg-header {
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.blg-meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    align-items: center;
+    margin-bottom: 24px;
+    font-weight: 700;
+    color: var(--silver);
+}
+
+.blg-category-tag {
+    background: var(--blue-l);
+    color: var(--blue);
+    padding: 4px 14px;
+    border-radius: 100px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: calc(0.5px * var(--track));
+    border: 1px solid var(--blue-xl);
+}
+
+.blg-h1 {
+    font-weight: 700;
+    color: var(--ink);
+    line-height: var(--lh-head, 1.2);
+    letter-spacing: calc(-.5px * var(--track));
+    margin-bottom: 20px;
+}
+
+.blg-intro {
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.75;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* ── Body Sections ── */
+.blg-body {
+    margin-bottom: 56px;
+}
+
+.blg-section {
+    margin-bottom: 36px;
+}
+
+.blg-h2 {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: var(--lh-head, 1.3);
+}
+
+.blg-section p {
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ── Related Links ── */
+.blg-related {
+    /* Sibling of .blg-article inside .blg-article-wrap, which is 0 on the sides — without
+       this the related-topic cards ran into the screen edges on mobile. Padding (not margin)
+       so the divider above stays full-bleed while the cards inset, matching .blg-article. */
+    padding: 36px 24px 0;
+}
+
+.blg-related .blg-related-h3 {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.blg-related-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.blg-related-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    color: var(--ink2);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.blg-related-link:hover {
+    border-color: var(--blue);
+    box-shadow: var(--sh-s);
+}
+
+.blg-related-link i {
+    color: var(--silver);
+    transition: color .2s;
+}
+
+.blg-related-link:hover i {
+    color: var(--blue);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BLOG INTERACTION & COMMENTS
+   ════════════════════════════════════════════════════════════════ */
+.blg-interaction {
+    margin: 48px 24px 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--mist);
+}
+
+.blg-voting {
+    display: flex;
+    gap: 22px;
+    margin-bottom: 48px;
+}
+
+.blg-vote-btn {
+    border: 1px solid var(--mist);
+    background: var(--snow);
+    color: var(--slate);
+    transition: all 0.2s ease;
+}
+
+.blg-vote-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease, fill 0.2s ease, stroke 0.2s ease;
+}
+
+.blg-vote-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.blg-vote-btn#btn-like:hover svg {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.blg-vote-btn#btn-dislike:hover svg {
+    transform: translateY(2px) scale(1.05);
+}
+
+.blg-vote-btn.is-active {
+    background: var(--blue-l);
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.blg-vote-btn.is-active svg {
+    fill: var(--blue);
+    stroke: var(--blue);
+}
+
+.blg-h3 {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: var(--lh-head, 1.3);
+}
+
+.blg-input {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--mist);
+    border-radius: var(--r-m);
+    background: var(--snow);
+    color: var(--ink2);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.blg-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: var(--ring);
+}
+
+.blg-comment-status {
+    display: none;
+    color: var(--green);
+    margin-top: 14px;
+    font-weight: 600;
+}
+
+.blg-comments-list {
+    margin-top: 48px;
+}
+
+.blg-comment-item {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    padding: 20px 24px;
+    border-radius: var(--r-xl);
+    margin-bottom: 16px;
+}
+
+.blg-comment-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.blg-comment-meta strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.blg-comment-meta span {
+    color: var(--silver);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.blg-comment-text {
+    color: var(--slate);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ── Custom Scroll Area For Comments ── */
+.blg-comments-scroll-area {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-inline-end: 12px;
+}
+
+[dir="rtl"] .blg-comments-scroll-area {
+    padding-right: 0;
+    padding-left: 12px;
+}
+
+.blg-comments-scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.blg-comments-scroll-area::-webkit-scrollbar-track {
+    background: var(--snow);
+    border-radius: 10px;
+}
+
+.blg-comments-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--mist);
+    border-radius: 10px;
+}
+
+.blg-comments-scroll-area::-webkit-scrollbar-thumb:hover {
+    background: var(--silver);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BLOG TUTORIAL: Code Blocks, Callouts, Steps
+   Append to: /static/css/shell/mani-blog-ltr.css
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── Code Block Wrapper ── */
+.blg-code-wrap {
+    margin: 16px 0 20px;
+    border-radius: var(--r-l);
+    overflow: hidden;
+    border: 1px solid var(--code-surface);
+    background: var(--code-bg);
+    direction: ltr;
+    text-align: start;
+}
+
+.blg-code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--code-surface);
+    border-bottom: 1px solid var(--code-line);
+}
+
+.blg-code-lang {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: calc(0.8px * var(--track));
+    color: var(--silver);
+}
+
+.blg-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border: 1px solid var(--code-ink);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--silver);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.blg-copy-btn:hover {
+    background: var(--code-line);
+    color: var(--mist);
+    border-color: var(--slate);
+}
+
+.blg-copy-btn.is-copied {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* ── Code Content ── */
+pre.blg-code {
+    margin: 0;
+    padding: 20px 22px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--code-bg);
+}
+
+pre.blg-code code {
+    /* Code keeps a monospace face in both languages: the text face is only
+       inherited (mani-type.css), so naming one here is enough. */
+    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
+    line-height: 1.75;
+    color: var(--mist);
+    white-space: pre;
+    word-break: normal;
+    word-wrap: normal;
+    tab-size: 4;
+}
+
+/* Scrollbar inside code blocks */
+pre.blg-code::-webkit-scrollbar {
+    height: 6px;
+}
+
+pre.blg-code::-webkit-scrollbar-track {
+    background: var(--code-surface);
+    border-radius: 10px;
+}
+
+pre.blg-code::-webkit-scrollbar-thumb {
+    background: var(--code-ink);
+    border-radius: 10px;
+}
+
+pre.blg-code::-webkit-scrollbar-thumb:hover {
+    background: var(--slate);
+}
+
+/* ── Callout Boxes (Warning / Tip / Note) ── */
+.blg-callout {
+    display: flex;
+    gap: 14px;
+    padding: 18px 22px;
+    border-radius: var(--r-l);
+    margin: 16px 0 20px;
+    border: 1px solid;
+}
+
+.blg-callout-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-top: 1px;
+}
+
+.blg-callout-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.blg-callout-body strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.blg-callout-body p {
+    font-weight: 400;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Warning */
+.blg-callout--warning {
+    background: var(--amber-l);
+    border-color: var(--amber);
+}
+
+.blg-callout--warning .blg-callout-icon {
+    background: var(--amber);
+    color: var(--amber-d);
+}
+
+.blg-callout--warning strong {
+    color: var(--amber-d);
+}
+
+.blg-callout--warning p {
+    color: var(--amber-d);
+}
+
+/* Tip */
+.blg-callout--tip {
+    background: var(--green-l);
+    border-color: var(--green-xl);
+}
+
+.blg-callout--tip .blg-callout-icon {
+    background: var(--green);
+    color: var(--green-d);
+}
+
+.blg-callout--tip strong {
+    color: var(--green-d);
+}
+
+.blg-callout--tip p {
+    color: var(--green-d);
+}
+
+/* Note */
+.blg-callout--note {
+    background: var(--blue-l);
+    border-color: var(--blue-xl);
+}
+
+.blg-callout--note .blg-callout-icon {
+    background: var(--blue);
+    color: var(--ink2);
+}
+
+.blg-callout--note strong {
+    color: var(--blue-d);
+}
+
+.blg-callout--note p {
+    color: var(--blue-h);
+}
+
+/* ── Ordered Steps ── */
+.blg-steps {
+    counter-reset: blg-step;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 20px;
+}
+
+.blg-step-item {
+    counter-increment: blg-step;
+    position: relative;
+    padding-block: 14px 14px;
+    padding-inline: 56px 18px;
+    margin-bottom: 10px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.65;
+}
+
+.blg-step-item::before {
+    content: counter(blg-step);
+    position: absolute;
+    inset-inline-start: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    color: white;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+/* RTL Steps */
+[dir="rtl"] .blg-step-item {
+    padding: 14px 56px 14px 18px;
+}
+
+[dir="rtl"] .blg-step-item::before {
+    left: auto;
+    right: 16px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .blg-code-header {
+        padding: 6px 12px;
+    }
+
+    pre.blg-code {
+        padding: 16px 14px;
+    }
+
+    .blg-callout {
+        padding: 14px 16px;
+    }
+
+    .blg-step-item {
+        padding-inline-start: 48px;
+    }
+
+    [dir="rtl"] .blg-step-item {
+        padding-left: 14px;
+        padding-right: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .blg-related-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   Added: Key-takeaways box + inline (mid-article) CTA
+   Backward-compatible — only render when the data provides them.
+   ============================================================ */
+.blg-takeaways {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 22px 26px;
+    margin: 28px 0 34px;
+}
+.blg-takeaways-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--blue-d);
+    margin-bottom: 14px;
+}
+.blg-takeaways-title i { color: var(--blue);}
+.blg-takeaways-list {
+    margin: 0;
+    padding-inline-start: 22px;
+    display: grid;
+    gap: 10px;
+}
+.blg-takeaways-list li {
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.blg-inline-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--snow) 0%, var(--blue-l) 100%);
+    border: 1px solid var(--blue-xl);
+    border-radius: var(--r-l, 18px);
+    padding: 22px 26px;
+    margin: 30px 0;
+}
+.blg-inline-cta-text {
+    margin: 0;
+    color: var(--ink);
+    flex: 1 1 300px;
+}
+.blg-inline-cta .mni-btn { flex: 0 0 auto; white-space: nowrap; }
+
+/* ── YouTube video block (lazy facade → loads the iframe only on click) ── */
+.blg-video { margin: 30px 0; }
+.blg-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    /* The video's own thumbnail, given by the template as --thumb. */
+    background: var(--thumb, none) center / cover no-repeat var(--ink);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--sh-modal);
+}
+.blg-video-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .05), rgba(0, 0, 0, .38));
+    transition: background .2s ease;
+}
+.blg-video-frame:hover::after { background: linear-gradient(180deg, rgba(0, 0, 0, .02), rgba(0, 0, 0, .22)); }
+.blg-video-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .94);
+    color: var(--red);
+    box-shadow: var(--sh-dark);
+    transition: transform .2s ease, background .2s ease;
+}
+.blg-video-frame:hover .blg-video-play { transform: scale(1.08); background: var(--white); }
+.blg-video-play i { margin-inline-start: 5px; }
+.blg-video-iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+.blg-video-frame.is-playing { cursor: default; background: #000; }
+.blg-video-frame.is-playing::after,
+.blg-video-frame.is-playing .blg-video-play { display: none; }
+.blg-video-cap { margin-top: 10px; color: var(--slate); text-align: center; }
+
+/* ── Comparison table block ── */
+.blg-table-wrap { margin: 28px 0; overflow-x: auto; border-radius: var(--r-xl); background: var(--snow);
+    border: 1px solid var(--mist); }
+.blg-table { width: 100%; border-collapse: collapse;min-width: 520px; background: var(--white); }
+.blg-table thead th {
+    background: var(--snow);
+    color: var(--ink);
+    font-weight: 800;
+    text-align: start;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--mist);
+    white-space: nowrap;
+}
+.blg-table th[scope="row"] { text-align: start; font-weight: 700; color: var(--ink); background: var(--snow); }
+.blg-table td, .blg-table th { padding: 13px 16px; border-bottom: 1px solid var(--snow); line-height: 1.6; vertical-align: top; }
+.blg-table tbody tr:last-child td, .blg-table tbody tr:last-child th { border-bottom: 0; }
+.blg-table td { color: var(--slate); }
+/* highlight the "ours / enterprise" column (2nd column, index 1) */
+.blg-table .blg-th-ours { background: var(--blue-l); color: var(--blue-h); }
+.blg-table .blg-td-ours { background: var(--blue-l); color: var(--blue-d); font-weight: 600; }
+.blg-table tbody tr:hover td, .blg-table tbody tr:hover th { background: var(--snow); }
+.blg-table tbody tr:hover .blg-td-ours { background: var(--blue-l); }
+
+/* Blog pages: recolor the top bar to the drawer surface ONLY while a popup
+   overlay is visible (e.g. the exit-intent popup). */
+body:has(.mnx-popup-overlay.is-visible) .mnx-topbar {
+    background: var(--mnx-drawer-surface);
+}
+
+/* Empty state for the blog index (no articles published yet). */
+.blg-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 56px 24px;
+    color: var(--slate);
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+}
+
+/* ==========================================================================
+   THE IMPLEMENTATION OFFER INSIDE AN IMPLEMENTATION ARTICLE
+   ==========================================================================
+
+   It sits between the takeaways and the first heading, where the reader has
+   just been told what an implementation costs and is deciding whether to run
+   one. It borrows the takeaways box's shape on purpose - same border, same
+   radius, same rhythm - so it reads as part of the article rather than an
+   advert dropped into it, and it is blue where that box is grey because this
+   one is the only thing on the page asking for a decision. */
+
+.blg-implbox {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    margin: 28px 0 34px;
+    padding: 22px 26px;
+    border: 2px solid var(--blue, #2563eb);
+    border-radius: var(--r-xl, 22px);
+    background: var(--ice, #eff6ff);
+}
+
+.blg-implbox-eye {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: calc(.04em * var(--track));
+    text-transform: uppercase;
+    color: var(--blue-d, #1e40af);
+}
+
+.blg-implbox-p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.75;
+    color: var(--ink, #0b1120);
+}
+
+.blg-implbox-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.blg-implbox-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--white, #fff);
+    color: var(--blue, #2563eb);
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* The third tag is the conclusion of the other two, not a third place. */
+.blg-implbox-tag--plain {
+    background: transparent;
+    color: var(--slate, #64748b);
+    padding-inline: 2px;
+}
+
+.blg-implbox-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--blue, #2563eb);
+    text-decoration: none;
+}
+
+.blg-implbox-go i {
+    font-size: 13px;
+    transition: transform .18s ease;
+}
+
+.blg-implbox-go:hover i {
+    transform: translateX(3px);
+}
+
+[dir="rtl"] .blg-implbox-go:hover i {
+    transform: translateX(-3px);
+}
+
+@media (max-width: 600px) {
+    .blg-implbox {
+        padding: 18px 18px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FROM THE TEMPLATE
+   These were style="" attributes in fragments/{en,ar}/. Each is a class
+   on the same element now, written after the element's own class so it
+   still wins where the attribute did.
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-blog .blg-row {
+    display: flex;
+    gap: 14px;
+}
+
+/* What the reader's own comment is waiting for, in place of the form. */
+.blg-comment-note {
+    padding: 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.blg-comment-note--pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.blg-comment-note--approved {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.blg-comment-note--rejected {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.blg-comments-empty {
+    color: var(--silver);
+    font-size: var(--fs-body);
+    text-align: center;
+    padding: 20px;
+}
+
+/* The off-screen field the copy button falls back on. */
+.blg-copy-buffer {
+    position: fixed;
+    opacity: 0;
+}

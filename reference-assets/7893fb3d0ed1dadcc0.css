@@ -1,0 +1,183 @@
+/*
+FAQ Component Styles
+*/
+
+.frag-faq {
+    --pb: var(--ink);
+    --pd: var(--ink);
+    --pl: var(--blue-l);
+    --td: var(--slate);
+    --tm: var(--slate);
+    --bl: var(--mist);
+    --bgl: var(--snow);
+    --bgw: var(--white);
+    color: var(--td);
+    line-height: 1.8;
+    padding-bottom: 80px;
+}
+
+:where(.frag-faq) a {
+    text-decoration: none;
+    color: var(--pb);
+    font-weight: 600;
+    transition: .2s;
+}
+
+:where(.frag-faq) a:hover {
+    color: var(--pd);
+    text-decoration: underline;
+}
+
+.ffq-c {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@keyframes ffqIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.ffq-fi {
+    opacity: 0;
+    animation: ffqIn .5s cubic-bezier(.22, 1, 0.36, 1) forwards;
+}
+
+.ffq-hd {
+    text-align: center;
+    padding: 72px 24px 36px;
+    margin-bottom: 48px;
+}
+
+.ffq-hd h1 {
+    font-weight: 800;
+    color: var(--pb);
+    margin-bottom: 12px;
+    letter-spacing: calc(-.5px * var(--track));
+}
+
+.ffq-hd p {
+    font-weight: 400;
+    color: var(--tm);
+    font-weight: 400;
+}
+
+.ffq-paper {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 56px 44px;
+}
+
+.ffq-sec-title {
+    font-weight: 700;
+    color: var(--pd);
+    margin: 40px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bl);
+}
+
+.ffq-sec-title:first-of-type {
+    margin-top: 0;
+}
+
+.ffq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ffq-item {
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    background: var(--snow);
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.ffq-item:hover {
+    border-color: var(--pb);
+}
+
+.ffq-item.open {
+    border-color: var(--pb);
+    background: var(--bgw);
+    box-shadow: var(--sh-s);
+}
+
+.ffq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--td);
+    gap: 22px;
+    user-select: none;
+}
+
+.ffq-q i {
+    color: var(--tm);
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.ffq-item.open .ffq-q i {
+    transform: rotate(180deg);
+    color: var(--pb);
+}
+
+.ffq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ffq-a-inner {
+    padding: 0 24px 24px;
+    font-weight: 400;
+    color: var(--tm);
+    line-height: 1.7;
+}
+
+@media(max-width: 900px) {
+    .ffq-hd {
+        padding: 56px 20px 28px;
+    }
+
+    .ffq-paper {
+        padding: 32px 20px;
+    }
+
+    .ffq-q {
+        padding: 16px 20px;
+    }
+}
+/* ═══════════════════════════════════════════════════════════════
+   FROM THE TEMPLATE
+   These were style="" attributes in fragments/{en,ar}/. Each is a class
+   on the same element now, written after the element's own class so it
+   still wins where the attribute did.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* The page arrives in three steps. */
+.ffq-fi.ffq-in-1 { animation-delay: .1s; }
+.ffq-fi.ffq-in-2 { animation-delay: .2s; }
+.ffq-paper.ffq-in-3 { animation-delay: .3s; }
+
+/* An open answer, to its own height (--open-h, from the script). */
+.ffq-item.open .ffq-a {
+    max-height: var(--open-h, none);
+}

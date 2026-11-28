@@ -1,0 +1,6052 @@
+/* ═══════════════════════════════════════════════════════════════
+   PAGE: Home | Namespace: hm-* | File: /static/css/shell/mani-home-ltr.css
+
+   Read top to bottom, this file is the page top to bottom. Every block
+   below owns one <section> of fragments/{en,ar}/home.html, in the order
+   the visitor meets them, and holds that section's rules AND its
+   breakpoints - nothing about a section is styled anywhere else in this
+   file. Shared pieces (the section head, the reveal) live in
+   FOUNDATIONS and nowhere else.
+
+   CONTENTS
+     00  FOUNDATIONS
+     01  HERO
+     02  HOW IT WORKS
+     03  AUTOMATION
+     04  ONE SUBSCRIPTION
+     05  YOUR APP
+     06  EMAIL
+     07  PROTECTION
+     08  WHY MANAGELY
+     09  WHO FOR
+     10  INDUSTRY FIT
+     11  THE JOURNEY
+     12  PARTNERS
+     13  DEMO REQUEST
+
+   Rules of the house
+   - Type roles (size/weight/leading) belong to mani-type.css; this file
+     sets layout, colour and space.
+   - Write in logical properties (inline/block, start/end). Arabic is the
+     same page mirrored by the browser; mani-globals-rtl.css has no home
+     rules and should not grow any.
+   - No !important. If a rule needs to win, it goes in the right block at
+     the right specificity.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* A full-list sheet is open: the page behind it does not scroll. The class
+   lives on <html> and this rule in this sheet, so leaving the home page with
+   a sheet open can never leave another page locked. */
+html.hm-sheet-open body {
+    overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   00  FOUNDATIONS
+   Tokens, resets, the page column, the section head every block
+   opens with, and the scroll reveal they share.
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-home {
+    color: var(--ink2);
+    line-height: 1.6;
+}
+
+/* Resets, at zero specificity: any class on a link or an image outranks them.
+   As `.pg-home a` (0,1,1) the reset beat every one-class link rule on the page
+   and painted the industry link grey instead of blue. */
+:where(.pg-home) a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:where(.pg-home) img {
+    max-width: 100%;
+    display: block;
+}
+
+.pg-home .hm-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.pg-home .hm-mx--center {
+    text-align: center;
+}
+
+.hm-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.hm-mod-item,
+.hm-integ-item,
+.hm-efeat,
+.hm-bfeat,
+.hm-ben-item,
+.hm-jcard,
+.hm-one-band {
+    opacity: 0;
+    animation: none;
+}
+
+.hm-mod-item.hm-vis,
+.hm-integ-item.hm-vis,
+.hm-efeat.hm-vis,
+.hm-bfeat.hm-vis,
+.hm-ben-item.hm-vis,
+.hm-jcard.hm-vis,
+.hm-one-band.hm-vis {
+    animation: mni-rise .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hm-ecard .ec-icon svg,
+.hm-ben-item .ec-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--blue);
+    margin: 0 auto;
+}
+
+@keyframes hmSimPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .4;
+    }
+}
+
+.hm-actions-row--center {
+    justify-content: center;
+    gap: 22px;
+}
+
+/* The five systems, each standing on its own patch of brush paint. The patch
+   is painted, not boxed: rough passes of a brush in the word's own soft
+   colour, as wide as the word and a little taller than its letters, which
+   stand in the middle of it. The patches are still; they are the mark of the
+   brand, not an effect. */
+
+/* The brush strokes and patches, drawn once and used wherever a word is
+   marked. */
+.pg-home {
+    --brush-green: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 64%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-40%25%22 width=%22120%25%22 height=%22180%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.42%22 numOctaves=%222%22 seed=%2211%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%229%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23a7f3d0%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M10 45 C50 40 150 40 190 43%22 stroke-width=%2217%22/%3E%3Cpath d=%22M20 56 C80 53 140 52 180 55%22 stroke-width=%227%22 opacity=%22.8%22/%3E%3C/g%3E%3C/svg%3E");
+    --brush-amber: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 64%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-40%25%22 width=%22120%25%22 height=%22180%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.42%22 numOctaves=%222%22 seed=%2223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%229%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fde68a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 43 C70 45 130 39 188 45%22 stroke-width=%2217%22/%3E%3Cpath d=%22M28 55 C60 52 150 56 174 52%22 stroke-width=%227%22 opacity=%22.8%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-blue: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2211%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23bfdbfe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-green: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2224%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23a7f3d0%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-amber: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2237%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fde68a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-violet: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2250%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23ddd6fe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-rose: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2263%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fecdd3%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Every section of the home page opens with the site's one section head
+   (.mni-word, h2.mni-say, .mni-sp in mani-globals-ltr.css). */
+
+/* THE SIDE HEAD. Two sections set their head beside a drawing (how it works,
+   automation). The whole head - word, sentence and paragraph - follows ONE
+   alignment, owned here: at the start on a wide screen, centred when the
+   section stacks (see the 900px rule below). Nothing inside it sets its own
+   alignment, so the three lines can never disagree again. */
+.pg-home .hm-side-head {
+    max-inline-size: 400px;
+    text-align: start;
+}
+
+.pg-home .hm-side-head .mni-word {
+    display: inline-block;
+    margin-inline: -.28em;
+}
+
+.pg-home .hm-side-head h2.mni-say,
+.pg-home .hm-side-head .mni-sp {
+    text-align: inherit;
+}
+
+.pg-home .hm-side-head .mni-sp {
+    max-inline-size: none;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+
+    .hm-actions-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .pg-home .hm-side-head {
+        max-inline-size: none;
+        text-align: center;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   01  HERO
+   One system. The title, the five systems on their wired bracket,
+   the two doors (trial, demo) and the tips that answer each.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-hero {
+    padding: 72px 24px;
+    overflow: hidden;
+}
+
+.hm-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hm-demo-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.hm-demo-text strong {
+    font-weight: 700;
+}
+
+.hm-hero-demo:hover .hm-demo-text strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+}
+
+.hm-hero-grid {
+    position: relative;
+    z-index: 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.hm-hero-text {
+    max-width: 540px;
+}
+
+.hm-hero h1 {
+    color: var(--ink);
+    line-height: var(--lh-head, 1.12);
+    font-style: normal;
+}
+
+.hm-hero h1 em {
+    color: var(--blue);
+    font-style: normal;
+    position: relative;
+}
+
+.hm-hero-note strong {
+    color: var(--blue);
+}
+
+.hm-hero-actions,
+.pg-home .hm-hero-actions.mni-ri {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Hero — lifted out of the inline <style> blocks in fragments/{ar,en}/home.html.
+
+   They lived in the template, duplicated once per language, which meant every
+   home render shipped ~20KB of uncacheable CSS inside the HTML and any fix had
+   to be made twice and kept in sync by hand. Both copies were byte-identical
+   except for one mirrored mask position, handled with a dir override below.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hm-h1-v2 {
+    line-height: var(--lh-head, 1.28);
+    margin: 0 0 16px;
+}
+
+.hm-sub-v2 {
+    font-size: clamp(16px, 1.45vw, 19px);
+    line-height: 1.6;
+    font-weight: 500;
+    color: #4d607b;
+    margin: 35px 0;
+    max-width: 48ch;
+}
+
+/* THE THREE PROMISES, AS CHIPS.
+   They used to be the third, fourth and fifth line of the hero paragraph,
+   where nobody reached them - and the paragraph they padded pushed the button
+   and the live document below the fold on a laptop. A chip is read at a
+   glance; a fourth line of prose is skipped. The paragraph is two lines now,
+   and the button sits ~55px higher. */
+.hm-proof {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 6px;
+}
+
+/* ── Hero: two doors ───────────────────────────────────────────────────────
+   The primary button sends the visitor to a Google sign-in before they have
+   seen anything run, so a hero with only that button offers the undecided
+   visitor nothing but the back button. The quiet link beside it opens the
+   demo modal — the one asset on this page that is proof rather than a
+   promise. It stays a text link on purpose: it must not compete with the
+   button, only catch the people the button loses.
+   .hm-hero-actions is a column: the two doors, then the reassurance under
+   them. */
+.hm-hero-actions,
+.pg-home .hm-hero-actions.mni-ri {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.hm-hero-row {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+/* Geometry, not font metrics: an icon-font glyph is drawn on its own baseline
+   and never lands on the button's optical centre however the flexbox aligns
+   its box. An inline SVG does, because the box is the drawing. */
+
+/* ── The launch ────────────────────────────────────────────────────────────
+   Both icons share one 24px box and stack on top of each other, so nothing in
+   the button moves when they trade places. On hover the arrow LEAVES — it
+   travels out in the reading direction and fades — while the rocket flies in
+   from the opposite corner, small and tilted, and lands with a short overshoot.
+   Three exhaust dashes light in sequence behind it, which is what makes the eye
+   read a path rather than a second icon appearing.
+   The whole thing is a hover transition, not a keyframe animation: it plays
+   once on entry, reverses on exit, and costs nothing when nobody is pointing
+   at it. */
+.hm-hero-launch {
+    display: inline-block;
+    inline-size: 24px;
+    block-size: 24px;
+    flex: 0 0 auto;
+}
+
+.hm-hero-launch .hm-hero-arrow,
+.hm-hero-launch .hm-hero-rocket {
+    position: absolute;
+    inset: 0;
+    inline-size: 24px;
+    block-size: 24px;
+}
+
+.hm-hero-arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .14s ease, transform .2s ease;
+}
+
+.hm-hero-rocket {
+    opacity: 0;
+    transform: translate(6px, 6px) scale(.62);
+    transform-origin: 50% 50%;
+    transition: opacity .16s ease, transform .34s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+/* Mirrored in Arabic so the rocket climbs the way the arrow was pointing. */
+html[dir="rtl"] .hm-hero-rocket {
+    transform: translate(-6px, 6px) scale(.62) scaleX(-1);
+}
+
+.hm-rk-body {
+    fill: currentColor;
+}
+
+/* The window takes the button's own blue, so it reads as an opening in the
+   hull rather than a dot painted on it. */
+.hm-rk-win {
+    fill: var(--blue, #2563eb);
+}
+
+.hm-rk-trail path {
+    opacity: 0;
+    transform: translate(2.5px, -2.5px);
+    transition: opacity .2s ease, transform .28s ease;
+}
+
+.hm-rk-trail path:nth-child(1) { transition-delay: .08s; }
+
+.hm-rk-trail path:nth-child(2) { transition-delay: .13s; }
+
+.hm-rk-trail path:nth-child(3) { transition-delay: .18s; }
+
+/* The global button hover is `.mni-btn:hover i, .mni-btn:hover span
+   { transform: translateX(4px) }` — written when the arrow was an <i> and the
+   label a bare text node. This button's icons are <svg> and its label lives in
+   <span>s, so that rule slid the WORDS and left the icon still: exactly
+   backwards. Hold the text; the icons carry the movement. */
+.hm-hero-row .mni-btn:hover span {
+    transform: none;
+}
+
+.hm-hero-row .mni-btn:hover .hm-hero-arrow {
+    opacity: 0;
+    transform: translateX(12px);
+}
+
+html[dir="rtl"] .hm-hero-row .mni-btn:hover .hm-hero-arrow {
+    transform: translateX(-12px);
+}
+
+.hm-hero-row .mni-btn:hover .hm-hero-rocket {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+html[dir="rtl"] .hm-hero-row .mni-btn:hover .hm-hero-rocket {
+    transform: translate(0, 0) scale(1) scaleX(-1);
+}
+
+.hm-hero-row .mni-btn:hover .hm-rk-trail path {
+    opacity: .6;
+    transform: none;
+}
+
+/* .mni-btn--lg pins height: 54px for the whole site. Two lines cannot live in
+   54px — the first attempt at this button looked crushed for exactly that
+   reason — so the height is released HERE ONLY; every other large button on the
+   site keeps its 54.
+   The arrow is a sibling of the text column, not a child of the first line: as
+   a child it centred on the label, which on a two-line button reads as sitting
+   high. Beside the column it centres on the button. */
+.hm-hero-row .mni-btn {
+    block-size: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    padding: 16px 30px;
+}
+
+.mni-btn__text {
+    display: flex;
+    flex-direction: column;
+    /* flex-start, not center: the reassurance starts on the same edge the label
+       starts on, so the two lines read as one block instead of two labels. */
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.mni-btn__main {
+    font-size: 19px;
+}
+
+/* Two words that do more than any styling could: they say the button and the
+   link are alternatives rather than rivals, and that demotes the link without
+   making it hard to see. */
+.hm-hero-or {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--silver, #94a3b8);
+}
+
+/* The underline used to be a border on the whole button, so it ran under the
+   icon and the trailing space too — 214px of rule beside a 235px button, which
+   read as a divider rather than a link. The colour and the icon already say
+   "clickable"; the underline is kept for hover, on the text only. */
+.hm-hero-demo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    line-height: 1.6;
+    cursor: pointer;
+    transition: color .18s ease;
+}
+
+.hm-hero-demo:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+}
+
+.hm-hero-demo:focus-visible {
+    outline: 3px solid #bfdbfe;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.hm-hero-demo svg {
+    inline-size: 17px;
+    block-size: 17px;
+    flex: 0 0 auto;
+}
+
+/* ============================================================================
+   THE HERO, CENTRED. The words stand alone in the middle of the first screen;
+   the live workflow that used to sit beside them has a section of its own
+   directly below (.hm-flow). Everything here is scoped to .hm-hero--center,
+   so the two-column hero above is untouched for any page that still uses it.
+   ========================================================================= */
+.hm-hero--center {
+    /* The site's type scale sets the hero title from this variable
+       (mani-type.css); alone in the middle, the title can be larger. */
+    --fs-hero: clamp(36px, 5vw, 68px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hm-hero--center .hm-hero-grid {
+    display: block;
+    inline-size: 100%;
+}
+
+.hm-hero--center .hm-hero-text {
+    max-inline-size: 820px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hm-hero--center .hm-hero-text > * {
+    text-align: center;
+}
+
+.hm-hero--center .hm-sub-v2 {
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* The text column and the button row are centred on every screen, in both
+   languages. */
+.pg-home .hm-hero--center .hm-hero-text,
+.pg-home .hm-hero--center .hm-hero-actions.mni-ri {
+    align-items: center;
+}
+
+.hm-hero--center .hm-proof,
+.hm-hero--center .hm-hero-actions,
+.hm-hero--center .hm-hero-row {
+    justify-content: center;
+    align-items: center;
+}
+
+/* ONE RHYTHM. The title's two lines read as one heading, the four systems
+   and their sentence as one block under it, then the proof and the button -
+   about 24px between the groups, instead of each element bringing its own
+   35px above and below. The line breaks in the markup are for the two-column
+   hero; here the second line is a block of its own. */
+.hm-hero--center .hm-h1-v2 {
+    margin-block: 0;
+    line-height: var(--lh-head, 1.12);
+}
+
+.hm-hero--center .hm-h1-v2 br,
+.hm-hero--center .hm-sub-v2 br {
+    display: none;
+}
+
+/* The second line is two thirds of the first: near enough to read as one
+   heading with it, instead of a small caption under a large word. */
+.hm-hero--center .hm-h1-v2 em {
+    display: block;
+    /* A safe gap in both scripts: Latin descenders (the y of "system")
+       and Arabic tails both hang below the first line. */
+    margin-block-start: .3em;
+}
+
+/* A clear breath between the title and what it offers. */
+.hm-hero--center .hm-sub-v2 {
+    max-inline-size: none;
+    margin-block: 32px 0;
+}
+
+.hm-sub-mods {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    margin-block-end: 6px;
+    --mods-pad: 14px;
+    padding: var(--mods-pad) 26px 0;
+    border: 1.5px solid #dbe3ef;
+    border-block-end: 0;
+    border-radius: 16px 16px 0 0;
+}
+
+.hm-mod-w {
+    padding: 4px 16px;
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 800;
+    letter-spacing: calc(1.5px * var(--track));
+    line-height: 1.5;
+    color: var(--ink, #0b1120);
+    background: no-repeat center / 100% 80%;
+}
+
+.hm-mod-w--1 {
+    background-image: var(--patch-blue);
+}
+
+.hm-mod-w--2 {
+    background-image: var(--patch-green);
+}
+
+.hm-mod-w--3 {
+    background-image: var(--patch-amber);
+}
+
+.hm-mod-w--4 {
+    background-image: var(--patch-violet);
+}
+
+.hm-mod-w--5 {
+    background-image: var(--patch-rose);
+}
+
+.hm-hero--center .hm-hero-actions {
+    margin-block-start: 24px;
+}
+
+/* The hero's title is the first of these words, so it stands on the same
+   pass of the brush as the section names that follow it down the page. */
+.hm-h1-word {
+    display: inline-block;
+    padding: 0 .28em .06em;
+    background: var(--brush-blue) no-repeat 50% 88% / 100% 46%;
+}
+
+/* The hero's button is painted: three wide passes of a brush in the brand
+   blue, rough at every edge. The three shades sit close together on purpose -
+   the words cross all three, and a wide step between them made the text
+   shimmer. It is still the same button - same words, same click area - only
+   its ground is drawn. */
+.pg-home .hm-hero--center .hm-hero-row .mni-btn {
+    /* Room for the paint: the strokes cover about four fifths of the box,
+       so the words need this much around them to stay on the paint. */
+    padding-block: 24px;
+    padding-inline: 48px;
+    border: 0;
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-20%25%22 width=%22110%25%22 height=%22140%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.018 0.22%22 numOctaves=%222%22 seed=%228%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2213%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M34 34 C130 28 270 32 372 30%22 stroke=%22%232563eb%22 stroke-width=%2242%22/%3E%3Cpath d=%22M22 62 C140 58 260 64 384 60%22 stroke=%22%232159dc%22 stroke-width=%2244%22/%3E%3Cpath d=%22M40 90 C150 86 250 92 364 88%22 stroke=%22%231d4ed8%22 stroke-width=%2238%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    box-shadow: none;
+    overflow: visible;
+    transition: filter .2s, transform .2s;
+}
+
+.pg-home .hm-hero--center .hm-hero-row .mni-btn::before,
+.pg-home .hm-hero--center .hm-hero-row .mni-btn::after {
+    display: none;
+}
+
+.pg-home .hm-hero--center .hm-hero-row .mni-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.pg-home .hm-hero--center .hm-hero-row .mni-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .4);
+    outline-offset: 6px;
+}
+
+/* The second line of the button answers an objection, so it has to be read:
+   a solid pale blue instead of white at 70%, and a lighter weight than the
+   label so the two lines do not compete. */
+.pg-home .hm-hero--center .hm-hero-row .mni-btn__sub {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: calc(.01em * var(--track));
+    line-height: 1.2;
+    color: #dbeafe;
+    opacity: 1;
+}
+
+/* The second action is a button of the same height, painted in pale grey:
+   the row is two blocks of equal size, one loud and one quiet, instead of a
+   heavy button beside a line of text. */
+.pg-home .hm-hero--center .hm-hero-row {
+    /* Top-aligned, not centred: the main button sits in a wrapper that also
+       holds the note under it, so centring would drop the other two below
+       the button. */
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.pg-home .hm-hero--center .hm-hero-demo {
+    margin-block-start: 0;
+}
+
+/* Half of what the button is taller than the word. */
+.pg-home .hm-hero--center .hm-hero-or {
+    margin-block-start: 32px;
+}
+
+.pg-home .hm-hero--center .hm-hero-demo {
+    box-sizing: border-box;
+    min-block-size: 87px;
+    gap: 12px;
+    padding: 24px 44px;
+    border-radius: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-5%25%22 y=%22-20%25%22 width=%22110%25%22 height=%22140%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.018 0.22%22 numOctaves=%222%22 seed=%2221%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2213%22/%3E%3C/filter%3E%3Cg filter=%22url(%23r)%22 fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M34 34 C130 28 270 32 372 30%22 stroke=%22%23eef2f7%22 stroke-width=%2242%22/%3E%3Cpath d=%22M22 62 C140 58 260 64 384 60%22 stroke=%22%23e2e8f0%22 stroke-width=%2244%22/%3E%3Cpath d=%22M40 90 C150 86 250 92 364 88%22 stroke=%22%23d5dde8%22 stroke-width=%2238%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    color: #0b1120;
+    transition: filter .2s, transform .2s;
+}
+
+.pg-home .hm-hero--center .hm-hero-demo .hm-demo-text {
+    gap: 5px;
+}
+
+.pg-home .hm-hero--center .hm-hero-demo strong {
+    font-size: 16px;
+    line-height: 1.15;
+    color: #0b1120;
+}
+
+.pg-home .hm-hero--center .hm-hero-demo small {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: calc(.01em * var(--track));
+    line-height: 1.2;
+    color: #334155;
+}
+
+/* The same answer to the pointer as the main button: the paint deepens and
+   the button lifts by a pixel; the icon takes the brand blue. */
+.pg-home .hm-hero--center .hm-hero-demo:hover {
+    filter: brightness(.93);
+    transform: translateY(-1px);
+}
+
+.pg-home .hm-hero--center .hm-hero-demo svg {
+    transition: color .2s;
+}
+
+.pg-home .hm-hero--center .hm-hero-demo:hover svg {
+    color: var(--blue, #2563eb);
+}
+
+/* It is a button now, so nothing underlines on hover. */
+.pg-home .hm-hero--center .hm-hero-demo:hover span,
+.pg-home .hm-hero--center .hm-hero-demo:hover .hm-demo-text strong {
+    text-decoration: none;
+}
+
+/* WHY START NOW, as one plain sentence anyone can read: no icons, no
+   capsules, the three promises in bold. It stands apart from the platform
+   block above it. */
+/* «or» between the two buttons only where they stand far apart, on a large
+   screen. Below 13 inches they sit close or stacked, and the word is noise. */
+@media (max-width: 1440px) {
+    .hm-hero-or,
+    .pg-home .hm-hero--center .hm-hero-or {
+        display: none;
+    }
+}
+
+.hm-hero--center .hm-proof--line {
+    display: block;
+    margin-block: 30px 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.8;
+    text-align: center;
+    color: #475569;
+}
+
+.hm-hero--center .hm-proof--line b {
+    font-weight: 700;
+    color: var(--ink, #0b1120);
+}
+
+/* THE NOTE BELONGS TO THE BUTTON. The button and the e-invoicing note share
+   one wrapper, so on every screen the note sits directly under the button it
+   points at - beside "or / explore" on a wide screen, above them on a phone.
+   The arrow lives inside the note's own box, so it can never touch the
+   button: the gap between them is this margin, whatever the width. */
+.hm-hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* WHAT A BUTTON WILL DO, SAID WHEN IT IS POINTED AT. Each of the two hero
+   buttons carries one objection it has to answer: the trial asks for a
+   dollar, the demo sounds like a form to fill. The answer stands above the
+   button as a dark card with a round mark - the amount, the time - while the
+   pointer is on the button or the keyboard is, and is gone otherwise, so the
+   button itself says only what it does.
+   A touch screen has no pointer to rest on a button. There the trial button
+   keeps its second line, and the demo button its "no payment". */
+.hm-hero-cta {
+    position: relative;
+}
+
+.hm-tip {
+    position: absolute;
+    inset-block-end: calc(100% + 12px);
+    left: 50%;
+    z-index: 5;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    inline-size: max-content;
+    max-inline-size: min(360px, 86vw);
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #0f172a;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: start;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 6px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.hm-tip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-top-color: #0f172a;
+}
+
+.hm-tip-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: 50%;
+    background: #2563eb;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 800;
+}
+
+.hm-tip--quiet .hm-tip-mark {
+    background: #475569;
+    font-size: 13px;
+}
+
+.hm-tip b {
+    display: block;
+    font-weight: 700;
+    color: #fff;
+}
+
+.pg-home .hm-hero--center .hm-tip small {
+    display: block;
+    margin-block-start: 2px;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #cbd5e1;
+}
+
+/* Beside the wrapper, "or" and "explore" line up with the button's middle. */
+.hm-hero-note {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding-block-start: 18px;
+    padding-inline-start: 34px;
+    text-align: start;
+    color: #1d4ed8;
+    transform: rotate(-2deg);
+    transform-origin: 50% 0;
+}
+
+.hm-hero-note i {
+    display: none;
+}
+
+.hm-hero-note b {
+    font-weight: 600;
+}
+
+/* Two promises, one per line, under one arrow. */
+.hm-hero-note span {
+    display: inline-block;
+    line-height: 1.6;
+}
+
+.hm-hero-note::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0 -16px;
+    inline-size: 50px;
+    background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 60%22%3E%3Cg fill=%22none%22 stroke=%22%232563eb%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M50 54 C30 52 14 38 14 10%22/%3E%3Cpath d=%22M5 20 L14 8 L24 18%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center bottom / contain;
+}
+
+.hm-hero-note:dir(rtl)::before {
+    transform: scaleX(-1);
+}
+
+/* ============================================================================
+   WHAT EACH SYSTEM JUST DID (script at the foot of the home fragment).
+   A small label stands on a hairline above a system's word and names what
+   that system did: a white tag with a dot in the word's colour. It has one
+   place, appears, stays long enough to be read, and goes. Nothing floats.
+   The space it stands in is kept clear above the bracket, so no label ever
+   reaches the title.
+   ========================================================================= */
+.hm-hero--center .hm-sub-v2 {
+    margin-block-start: 72px;
+}
+
+.hm-mod-w {
+    position: relative;
+}
+
+.hm-chip {
+    --c: 147, 197, 253;
+    --stem: 22px;
+    position: absolute;
+    inset-block-end: calc(100% + var(--mods-pad, 14px) + var(--stem));
+    left: 50%;
+    z-index: 3;
+    padding: 6px 12px;
+    border: 1px solid rgba(15, 23, 42, .14);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--ink, #0b1120);
+    pointer-events: none;
+    transform: translateX(-50%);
+    animation: hm-chip 2.6s ease both;
+}
+
+.hm-chip::before {
+    content: "";
+    display: inline-block;
+    inline-size: 7px;
+    block-size: 7px;
+    margin-inline-end: 7px;
+    border-radius: 50%;
+    background: rgb(var(--c));
+    vertical-align: 1px;
+}
+
+.hm-chip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    inline-size: 1px;
+    block-size: var(--stem);
+    background: rgba(15, 23, 42, .22);
+}
+
+/* The next system's label takes the stage: this one steps down. */
+.hm-chip.is-gone {
+    animation: hm-chip-out .25s ease forwards;
+}
+
+@keyframes hm-chip-out {
+    from { opacity: 1; transform: translateX(-50%); }
+    to { opacity: 0; transform: translate(-50%, 4px); }
+}
+
+.hm-chip--2 { --c: 110, 231, 183; }
+
+.hm-chip--3 { --c: 252, 211, 77; }
+
+.hm-chip--4 { --c: 196, 181, 253; }
+
+.hm-chip--5 { --c: 253, 164, 175; }
+
+@keyframes hm-chip {
+    0% { opacity: 0; transform: translate(-50%, 4px); }
+    14%, 82% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, 0); }
+}
+
+/* ============================================================================
+   WIRES INTO THE BRACKET (script: fragments/shared/_hero_wire.html).
+   On a wide screen the bracket is drawn as one line that carries on to both
+   screen edges, in shades of black: near-black at the bracket, paling to
+   nothing at the edge. Colour is kept for what happens on the line - the
+   pulse takes the colours of the five words: blue and green from the left,
+   amber at the top, violet and rose from the right. A pulse brings a
+   business event in along it, and each system the pulse passes raises its
+   label from the line. The real border steps aside for the drawn one.
+   Under the bracket, its sentence stands clear of the line and close to the
+   promise that follows it.
+   ========================================================================= */
+.pg-home .hm-hero--center {
+    position: relative;
+}
+
+.pg-home .hm-hero--center .hm-sub-lead {
+    display: block;
+    margin-block-start: 16px;
+}
+
+.pg-home .hm-hero--center .hm-ask {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block-start: 20px;
+    font-size: 15px;
+}
+
+.pg-home .hm-ask__step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pg-home .hm-ask__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #2563eb;
+    transition: background .35s ease, color .35s ease;
+}
+
+.pg-home .hm-ask__icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.pg-home .hm-ask__text {
+    color: #64748b;
+    transition: color .35s ease;
+}
+
+.pg-home .hm-ask__text b {
+    color: #334155;
+    font-weight: 600;
+    transition: color .35s ease;
+}
+
+.pg-home .hm-ask__step.is-on .hm-ask__text {
+    color: #475569;
+}
+
+.pg-home .hm-ask__step.is-on .hm-ask__text b {
+    color: #0f172a;
+}
+
+.pg-home .hm-ask__link {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.pg-home .hm-ask__link::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    inset-inline-start: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #93c5fd;
+    opacity: 0;
+}
+
+.pg-home .hm-ask__link.is-run::after {
+    animation: hm-ask-run .9s ease-in-out;
+}
+
+@keyframes hm-ask-run {
+    0% {
+        inset-inline-start: 0;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        inset-inline-start: calc(100% - 5px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .pg-home .hm-hero--center .hm-ask {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .pg-home .hm-ask__link {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pg-home .hm-ask__icon,
+    .pg-home .hm-ask__text,
+    .pg-home .hm-ask__text b {
+        transition: none;
+    }
+
+    .pg-home .hm-ask__link.is-run::after {
+        animation: none;
+    }
+}
+
+.pg-home .hm-hero--center .hm-proof--line {
+    margin-block-start: 10px;
+}
+
+.hm-wire {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+}
+
+.hm-hero--wired .hm-wire {
+    display: block;
+}
+
+.pg-home .hm-hero--wired .hm-sub-mods {
+    border-color: transparent;
+}
+
+.hm-wire-c1 { stop-color: #60a5fa; }
+
+.hm-wire-c2 { stop-color: #34d399; }
+
+.hm-wire-c3 { stop-color: #fbbf24; }
+
+.hm-wire-c4 { stop-color: #a78bfa; }
+
+.hm-wire-c5 { stop-color: #fb7185; }
+
+.hm-wire-k1 { stop-color: #94a3b8; stop-opacity: .7; }
+
+.hm-wire-k2 { stop-color: #334155; stop-opacity: .9; }
+
+.hm-wire-k3 { stop-color: #0b1120; }
+
+.hm-wire-fade { stop-opacity: 0; }
+
+.hm-wire--l { stroke: url(#hmWireL); }
+
+.hm-wire--r { stroke: url(#hmWireR); }
+
+/* The pulse wears the colour of the system it is heading for. */
+.hm-wire-pulse.hm-wire-to--1 { stroke: #60a5fa; }
+
+.hm-wire-pulse.hm-wire-to--2 { stroke: #34d399; }
+
+.hm-wire-pulse.hm-wire-to--3 { stroke: #fbbf24; }
+
+.hm-wire-pulse.hm-wire-to--4 { stroke: #a78bfa; }
+
+.hm-wire-pulse.hm-wire-to--5 { stroke: #fb7185; }
+
+.hm-wire-k--l { stroke: url(#hmWireLk); }
+
+.hm-wire-k--r { stroke: url(#hmWireRk); }
+
+.hm-wire-track {
+    fill: none;
+    stroke-width: 1.4;
+    opacity: .7;
+}
+
+.hm-wire-pulse {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.hm-wire-node {
+    fill: #fff;
+    stroke-width: 1.2;
+}
+
+.hm-wire-pad {
+    fill: #fff;
+    stroke-width: 1.2;
+}
+
+.hm-wire-via {
+    fill: #334155;
+}
+
+.hm-wire-flow {
+    fill: none;
+    stroke: #2563eb;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 3 9;
+    opacity: .6;
+    animation: hm-wire-flow 1.6s linear infinite;
+}
+
+@keyframes hm-wire-flow {
+    to {
+        stroke-dashoffset: 24;
+    }
+}
+
+.hm-wire-io {
+    fill: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-anchor: middle;
+    direction: ltr;
+    unicode-bidi: plaintext;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-wire-flow {
+        animation: none;
+        opacity: .3;
+    }
+}
+
+.hm-wire-port {
+    fill: #fff;
+    stroke-width: 2;
+    opacity: 0;
+}
+
+.hm-wire-port--1 { stroke: #60a5fa; }
+
+.hm-wire-port--2 { stroke: #34d399; }
+
+.hm-wire-port--3 { stroke: #fbbf24; }
+
+.hm-wire-port--4 { stroke: #a78bfa; }
+
+.hm-wire-port--5 { stroke: #fb7185; }
+
+.hm-wire-port.is-on {
+    animation: hm-wire-port 1.6s ease-out;
+}
+
+@keyframes hm-wire-port {
+    0% { opacity: 0; }
+    10%, 30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.hm-wire-tag {
+    position: absolute;
+    top: var(--wire-tag-y, 0);
+    z-index: 2;
+    display: none;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: calc(.04em * var(--track));
+    white-space: nowrap;
+    color: #64748b;
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+}
+
+.hm-wire-tag b {
+    font-weight: 600;
+    color: var(--ink, #0b1120);
+}
+
+.hm-hero--wired .hm-wire-tag {
+    display: block;
+}
+
+.hm-wire-tag--l { left: 6%; }
+
+.hm-wire-tag--r { right: 6%; }
+
+.hm-wire-tag.is-on {
+    opacity: 1;
+}
+
+[dir="rtl"] .hm-wire-tag {
+    letter-spacing: 0;
+    font-size: 12px;
+}
+
+/* THE CENTERED HERO ON A PHONE. The block under the title takes the column's
+   width, so the bracket has a real width to fit into: sized by its own
+   contents alone, the five words pushed it wider than the screen and the
+   bracket, its sentence and the button ran off the edge. The five words are
+   set small enough to stand on one line, and the button keeps to the column.
+   */
+.pg-home .hm-hero--center .hm-sub-v2 {
+    inline-size: 100%;
+    min-inline-size: 0;
+}
+
+@media (hover: hover) {
+
+    .hm-tip {
+        display: flex;
+    }
+
+    .hm-hero-cta .mni-btn:hover ~ .hm-tip,
+    .hm-hero-cta .mni-btn:focus-visible ~ .hm-tip,
+    .hm-hero-demo:hover .hm-tip,
+    .hm-hero-demo:focus-visible .hm-tip {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    /* The $1 answer lives in the card; the button's second line says how
+       fast the system is ready, on every screen. */
+    .pg-home .hm-hero--center .hm-hero-row .mni-btn__main {
+        font-size: 21px;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-row .mni-btn--lg {
+        min-block-size: 87px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    /* Motion is the whole point here, so when it is unwanted the icons simply
+   trade places with no travel at all. */
+    .hm-hero-arrow,
+    .hm-hero-rocket,
+    .hm-rk-trail path {
+        transition: none;
+    }
+
+    .hm-tip {
+        transition: none;
+    }
+}
+
+@media (max-width: 1440px) {
+
+    .hm-sub-v2 {
+        max-width: 42ch;
+    }
+}
+
+@media (max-width: 900px) {
+
+    /* minmax(0, 1fr), NOT 1fr - AND THAT IS THE WHOLE BUG.
+       A `1fr` track still refuses to go below the widest item's min-content,
+       and the hero's second item is the animation: its document card and its
+       row of app tiles would not wrap, so the single column sat at 325px on a
+       392px phone. The column stopped fitting, and the heading, the paragraph,
+       the chips and the button - everything sharing that column - hung 17px
+       off the right edge of the screen. The zero minimum lets the track shrink
+       to the space that exists; the two rules under it let the artwork wrap
+       instead of setting the floor. */
+    .hm-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: start;
+    }
+
+    .hm-hero {
+        padding: 48px 24px;
+    }
+
+    .hm-hero--center .hm-hero-text {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .hm-hero-actions,
+    .pg-home .hm-hero-actions.mni-ri {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .hm-hero-note {
+        width: 100%;
+        margin-top: -14px;
+    }
+}
+
+@media (max-width: 640px) {
+
+    /* ── Hero on phones ────────────────────────────────────────────────────────
+   Three problems at 390px, all from a layout built for a wide screen: the
+   sub-heading ran to five dense lines because it carries three separate
+   claims; the button and its reassurance sat side by side with a 15px gap
+   doing all the work, so the button never reached the edges and the
+   reassurance drifted to the inline start; and a 50px top margin opened a
+   hole between the paragraph and the button.
+   The paragraph keeps its first sentence and its speed claim and drops the
+   feature list in between (.hm-sub-more). The two doors stack, the button
+   goes full width, and the demo link and the reassurance centre under it. */
+    .pg-home .hm-proof {
+        gap: 7px;
+    }
+
+    /* the same three selectors as the block above, not just .pg-home
+       .hm-hero-actions: the .mni-ri variant is more specific, so a shorter
+       selector here loses to it and the column stops stretching. */
+    .hm-hero-actions,
+    .pg-home .hm-hero-actions.mni-ri,
+    .pg-home .hm-hero-actions.mni-d5 {
+        margin-top: 28px;
+    }
+
+    .hm-hero-row {
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .pg-home .hm-hero-actions .mni-btn {
+        inline-size: 100%;
+        justify-content: center;
+    }
+
+    /* full width means the text column no longer defines the button's width, so
+       its two lines centre as a block rather than drifting to the edge */
+    .mni-btn__text {
+        align-items: center;
+    }
+
+    .hm-hero-or {
+        text-align: center;
+    }
+
+    .hm-hero-demo {
+        justify-content: center;
+        padding-block: 4px;
+        border-block-end: 0;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-row {
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-or {
+        margin-block-start: 0;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-demo {
+        padding: 22px 20px;
+    }
+
+    /* Stacked (the row becomes a column at this width). */
+    .hm-hero-cta {
+        align-items: stretch;
+    }
+
+    .hm-hero-note {
+        align-self: center;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hm-sub-mods {
+        --mods-pad: 10px;
+        padding: var(--mods-pad) 12px 0;
+        gap: 6px 2px;
+    }
+
+    .hm-mod-w {
+        padding-inline: 12px;
+        letter-spacing: calc(1px * var(--track));
+    }
+
+    .hm-hero--center .hm-sub-v2 {
+        margin-block-start: 72px;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-row {
+        inline-size: 100%;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-row .mni-btn {
+        padding-inline: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pg-home .hm-hero--center .hm-sub-mods {
+        padding: 20px 8px 0;
+        gap: 4px 2px;
+    }
+
+    .pg-home .hm-hero--center .hm-mod-w {
+        font-size: 15px;
+        padding-inline: 6px;
+        letter-spacing: calc(.5px * var(--track));
+    }
+}
+
+@media only screen and (max-width: 480px) {
+
+    .hm-hero-note {
+        display: none;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1512px) and (max-height: 982px) {
+
+    .hm-hero {
+        min-height: calc(100svh - var(--mnx-topbar));
+        padding: 40px 24px;
+        box-sizing: border-box;
+    }
+
+    .hm-hero > .hm-mx {
+        width: 100%;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   02  HOW IT WORKS
+   One order through the platform: the side head beside the live
+   channel drawing (.hv2).
+   ═══════════════════════════════════════════════════════════════ */
+
+.hv2 {
+    position: relative;
+    width: 470px;
+    max-width: 100%;
+    min-height: 352px;
+    margin: 0 auto;
+    --wa: #25d366
+}
+
+.hv2::before {
+    content: '';
+    position: absolute;
+    inset: -10px -10px -20px -10px;
+    z-index: 0;
+    background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 78% 68% at 62% 48%, #000 32%, transparent 76%);
+    mask-image: radial-gradient(ellipse 78% 68% at 62% 48%, #000 32%, transparent 76%);
+    opacity: .85
+}
+
+/* ── The five channels ──
+   They used to be squares with the label INSIDE, 60px wide, gap 2px, padding 0 -
+   so a 9px label sat on top of a 19px icon and "Manufacturing" could not fit at
+   all. And the active one was drawn BIGGER (76px), which made size mean "chosen"
+   instead of meaning "channel".
+
+   Now the square holds only the icon and the name sits under it, so a long name
+   costs the layout nothing; every node is the same size whatever is selected;
+   and the selected one is marked by colour and a 1px lift, not by growing. */
+.hv2__t {
+    position: absolute;
+    z-index: 3;
+    inline-size: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+}
+
+.hv2__ic {
+    /* 44, not 56: five nodes plus their names have to live inside a 352px
+       column. At 56 a node was 72 tall against a 70px step, so every name was
+       covered by the square under it. At 44 the node is 63 and the step is 72 -
+       nine pixels of air, measured, not guessed. */
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    transition: border-color .2s, box-shadow .2s, transform .2s, background .2s;
+}
+
+.hv2__t svg {
+    width: 19px;
+    height: 19px;
+    color: #64748b;
+    transition: color .2s;
+}
+
+.hv2__t b {
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    line-height: 1;
+    color: #475569;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.hv2__t.is-wa svg {
+    color: var(--wa);
+}
+
+.hv2__t:hover .hv2__ic {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, .18);
+}
+
+.hv2__t.is-on .hv2__ic {
+    border-color: #2563eb;
+    background: #f7faff;
+    box-shadow: 0 6px 16px -8px rgba(37, 99, 235, .45);
+    transform: translateY(-1px);
+}
+
+.hv2__t.is-on svg {
+    color: #2563eb;
+}
+
+.hv2__t.is-on.is-wa svg {
+    color: var(--wa);
+}
+
+.hv2__t.is-on b {
+    color: #1d4ed8;
+}
+
+.hv2__t:focus-visible .hv2__ic {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Five nodes on an arc, its belly toward the card.
+   A straight column was the safe answer to wires crossing nodes, and it looked
+   like a list. The crossing had two real causes - nodes too big for the column
+   (56px, no air between them) and wire ends measured in the wrong coordinate
+   system - and both are fixed. With 44px nodes and 13px of air the arc is clean:
+   every wire was sampled along its length against every other node's square,
+   and none of them touches one. */
+.hv2__t1 {
+    top: 6%;
+    inset-inline-end: 3%;
+}
+
+.hv2__t2 {
+    top: 25%;
+    inset-inline-end: 11%;
+}
+
+.hv2__t3 {
+    top: 44%;
+    inset-inline-end: 15%;
+}
+
+.hv2__t4 {
+    top: 63%;
+    inset-inline-end: 11%;
+}
+
+.hv2__t5 {
+    top: 82%;
+    inset-inline-end: 3%;
+}
+
+.hv2__w {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: visible
+}
+
+.hv2__w path {
+    fill: none;
+    stroke: #b6c2d2;
+    stroke-width: 1.4;
+    /* --len is the line's measured length, set by the drawing's script */
+    stroke-dasharray: var(--len, 340);
+    stroke-dashoffset: var(--len, 340);
+    animation: hv2draw .7s cubic-bezier(.16, 1, .3, 1) forwards
+}
+
+.hv2__w path:nth-child(1) {
+    animation-delay: .10s;
+    stroke: var(--wa);
+    stroke-width: 2.2;
+    opacity: .55
+}
+
+.hv2__w path:nth-child(2) {
+    animation-delay: .18s
+}
+
+.hv2__w path:nth-child(3) {
+    animation-delay: .26s
+}
+
+.hv2__w path:nth-child(4) {
+    animation-delay: .34s
+}
+
+/* The channel being shown: its wire lit, the others dimmed. */
+.hv2__w path.is-dim {
+    opacity: .5;
+}
+
+.hv2__w path.is-on {
+    stroke: var(--btn-bg, #2563eb);
+    stroke-width: 2.4;
+    opacity: 1;
+}
+
+.hv2__w path.is-on.is-wa {
+    stroke: var(--wa);
+}
+
+@keyframes hv2draw {
+    to {
+        stroke-dashoffset: 0
+    }
+}
+
+.hv2__hub {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, .14);
+    z-index: 4;
+    top: 190px;
+    inset-inline-end: 214px
+}
+
+.hv2__stack {
+    position: absolute;
+    top: 60px;
+    inset-inline-start: 0;
+    width: 252px;
+    z-index: 2
+}
+
+.hv2__core {
+    position: relative;
+    width: 100%;
+    /* The rule card's corners and shadow, as SEEN: the drawing is enlarged
+       (.hv2 transform, --hv2-k), so they are divided by the same factor. */
+    border-radius: calc(18px / var(--hv2-k, 1));
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    box-shadow: 0 calc(12px / var(--hv2-k, 1)) calc(32px / var(--hv2-k, 1)) calc(-18px / var(--hv2-k, 1)) rgba(15, 23, 42, .16);
+    z-index: 2
+}
+
+.hv2__shot {
+    padding: 13px 14px;
+    background: linear-gradient(180deg, #fff, #fbfcfe)
+}
+
+.hv2__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px
+}
+
+.hv2__top b {
+    font-size: 14px;
+    font-weight: 600;
+    color: #323d53;
+}
+
+.hv2__top span {
+    font-size: var(--fs-micro);
+    color: #94a3b8;
+}
+
+.hv2__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f1f5f9
+}
+
+.hv2__row small {
+    font-size: var(--fs-micro);
+    color: #94a3b8;
+    width: 44px;
+    flex: none
+}
+
+.hv2__row b {
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    color: #334155
+}
+
+.hv2__trace {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px
+}
+
+.hv2__tr {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: var(--fs-micro);
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    color: #64748b;
+    opacity: .38;
+    transform: translateY(2px);
+    transition: opacity .35s, transform .35s, background .35s, color .35s, border-color .35s;
+}
+
+/* A step that has happened, and the one happening now. Green is the past tense
+   here and blue is the present one - the card is a document moving, not a list
+   of green ticks that were always green. */
+.hv2__tr.is-on {
+    opacity: 1;
+    transform: none;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+}
+
+.hv2__tr.is-cur {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.hv2__tick {
+    inline-size: 14px;
+    block-size: 14px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    background: #e2e8f0;
+    color: #fff;
+    transition: background .35s;
+}
+
+.hv2__tr.is-on .hv2__tick {
+    background: #10b981;
+}
+
+.hv2__tr.is-cur .hv2__tick {
+    background: #2563eb;
+}
+
+.hv2__tr b {
+    font-weight: 600
+}
+
+.hv2__tr u {
+    text-decoration: none;
+    margin-inline-start: auto;
+    font-size: var(--fs-micro);
+    opacity: .75
+}
+
+.hv2__tr em {
+    font-style: normal;
+    font-size: var(--fs-micro);
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #fff;
+    padding: 1.5px 5px;
+    border-radius: 99px;
+    transition: background .35s;
+}
+
+.hv2__tr.is-cur em {
+    background: #1d4ed8;
+}
+
+.hv2__tr.is-on em {
+    background: #10b981;
+}
+
+.hv2__bar {
+    /* The rule card's footer below (.hm-rule-foot): the two cards are a pair. */
+    background: #f8fafc;
+    border-top: 1px solid #eef2f7;
+    color: #0f172a;
+    padding: 10px 13px;
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+.hv2__bar u {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 400;
+    font-size: var(--fs-micro)
+}
+
+/* Each department darkens only when the document has actually reached it. */
+.hv2__bar u span {
+    opacity: .38;
+    transition: opacity .35s, color .35s;
+}
+
+.hv2__bar u span.is-lit {
+    opacity: 1;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.hv2__cap {
+    position: relative;
+    display: block;
+    /* The payoff is three figures on one line. Inside the card's column it wrapped
+       and left "1 document" sitting alone on a second row, which reads as a stray
+       fragment rather than a total. It is hidden under 900px anyway. */
+    /* ...and never wider than the card it sits under: a short line at a
+       smaller size, held to the card's width. */
+    inline-size: 100%;
+    max-inline-size: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-block-start: 14px;
+    z-index: 5;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #334155
+}
+
+.hv2__cap::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1.5px;
+    background: #2563eb;
+    vertical-align: middle;
+    margin-inline-end: 8px
+}
+
+/* The one value that was NOT shared between the two copies: the dot-grid mask is
+   anchored toward the side the artwork sits on, so it mirrors with direction.
+   LTR keeps 62% above; Arabic gets its mirror. */
+html[dir="rtl"] .hv2::before {
+    -webkit-mask-image: radial-gradient(ellipse 78% 68% at 38% 48%, #000 32%, transparent 76%);
+    mask-image: radial-gradient(ellipse 78% 68% at 38% 48%, #000 32%, transparent 76%);
+}
+
+/* English: the channels sit BETWEEN the words and the card, as they do in
+   Arabic - the order starts beside the sentence that explains it and flows into
+   the card. The page is LTR, so the drawing is mirrored: card at the far end,
+   channels on the near side, the hub on the card's near edge. The wires follow
+   by themselves (drawn from measured positions, see the drawing's script).
+   Below 900px the drawing stacks and none of this applies. */
+@media (min-width: 901px) {
+    html[dir="ltr"] .hv2__t1 { inset-inline-end: auto; inset-inline-start: 3%; }
+    html[dir="ltr"] .hv2__t2 { inset-inline-end: auto; inset-inline-start: 11%; }
+    html[dir="ltr"] .hv2__t3 { inset-inline-end: auto; inset-inline-start: 15%; }
+    html[dir="ltr"] .hv2__t4 { inset-inline-end: auto; inset-inline-start: 11%; }
+    html[dir="ltr"] .hv2__t5 { inset-inline-end: auto; inset-inline-start: 3%; }
+    html[dir="ltr"] .hv2__stack { inset-inline-start: auto; inset-inline-end: 0; }
+    html[dir="ltr"] .hv2__hub { inset-inline-end: auto; inset-inline-start: 214px; }
+    html[dir="ltr"] .hv2::before {
+        -webkit-mask-image: radial-gradient(ellipse 78% 68% at 38% 48%, #000 32%, transparent 76%);
+        mask-image: radial-gradient(ellipse 78% 68% at 38% 48%, #000 32%, transparent 76%);
+    }
+}
+
+/* THE CHANNELS, AS TALL AS THE CARD. Side by side (901px and up) the five
+   channels used to stand on an arc taller than the order card, with empty
+   room above it for the first one - and the words beside the drawing were
+   centred on all of it, so they sat above the card. Now each channel is its
+   icon with its name beside it, on the outer side (the wire leaves the icon
+   toward the card), the five stacked 56px apart around the card's middle,
+   and the drawing is the card's own height: the words are centred on the
+   card, as in "Automation" below. The caption hangs under the card outside
+   that height.
+   Arabic mirrors the whole drawing (scale: -1 1 on .hv2); there each part
+   is turned back on its own (icon, name) rather than the tile, so the
+   icon's laid-out place - where the wires are drawn from - is where it is
+   seen. */
+@media (min-width: 901px) {
+    .hv2 { min-height: 0; }
+    .hv2__stack { position: relative; top: 0; }
+    html[dir="ltr"] .hv2__stack { margin-inline-start: auto; }
+    .hv2__cap { position: absolute; inset-inline: 0; top: 100%; }
+
+    .hv2__t { flex-direction: row; justify-content: flex-start; inline-size: 150px; gap: 10px; }
+    html[dir="ltr"] .hv2__t { flex-direction: row-reverse; }
+    .hv2__t b { font-size: 13px; }
+    [dir="rtl"] .pg-home .hv2 .hv2__tiles .hv2__t { scale: none; }
+    [dir="rtl"] .pg-home .hv2 .hv2__t .hv2__ic,
+    [dir="rtl"] .pg-home .hv2 .hv2__t b { scale: -1 1; }
+
+    .hv2 .hv2__t1 { top: calc(50% - 22px - 112px); }
+    .hv2 .hv2__t2 { top: calc(50% - 22px - 56px); }
+    .hv2 .hv2__t3 { top: calc(50% - 22px); }
+    .hv2 .hv2__t4 { top: calc(50% - 22px + 56px); }
+    .hv2 .hv2__t5 { top: calc(50% - 22px + 112px); }
+    .hv2 .hv2__t1, .hv2 .hv2__t5 { inset-inline-end: 0; }
+    .hv2 .hv2__t2, .hv2 .hv2__t4 { inset-inline-end: 14px; }
+    .hv2 .hv2__t3 { inset-inline-end: 22px; }
+    html[dir="ltr"] .hv2 .hv2__t1, html[dir="ltr"] .hv2 .hv2__t5 { inset-inline-start: 0; }
+    html[dir="ltr"] .hv2 .hv2__t2, html[dir="ltr"] .hv2 .hv2__t4 { inset-inline-start: 14px; }
+    html[dir="ltr"] .hv2 .hv2__t3 { inset-inline-start: 22px; }
+    .hv2 .hv2__hub { top: calc(50% - 5.5px); }
+}
+
+/* How it works: one order, followed through the departments. The words and
+   the live drawing sit side by side on the page's own background, with no
+   frame around them: no border, no shadow, no band of colour. The bottom
+   padding is deep because the drawing's caption hangs below its card. */
+.hm-flow {
+    padding: 24px 24px 56px;
+}
+
+.hm-flow > .hm-mx {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 56px;
+    max-inline-size: 1120px;
+    margin-inline: auto;
+    padding: 44px 0 96px;
+}
+
+.hm-flow-stage {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hv2__w path {
+        animation: none;
+        stroke-dashoffset: 0
+    }
+}
+
+@media (max-width: 900px) {
+
+    .hv2__core {
+        max-width: min(340px, 100%);
+    }
+
+    .hv2__tiles {
+        flex-wrap: wrap;
+    }
+
+    .hv2 {
+        height: auto;
+        min-height: 0;
+        width: 100%;
+        padding-top: 8px
+    }
+
+    .hv2::before,
+    .hv2__w,
+    .hv2__hub,
+    .hv2__cap,
+
+    .hv2__stack {
+        position: static;
+        width: 100%;
+        margin-block-start: 14px
+    }
+
+    .hv2__core {
+        position: static;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto
+    }
+
+    .hv2__t {
+        position: static;
+        width: auto;
+        height: auto;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        display: inline-grid
+    }
+
+    .hv2__t.is-wa {
+        width: auto;
+        height: auto;
+        background: transparent;
+        border: 0
+    }
+
+    .hv2__t.is-wa::after {
+        display: none
+    }
+
+    .hv2__tiles {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        margin-top: 14px
+    }
+
+    .hm-flow {
+        padding: 16px 16px 40px;
+    }
+
+    .hm-flow > .hm-mx {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 28px 0 84px;
+    }
+
+    .hm-flow-stage {
+        justify-content: center;
+    }
+
+    /* Stacked (a tablet held upright): the sources are a row above the document
+   and there is nothing for the wires to join. Left in the flow they took
+   more than a thousand pixels of empty height. */
+    .pg-home .hv2 .hv2__w,
+    .pg-home .hv2 .hv2__hub {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pg-home .hm-flow > .hm-mx {
+        padding: 8px 0 24px;
+    }
+
+    .pg-home .hm-flow .hm-flow-stage {
+        display: none;
+    }
+}
+
+@media (min-width: 901px) {
+
+    /* "HOW IT WORKS", READ IN ITS OWN DIRECTION. In Arabic the drawing is
+   mirrored: the sources stand next to the words and the order flows away
+   from them to the document, right to left, as the eye does. The tiles and
+   the document are turned back so nothing in them reads backwards.
+   The section has no frame: the words begin at the content's edge and the
+   drawing ends at the other. The drawing is enlarged inside its column and
+   spills past it, so it is moved in by exactly what spills. */
+    [dir="rtl"] .pg-home .hv2,
+    [dir="rtl"] .pg-home .hv2 .hv2__t,
+    [dir="rtl"] .pg-home .hv2 .hv2__stack {
+        scale: -1 1;
+    }
+}
+
+@media (min-width: 1200px) {
+
+    .hv2 {
+        --hv2-k: 1.16;
+        transform: scale(var(--hv2-k));
+        transform-origin: center
+    }
+
+    .pg-home .hm-flow .hm-flow-stage {
+        translate: -20px 0;
+    }
+
+    [dir="rtl"] .pg-home .hm-flow .hm-flow-stage {
+        translate: 38px 0;
+    }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+
+    .hv2 {
+        --hv2-k: 1.05;
+        transform: scale(var(--hv2-k));
+        transform-origin: center
+    }
+
+    [dir="rtl"] .pg-home .hm-flow .hm-flow-stage {
+        translate: 12px 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   03  AUTOMATION
+   One rule as the system keeps it, mirrored beside its head.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ============================================================================
+   AUTOMATION: one rule shown as the card the system keeps it in, with a run
+   passing down it. Frameless like "how it works", and mirrored: the drawing
+   first, the words after.
+   ========================================================================= */
+.hm-auto {
+    padding: 0 24px 56px;
+}
+
+.hm-auto-panel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+    max-inline-size: 1120px;
+    margin-inline: auto;
+    padding: 44px 0;
+}
+
+.hm-auto-head {
+    justify-self: end;
+}
+
+/* THE RULE, AS THE SYSTEM KEEPS IT. One card: its name and its switch on
+   top, its steps down one rail - when, if, then, done - and under them how
+   many times it has run. Words a customer reads, no code: each step one short
+   line, the three actions as ticked chips. Lit by default; the script
+   (shared/_auto_rule.html) adds is-live, which dims the lines so a run can
+   bring them on one by one. */
+.hm-rule {
+    inline-size: 460px;
+    max-inline-size: 100%;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    /* The page's card shadow; the order card above wears the same one. */
+    box-shadow: 0 12px 32px -18px rgba(15, 23, 42, .16);
+    text-align: start;
+}
+
+.hm-rule-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-block-end: 1px solid #eef2f7;
+}
+
+.hm-rule-top b {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink, #0b1120);
+}
+
+.hm-rule-top b em {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.hm-rule-top small {
+    font-size: 12px;
+    font-weight: 600;
+    color: #047857;
+}
+
+.hm-rule-sw {
+    position: relative;
+    flex: none;
+    inline-size: 34px;
+    block-size: 20px;
+    border-radius: 999px;
+    background: #10b981;
+}
+
+.hm-rule-sw::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-end: 2px;
+    inline-size: 16px;
+    block-size: 16px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.hm-rule-steps {
+    position: relative;
+    padding: 6px 20px 10px;
+}
+
+.hm-rule-steps::before,
+.hm-rule-steps::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 24px;
+    inset-inline-start: 24px;
+    inline-size: 2px;
+}
+
+.hm-rule-steps::before {
+    inset-block-end: 24px;
+    background: var(--btn-bg, #2563eb);
+}
+
+.hm-rule-steps::after {
+    display: none;
+    block-size: var(--run, 0px);
+    background: var(--btn-bg, #2563eb);
+    transition: block-size .6s cubic-bezier(.4, 0, .2, 1);
+}
+
+.hm-rule-st {
+    position: relative;
+    display: grid;
+    grid-template-columns: 10px 44px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 11px 0;
+}
+
+.hm-rule-dot {
+    position: relative;
+    z-index: 1;
+    inline-size: 10px;
+    block-size: 10px;
+    border: 2px solid var(--btn-bg, #2563eb);
+    border-radius: 50%;
+    background: var(--btn-bg, #2563eb);
+    transition: border-color .3s, background .3s;
+}
+
+.hm-rule-k {
+    justify-self: start;
+    font-weight: 700;
+    font-size: 10.5px;
+    line-height: 1.6;
+    letter-spacing: calc(.6px * var(--track));
+}
+
+.hm-rule-k--when { color: #2563eb; }
+
+.hm-rule-k--if { color: #d97706; }
+
+.hm-rule-k--then { color: #059669; }
+
+.hm-rule-k--done { color: #475569; }
+
+.hm-rule-ln b {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink, #0b1120);
+    transition: color .3s, background .3s;
+}
+
+.hm-rule-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hm-rule-acts .hm-rule-ln b {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 5px;
+    padding-inline: 7px 10px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    font-size: 13px;
+    color: #065f46;
+}
+
+.hm-rule-ln i {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 15px;
+    block-size: 15px;
+    margin-inline-end: 6px;
+    border: 1.5px solid #10b981;
+    border-radius: 50%;
+    background: #10b981;
+    font-style: normal;
+    font-size: 9px;
+    color: #fff;
+    transition: background .3s, border-color .3s, color .3s;
+}
+
+.hm-rule.is-live .hm-rule-steps::before {
+    background: #e2e8f0;
+}
+
+.hm-rule.is-live .hm-rule-steps::after {
+    display: block;
+}
+
+.hm-rule.is-live .hm-rule-st:not(.is-on) .hm-rule-dot {
+    border-color: #cbd5e1;
+    background: #fff;
+}
+
+.hm-rule.is-live .hm-rule-ln:not(.is-on) b {
+    color: #94a3b8;
+}
+
+.hm-rule.is-live .hm-rule-acts .hm-rule-ln:not(.is-on) b {
+    background: #f8fafc;
+}
+
+.hm-rule.is-live .hm-rule-ln:not(.is-on) i {
+    border-color: #cbd5e1;
+    background: none;
+    color: transparent;
+}
+
+.hm-rule-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 12px 20px;
+    border-block-start: 1px solid #eef2f7;
+    background: #f8fafc;
+    font-size: 12.5px;
+    color: #64748b;
+}
+
+.hm-rule-foot b {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+}
+
+.hm-rule-doc {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 500;
+    font-size: 11.5px;
+    line-height: 1;
+    color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+
+    .hm-auto {
+        padding: 0 16px 40px;
+    }
+
+    .hm-auto-panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 28px 0;
+    }
+
+    .hm-auto-head {
+        order: -1;
+        justify-self: center;
+    }
+
+    .hm-rule {
+        justify-self: center;
+    }
+}
+
+@media (max-width: 560px) {
+
+    /* The rule card on a phone: the invoice number does not fit a narrow
+   column beside the count. */
+    .hm-rule-doc {
+        display: none;
+    }
+
+    .hm-rule-st {
+        grid-template-columns: 10px 40px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .hm-rule-top b,
+    .hm-rule-ln b {
+        font-size: 14px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   04  ONE SUBSCRIPTION
+   Core apps, add-ons and integrations in one card, and the full-list
+   sheets they open.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-mod-item {
+    border: 1px solid var(--mist);
+    padding: 24px 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-mod-item::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-mod-item:hover h3 {
+    color: var(--blue);
+}
+
+.hm-mod-item:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+/* Active item */
+.hm-mod-item img,
+.hm-mod-item h3 {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-mod-item img {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+}
+
+.hm-mod-item h3 {
+    line-height: var(--lh-head, 1.3);
+}
+
+.hm-integ-item {
+    border: 1px solid var(--mist);
+    padding: 24px 14px;
+    transition: border-color .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-integ-item::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-integ-item:hover {
+    border-color: var(--mist);
+}
+
+.hm-integ-item:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-integ-item img,
+.hm-integ-item h3 {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-integ-item img {
+    width: 38px;
+    height: 38px;
+    margin: 0 auto 10px;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   ONE PLATFORM  |  Namespace: hm-one-*
+
+   Three sections became one. Core apps, add-on apps and integrations
+   used to each carry their own eyebrow, headline and paragraph -- the
+   same argument ("there is a lot here") made three times over 2007px
+   of scroll. One header now carries it once, and each group keeps its
+   own identity through a chip instead of a headline.
+
+   Each group is a single horizontal row rather than a wrapping grid.
+   That is what keeps the section short: twenty tiles occupy three rows
+   instead of six, and the arrows say "there is more this way" more
+   honestly than a wrapped grid, which just looks finished.
+
+   The tiles themselves are untouched -- .hm-mod-item, .hm-app-card and
+   .hm-integ-item keep every rule they already had. Only their container
+   changed, so hover, sizing and the install simulation all still work.
+   ════════════════════════════════════════════════════════════════ */
+.hm-one {
+    padding: var(--sec-y) 24px;
+    background: rgba(255, 255, 255, var(--mnx-glass, .82));
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.hm-one-head {
+    margin: 0 auto 34px;
+    text-align: center;
+}
+
+/* Each band is a glass panel -- the same rgba(255,255,255,var(--mnx-glass))
+   formula every frosted card on the site uses, so the ambient grid drifts
+   faintly through it instead of being blanked by an opaque fill. The panel
+   does the separating, which is why the old hairline rule under each header
+   could go: a line under a heading inside a box was two separators at one
+   job. */
+.hm-one-band {
+    margin-block-end: 22px;
+}
+
+.hm-one-band:last-of-type {
+    margin-block-end: 0;
+}
+
+/* baseline, not center. The chip and the sentence beside it are different type
+   sizes, and centring their BOXES does not put their INK on one line: an Arabic
+   face reserves ascender room for diacritics, so the visible glyph sits low in
+   its line box by a different amount at 13px than at 20px. Boxes measured dead
+   centre while the eye read the sentence as sitting low. Baseline puts the two
+   texts on the same writing line, which is what "aligned" means to a reader. */
+.hm-one-hd {
+    align-items: baseline;
+    gap: 12px;
+    margin-block-end: 16px;
+}
+
+/* The chip is the whole point of the merge: it is what tells a visitor
+   whether the thing he is looking at is already his, one click away, or
+   something we connect to. Three colours, so the answer is pre-verbal. */
+.hm-one-chip {
+    flex: none;
+    letter-spacing: calc(.06em * var(--track));
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 100px;
+}
+
+.hm-one-chip--core {
+    background: #dbe6fe;
+}
+
+.hm-one-chip--addon {
+    background: #d1fae5;
+}
+
+.hm-one-chip--integ {
+    background: #fef3c7;
+}
+
+/* The three row labels are the section's body copy -- they carry the actual
+   argument for each group -- so they are set at --fs-lead, the same size as
+   .mni-sp above them, and all three are identical. A row label typed smaller
+   than the paragraph that introduces it reads as a caption, and a caption is
+   not what these are. */
+.hm-one-lbl {
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.hm-one-nav {
+    margin-inline-start: auto;
+    flex: none;
+}
+
+/* Hidden rather than removed when the row already fits: the header keeps
+   its height, so the three bands stay on the same rhythm whatever the
+   viewport is doing. */
+.hm-one-nav.is-off {
+    visibility: hidden;
+}
+
+.hm-one-nav button {
+    inline-size: 36px;
+    block-size: 36px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--mist);
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: border-color .18s, color .18s, box-shadow .18s;
+}
+
+.hm-one-nav button:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+    box-shadow: 0 3px 10px -4px rgba(var(--blue-rgb), .4);
+}
+
+.hm-one-nav button:disabled {
+    opacity: .32;
+    cursor: default;
+}
+
+.hm-one-nav svg {
+    inline-size: 16px;
+    block-size: 16px;
+}
+
+/* The arrow is drawn pointing forward and mirrored by direction, so one
+   markup serves both languages -- in Arabic "next" points left. */
+[dir="rtl"] .hm-one-nav svg {
+    transform: scaleX(-1);
+}
+
+/* Still emitted by the templates; the panel made it redundant, so it just
+   does not draw. One line here beats edits in four template files. */
+.hm-one-strip {
+    gap: 22px;
+    /* The horizontal gesture stays in the row instead of chaining out to
+       the page (or to the browser's back-swipe) at either end. */
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-block: 4px;
+    /* The bar is redundant next to the arrows and it moves the row when it
+       appears. Trackpads and touch still scroll. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hm-one-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.hm-one-strip>* {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+/* Whole cards only. The width is computed FROM the strip -- (100% minus the
+   gaps) over the count -- so cards sit visible edge to edge and none is ever
+   cut off mid-body. A sliced card reads as broken rather than scrollable; the
+   arrows already say there is more.
+   All three strips carry the same card now, so they carry the same count. The
+   modules used to fit six narrow tiles because they held nothing but an icon
+   and a word; with a description under the title, four is what lets the line
+   breathe. */
+.hm-one-strip .hm-mod-item,
+.hm-one-strip .hm-integ-item,
+.hm-one-strip .hm-app-card {
+    padding: 18px;
+}
+
+/* The per-tile scroll reveal is switched off in here. It is driven by an
+   IntersectionObserver against the viewport, and a tile parked off the
+   right-hand end of a horizontal strip never intersects -- so it would sit
+   at opacity 0 and the visitor would scroll into blank cards. The band
+   reveals instead, as one piece. */
+.hm-one-strip .hm-mod-item,
+.hm-one-strip .hm-integ-item {
+    opacity: 1;
+}
+
+/* ── One hover for all three rows ──
+   The core tiles had the good one: the border and the label go blue, and a
+   pale wave rises from the bottom edge and sways. The other two were half
+   there -- the integration tiles had the wave but kept a grey border and a
+   black label, and the add-on cards had the blue border but no wave at all.
+   Three rows sitting under one headline cannot answer the cursor three
+   different ways, so the core's version is now all of theirs.
+
+   Scoped to .hm-one-strip: these tiles live nowhere else today, and if one of
+   them is ever reused elsewhere it goes back to whatever that page gives it. */
+
+/* The integration tile already draws the wave. It was only missing the two
+   colour changes that go with it. */
+.hm-one-strip .hm-integ-item:hover {
+    border-color: var(--blue);
+}
+
+.hm-one-strip .hm-integ-item:hover h3 {
+    color: var(--blue);
+}
+
+/* The add-on card had no wave, so it needs the containing box first: the
+   pseudo is positioned against the card and clipped by its radius. */
+.hm-one-strip .hm-app-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-one-strip .hm-app-card::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-one-strip .hm-app-card:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+/* The wave paints after the card's background but before its content only if
+   the content is given a stacking position of its own -- otherwise the text
+   sits inside the wave's own layer and gets washed. Same three lines the core
+   tile has always had. */
+.hm-one-strip .hm-app-card .hm-app-ico,
+.hm-one-strip .hm-app-card strong,
+.hm-one-strip .hm-app-card p {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-app-card {
+    display: block;
+    text-align: start;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.hm-app-card:hover {
+    border-color: var(--blue);
+    box-shadow: var(--sh-s);
+}
+
+.hm-app-card:hover strong {
+    color: var(--blue);
+}
+
+.hm-app-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue-l);
+    color: var(--blue);
+    margin-block-end: 14px;
+}
+
+.hm-app-card:nth-child(1) .hm-app-ico {
+    background: var(--green-l);
+    color: var(--green);
+}
+
+.hm-app-card strong {
+    display: block;
+    font-weight: 700;
+    color: var(--ink);
+    margin-block-end: 4px;
+}
+
+.hm-app-card p {
+    color: var(--slate);
+    margin: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   "Try it now" on a module card, and the full-list sheets.
+
+   The strips are carousels, so on a phone most of what is included is off-screen
+   — which undercuts the one claim this section exists to make. The sheets show
+   the whole list at once, and every module tile starts the same demo the cards do.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ONE card for the whole section.
+   The three strips used to carry three different cards: a centred flex column
+   with a 180px floor for modules and integrations, and .hm-app-card -- a plain
+   block with the icon tile at the inline start, then title, then description --
+   for add-ons. Three card shapes under one headline read as three products.
+   This is the add-on card, applied to all three.
+   The centring is the part that mattered: `display: flex` with `align-items:
+   center` overrides `text-align: start` on every child, so the tiles stayed
+   centred whatever the text alignment said. Block layout is what lets the icon,
+   the title and the description all start on the same edge. */
+.hm-one-strip .hm-mod-item,
+.hm-one-strip .hm-integ-item {
+    text-align: start;
+}
+
+/* The icon tile: modules and integrations carry raster art where the add-ons
+   carry a glyph, so the image sits inside the same 46px tile instead of
+   floating at its own size. That frame is what makes a 3D illustration, a flat
+   logo and a font icon read as one set. Three classes deep on purpose -- it has
+   to beat the plain `.hm-one-strip .hm-mod-item img` sizing further down. */
+.hm-one-strip .hm-mod-item .hm-app-ico img,
+.hm-one-strip .hm-integ-item .hm-app-ico img {
+    margin: 0;
+    object-fit: contain;
+}
+
+/* Size and leading come from mani-type.css, which already lists
+   .hm-mod-item h3 and .hm-integ-item h3 among the card titles. Declaring them
+   again here only overrode the type system — and by 0.05 of a line, which is
+   exactly the 1px that stopped these cards matching the add-on's. */
+.hm-one-strip .hm-mod-item h3,
+.hm-one-strip .hm-integ-item h3 {
+    display: block;
+    margin: 0 0 4px;
+}
+
+/* z-index 1 keeps the content above .hm-mod-item::after, the card's blue wash. */
+.hm-one-strip .hm-mod-item .hm-app-ico,
+.hm-one-strip .hm-integ-item .hm-app-ico,
+.hm-one-strip .hm-mod-item p,
+.hm-one-strip .hm-integ-item p {
+    position: relative;
+    z-index: 1;
+}
+
+/* Two lines reserved, always. Card height in a flex strip is set by the tallest
+   card in THAT strip, so a row whose descriptions all fit one line came out
+   shorter than the row next to it — the integrations measured 157px against the
+   modules' 184px. Reserving the second line makes every card in every strip the
+   same height without a magic pixel number to keep in sync. */
+.hm-one-strip .hm-mod-item p,
+.hm-one-strip .hm-integ-item p,
+.hm-one-strip .hm-app-card p {
+    margin: 0;
+    color: var(--slate);
+    min-block-size: 2lh;
+}
+
+/* Arabic headings are set at 1.3 (--lh-head, mani-globals-rtl.css), and the
+   add-on card's title is not one only because it is a <strong>, not a heading. That is the last millimetre between the cards:
+   1.35 against 1.3 on a 20px title, one pixel. Follow the Arabic rule rather
+   than fight it, so all three titles sit on the same leading in Arabic. */
+html[dir="rtl"] .hm-one-strip .hm-app-card strong {
+    line-height: 1.3;
+}
+
+.hm-mod-item {
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.hm-mod-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+    box-shadow: 0 2px 4px -2px rgba(0, 0, 0, .12), 0 14px 28px -14px rgba(37, 99, 235, .45);
+}
+
+.hm-one-nav { display: flex; align-items: center; gap: 8px; }
+
+/* The "show all" trigger sits opposite the chip. It is deliberately NOT a
+   bordered pill: a pill there faces the coloured chip across the row and the two
+   compete for the eye. A quiet text link reads as the secondary action it is. */
+.hm-one-open { margin-inline-start: auto; }
+
+.hm-one-open .hm-one-cta {
+    display: inline-flex;
+    text-decoration: none;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 2px;
+    border: 0;
+    background: none;
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.hm-one-open .hm-one-cta svg {
+    width: 14px;
+    height: 14px;
+    transition: transform .18s ease;
+}
+
+.hm-one-open .hm-one-cta:hover { color: #1d4ed8; }
+
+.hm-one-open .hm-one-cta:hover svg { transform: translateX(3px); }
+
+html[dir="rtl"] .hm-one-open .hm-one-cta:hover svg { transform: translateX(-3px); }
+
+.hm-one-open .hm-one-cta:focus-visible { outline: 3px solid #bfdbfe; outline-offset: 3px; }
+
+/* Above .vnote-mini, the floating assistant bubble, which sits at 99978. A modal
+   that another control floats over is not a modal. */
+.hm-all { position: fixed; inset: 0; z-index: 99990; }
+
+.hm-all[hidden] { display: none; }
+
+.hm-all-bd {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 17, 32, .55);
+    backdrop-filter: blur(3px);
+}
+
+.hm-all-pan {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    max-height: 88vh;
+    overflow: auto;
+    padding: 22px 20px 30px;
+    background: var(--white);
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -18px 50px rgba(11, 17, 32, .28);
+}
+
+.hm-all-grab {
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin: 0 auto 16px;
+    border-radius: 99px;
+    background: var(--mist);
+}
+
+.hm-all-pan h3 { margin: 0 0 4px; }
+
+.hm-all-sub { margin: 0 0 18px; color: var(--slate); }
+
+.hm-all-gr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 10px;
+}
+
+.hm-all-t {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--mist);
+    border-radius: 13px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.hm-all-t:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -14px rgba(37, 99, 235, .6);
+}
+
+.hm-all-t img { width: 30px; height: 30px; object-fit: contain; flex: 0 0 auto; }
+
+.hm-all-ico {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: var(--blue);
+}
+
+.hm-all-x {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 16px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--snow);
+    color: var(--slate);
+    cursor: pointer;
+}
+
+.hm-all-x svg { width: 15px; height: 15px; }
+
+.hm-all-x:hover { color: var(--ink2); }
+
+/* ============================================================================
+   "ONE SUBSCRIPTION", COMPACT. The three groups - core apps, add-ons,
+   integrations - stand side by side as three equal columns with a hairline
+   between them. Each column reads top to bottom the same way: its name under
+   a brush stroke, a line about it, its items in a tidy two-column list (an
+   icon and a name, every row the same height), the sentence of the item being
+   pointed at (written by the script at the foot of the home fragment), and
+   the link to the whole list. No pills, no borders, no shadows: order comes
+   from the columns. Scoped to .hm-one--compact so the card rules above stay
+   as they are.
+   ========================================================================= */
+.hm-one--compact {
+    padding-block: 56px 64px;
+}
+
+.hm-one--compact .hm-mx {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    max-inline-size: 1120px;
+    margin-inline: auto;
+}
+
+.hm-one--compact .hm-one-head {
+    grid-column: 1 / -1;
+    margin-block-end: 36px;
+}
+
+.hm-one--compact .hm-one-band {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    block-size: auto;
+    min-block-size: 0;
+    margin: 0;
+    padding: 6px 32px 4px;
+    border: 0;
+    border-inline-start: 1px solid #e8edf4;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.hm-one--compact .hm-one-head + .hm-one-band {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+}
+
+.hm-one--compact .hm-one-band:last-of-type {
+    padding-inline-end: 0;
+}
+
+.hm-one--compact .hm-one-rule {
+    display: none;
+}
+
+/* The header's three parts take their places in the column directly: the
+   name and its line at the top, the link at the very bottom. */
+.hm-one--compact .hm-one-hd {
+    display: contents;
+}
+
+.hm-one--compact .hm-one-lbl {
+    order: 2;
+    margin: 6px 0 18px;
+    font-size: 13.5px;
+    text-align: start;
+    color: #64748b;
+}
+
+.hm-one--compact .hm-one-open {
+    order: 5;
+    align-self: flex-start;
+    margin: 6px 0 0;
+}
+
+.hm-one--compact .hm-one-strip {
+    /* The site's type scale sizes these titles from variables
+       (mani-type.css: --fs-h5, and --fs-lead on a phone). */
+    --fs-h5: 14.5px;
+    --fs-lead: 14.5px;
+    order: 3;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 4px 8px;
+    block-size: auto;
+    margin: 0 -10px;
+    padding: 0;
+    overflow: visible;
+}
+
+.hm-one--compact .hm-one-strip > * {
+    inline-size: auto;
+    block-size: auto;
+    min-block-size: 48px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    transition: background .2s;
+}
+
+.hm-one--compact .hm-one-strip > * p {
+    display: none;
+}
+
+.hm-one--compact .hm-one-strip > * h3,
+.hm-one--compact .hm-one-strip > * strong {
+    margin: 0;
+    line-height: var(--lh-head, 1.35);
+    white-space: normal;
+    text-align: start;
+    color: #334155;
+}
+
+.hm-one--compact .hm-one-strip .hm-app-ico {
+    flex: none;
+    inline-size: 30px;
+    block-size: 30px;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.hm-one--compact .hm-one-strip .hm-app-ico img,
+.hm-one--compact .hm-one-strip .hm-app-ico svg {
+    inline-size: 18px;
+    block-size: 18px;
+}
+
+.hm-one--compact .hm-one-strip > *:hover,
+.hm-one--compact .hm-one-strip > *.is-on {
+    border: 0;
+    background: #f1f5f9;
+    transform: none;
+    box-shadow: none;
+}
+
+.hm-one--compact .hm-one-strip > *.is-on h3,
+.hm-one--compact .hm-one-strip > *.is-on strong {
+    color: var(--ink, #0b1120);
+}
+
+.hm-one--compact .hm-one-desc {
+    order: 4;
+    margin: 16px 0 0;
+    padding: 14px 0 0;
+    border-block-start: 1px solid #eef2f7;
+    min-block-size: 62px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    text-align: start;
+    color: #64748b;
+}
+
+.hm-one--compact .hm-one-desc b {
+    color: var(--ink, #0b1120);
+}
+
+/* The three group names carry the same brush as the hero's four systems,
+   instead of a filled pill. */
+.hm-one--compact .hm-one-chip {
+    order: 1;
+    align-self: flex-start;
+    margin: 0 -10px;
+    padding: 2px 10px 6px;
+    font-size: 19px;
+    border: 0;
+    border-radius: 0;
+    background: no-repeat center / 100% 100%;
+    box-shadow: none;
+    font-weight: 800;
+    color: var(--ink, #0b1120);
+}
+
+.hm-one--compact .hm-one-chip--core {
+    background-image: var(--brush-blue);
+}
+
+.hm-one--compact .hm-one-chip--addon {
+    background-image: var(--brush-green);
+}
+
+.hm-one--compact .hm-one-chip--integ {
+    background-image: var(--brush-amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hm-one-open .hm-one-cta svg,
+    .hm-one-open .hm-one-cta:hover svg { transition: none; transform: none; }
+
+    .hm-mod-item, .hm-all-btn, .hm-all-t { transition: none; }
+
+    .hm-mod-item:hover, .hm-all-btn:hover, .hm-all-t:hover { transform: none; }
+}
+
+@media (max-width: 1024px) {
+
+    /* Narrower than three columns can hold: the groups stack, each across the
+   full width with its items three to a row, two on a phone. */
+    .hm-one--compact {
+        padding-block: 40px 48px;
+    }
+
+    .hm-one--compact .hm-mx {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hm-one--compact .hm-one-band,
+    .hm-one--compact .hm-one-head + .hm-one-band,
+    .hm-one--compact .hm-one-band:last-of-type {
+        padding: 24px 0;
+        border-inline-start: 0;
+        border-block-start: 1px solid #e8edf4;
+    }
+
+    .hm-one--compact .hm-one-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hm-one--compact .hm-one-desc {
+        min-block-size: 0;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .hm-mod-item img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hm-one-strip .hm-app-card {
+        inline-size: calc((100% - 14px) / 2);
+    }
+}
+
+@media (max-width: 640px) {
+
+    /* ── Phones ──
+   The row label goes. Removing the arrows did free width, and it was tried with
+   the label back in — but even then the chip and the "show all" link leave it
+   about 90px, and "جاهزة من اليوم الأول" clips to "جاهزة من ...". A half sentence
+   is worse than no sentence: it reads as a bug, not as brevity.
+
+   Nothing is lost. The chip still says which of the three kinds this row is, and
+   the section subtitle above states the claim in full, once, for all of them. */
+    .hm-one-lbl {
+        display: none;
+    }
+
+    .hm-one-hd { gap: 8px; }
+
+    /* Was 100%: exactly one card filled the screen and nothing said another
+       existed, so the row read as a single add-on. A sliver of the next card is
+       the affordance that says "swipe" -- no instruction line can do that job.
+       Snap keeps a swipe landing on a whole card. */
+    .hm-one-strip .hm-app-card {
+        inline-size: 88%;
+    }
+
+    .hm-one-strip {
+        scroll-snap-type: x proximity;
+        scroll-padding-inline-start: 16px;
+    }
+
+    .hm-one-strip > * { scroll-snap-align: start; }
+
+    .hm-one-band {
+        padding: 16px 16px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hm-one--compact .hm-one-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* ── Phones: the tile becomes a ROW ──
+   Below 480px .hm-mod-item is laid out as icon-beside-label, and the "try it"
+   pill was still absolutely positioned at the foot of a card that no longer has
+   a foot — it landed under the title in the padding reserved for the square
+   layout. It also stops earning its keep here: the row is full-width and
+   obviously tappable, and the section subtitle already says what a tap does.
+   Drop it, and give the tile back the padding it was written with. */
+
+    /* Mirror .hm-app-card across all three strips: icon top-start in its own box,
+       label under it, text aligned to the start. Three card shapes in one section
+       read as three systems; one shape reads as one product — which is the whole
+       claim the section is making. It also gives the "try it" label a real place
+       in the flow instead of an absolute position in padding that the previous
+       row layout did not have. */
+    .hm-one-strip .hm-mod-item,
+    .hm-one-strip .hm-integ-item {
+        text-align: start;
+    }
+
+    .hm-one-strip .hm-mod-item img,
+    .hm-one-strip .hm-integ-item img {
+        margin: 0 0 12px;
+    }
+}
+
+@media (min-width: 781px) {
+
+    .hm-all-pan {
+        inset: auto;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(860px, 92vw);
+        max-height: 84vh;
+        border-radius: 20px;
+        padding: 26px 28px 30px;
+    }
+
+    .hm-all-grab { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   05  YOUR APP
+   Build on the platform: three nodes and the two actions under them.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-capps {
+    padding: var(--sec-y) 24px;
+}
+
+.hm-capps-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.hm-capps-node {
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 24px 26px;
+    text-align: center;
+    min-width: 170px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s;
+    z-index: 1;
+}
+
+.hm-capps-node::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-capps-node:hover {
+    border-color: var(--mist);
+}
+
+.hm-capps-node:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-capps-node .cn-icon,
+.hm-capps-node h3,
+.hm-capps-node p {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-capps-node .cn-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--blue);
+    margin: 0 auto 6px;
+}
+
+.hm-capps-node h3 {
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.hm-capps-node p {
+    color: var(--slate);
+}
+
+.hm-capps-arrow {
+    color: var(--silver);
+}
+
+.hm-capps-feat {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 24px 18px;
+    text-align: center;
+    transition: border-color .25s, box-shadow .25s;
+    opacity: 0;
+    animation: none;
+}
+
+.hm-capps-feat:hover {
+    border-color: var(--mist);
+    box-shadow: var(--sh-m);
+}
+
+.hm-capps-feat.hm-vis {
+    animation: mni-rise .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hm-capps-feat h3 {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.hm-capps-feat p {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.65;
+}
+
+.hm-actions-row--pushed { margin-block-start: 32px; }
+
+@media (max-width: 900px) {
+
+    .hm-capps-flow {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hm-capps-arrow {
+        transform: rotate(90deg);
+        margin: 4px 0;
+    }
+
+    .hm-capps-node {
+        width: 100%;
+        max-width: 280px;
+        padding: 18px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   06  EMAIL
+   The system plus the mailbox, and the role addresses that route
+   into it.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-ai {
+    padding: 56px 24px;
+}
+
+/* THE AI TEAM READS LIKE THE SECTIONS UNDER IT: a drawing on one side, its
+   head on the other (.hm-side-head), the way how-it-works and automation are
+   set - not a centred banner of its own over a wide window. */
+.hm-ai__body {
+    display: grid;
+    /* The same frame as the two sections under it: the full 1120px, the
+       drawing at one edge (470px, the width of the how-it-works stage) and
+       the 400px head at the other, as automation sets them. */
+    grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+    max-inline-size: 1120px;
+    margin-inline: auto;
+    text-align: start;
+}
+
+.hm-ai__win {
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 24px 48px -24px rgba(15, 23, 42, .18);
+}
+
+.hm-ai__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.hm-ai__av {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 800;
+}
+
+.hm-ai__av i {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.hm-ai__bar b {
+    display: block;
+    color: #0f172a;
+    font-size: 14.5px;
+}
+
+.hm-ai__bar small {
+    display: block;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hm-ai__msgs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    height: 316px;
+    overflow: hidden;
+    padding: 18px 16px;
+    background: linear-gradient(#fbfcfe, #ffffff);
+}
+
+.hm-ai__m,
+.hm-ai__task {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .4s ease, transform .4s ease, border-color .4s ease;
+}
+
+.hm-ai__m.is-in,
+.hm-ai__task.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+.hm-ai__m {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.hm-ai__m--me {
+    align-self: flex-end;
+    border-end-end-radius: 4px;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.hm-ai__m--ai {
+    align-self: flex-start;
+    border-end-start-radius: 4px;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.hm-ai__dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 3px 0;
+}
+
+.hm-ai__dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94a3b8;
+    animation: hm-ai-dot 1s ease-in-out infinite;
+}
+
+.hm-ai__dots i:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.hm-ai__dots i:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes hm-ai-dot {
+    50% {
+        transform: translateY(-3px);
+        opacity: .5;
+    }
+}
+
+.hm-ai__task {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 82%;
+    padding: 12px 14px;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.hm-ai__tic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.hm-ai__tic svg {
+    width: 17px;
+    height: 17px;
+}
+
+.hm-ai__tbody {
+    min-width: 0;
+}
+
+.hm-ai__tbody b {
+    display: block;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.hm-ai__when,
+.hm-ai__state {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12.5px;
+}
+
+.hm-ai__when svg,
+.hm-ai__state svg {
+    flex: none;
+    width: 13px;
+    height: 13px;
+}
+
+.hm-ai__state {
+    display: none;
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.hm-ai__task.is-on {
+    border-color: #bbf7d0;
+}
+
+.hm-ai__task.is-on .hm-ai__when {
+    display: none;
+}
+
+.hm-ai__task.is-on .hm-ai__state {
+    display: flex;
+}
+
+.hm-ai__sw {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    margin-inline-start: auto;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: background .35s ease;
+}
+
+.hm-ai__sw::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: inset-inline-start .35s ease;
+}
+
+.hm-ai__task.is-on .hm-ai__sw {
+    background: #22c55e;
+}
+
+.hm-ai__task.is-on .hm-ai__sw::after {
+    inset-inline-start: 19px;
+}
+
+.hm-ai__compose {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 12px 12px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* A real box now: what is typed here goes to Ghaith on Enter (ai-agent.js,
+   [data-ghx-ask]). It keeps the look it had as a picture of a box. */
+.hm-ai__compose {
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.hm-ai__compose:focus-within {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.hm-ai__compose input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    color: #0f172a;
+}
+
+.hm-ai__compose input::placeholder {
+    color: #94a3b8;
+}
+
+.hm-ai__compose button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.hm-ai__compose:focus-within button,
+.hm-ai__compose button:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.hm-ai__compose svg {
+    width: 15px;
+    height: 15px;
+}
+
+[dir="rtl"] .hm-ai__compose svg {
+    transform: scaleX(-1);
+}
+
+.hm-ai__side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-self: end;
+    inline-size: 400px;
+    max-inline-size: 100%;
+}
+
+
+.hm-ai__flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #1d4ed8;
+    font-size: 18px;
+}
+
+.hm-ai__flow b {
+    font-weight: 800;
+}
+
+.hm-ai__flow span {
+    color: #94a3b8;
+}
+
+.hm-ai__pts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hm-ai__pts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #334155;
+    font-size: 15px;
+}
+
+.hm-ai__pts svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.hm-ai__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.hm-ai__cta svg {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 900px) {
+    .hm-ai__body {
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+        gap: 28px;
+    }
+
+    .hm-ai__side {
+        justify-self: stretch;
+        inline-size: auto;
+    }
+
+    /* Stacked, the head comes first, as the other side-head sections do. */
+    .hm-ai__side {
+        order: -1;
+    }
+
+    .hm-ai__side {
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hm-ai {
+        padding-inline: 16px;
+    }
+
+    .hm-ai__msgs {
+        height: 360px;
+        padding: 14px 12px;
+    }
+
+    .hm-ai__m {
+        max-width: 90%;
+        font-size: 14px;
+    }
+
+    .hm-ai__task {
+        width: 100%;
+    }
+
+    .hm-ai__side {
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-ai__m,
+    .hm-ai__task,
+    .hm-ai__sw,
+    .hm-ai__sw::after {
+        transition: none;
+    }
+
+    .hm-ai__dots i {
+        animation: none;
+    }
+}
+
+.hm-email {
+    padding: var(--sec-y) 24px;
+}
+
+.hm-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.hm-ecard {
+    padding: 26px 30px;
+    text-align: center;
+    min-width: 190px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s;
+    z-index: 1;
+}
+
+.hm-ecard::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-ecard:hover {
+    border-color: var(--mist);
+}
+
+.hm-ecard:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-ecard .ec-icon,
+.hm-ecard h3,
+.hm-ecard p {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-ecard .ec-icon {
+    margin-bottom: 8px;
+}
+
+.hm-ecard h3 {
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.hm-ecard p {
+    color: var(--slate);
+}
+
+.hm-eplus {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.hm-roles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.hm-role {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 9px 16px;
+    color: var(--ink2);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color .2s, background .2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-role:hover {
+    border-color: var(--mist);
+}
+
+.hm-role::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -60px;
+    width: 200%;
+    height: 60px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-role:hover::after {
+    bottom: -20px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-role span {
+    color: var(--blue);
+    position: relative;
+    z-index: 1;
+}
+
+.hm-efeat {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 24px 18px;
+    text-align: center;
+    transition: border-color .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-efeat::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-efeat:hover {
+    border-color: var(--mist);
+}
+
+.hm-efeat:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-efeat h3,
+.hm-efeat p {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-efeat h3 {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.hm-efeat p {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.65;
+}
+
+.hm-eplus svg {
+    width: 24px;
+    height: 24px;
+    color: var(--silver);
+    opacity: 0.5;
+}
+
+.hm-roles .hm-role svg {
+    width: 15px;
+    height: 15px;
+    color: var(--silver);
+    flex-shrink: 0;
+    transition: color .2s;
+}
+
+.hm-roles .hm-role:hover svg {
+    color: var(--blue);
+}
+
+@media (max-width: 900px) {
+
+    .hm-eplus {
+        display: none;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   07  PROTECTION
+   The data layer, its backup and restore, and the four figures under
+   them.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-backup {
+    padding: var(--sec-y) 24px;
+}
+
+.hm-bflow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.hm-bnode {
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 24px 26px;
+    text-align: center;
+    min-width: 150px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s;
+    z-index: 1;
+}
+
+.hm-bnode::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-bnode:hover {
+    border-color: var(--mist);
+}
+
+.hm-bnode:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-bnode .bn-icon,
+.hm-bnode h3,
+.hm-bnode p {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-bnode .bn-icon {
+    margin-bottom: 6px;
+}
+
+.hm-bnode .bn-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--blue);
+    margin: 0 auto;
+}
+
+.hm-bnode h3 {
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.hm-bnode p {
+    color: var(--slate);
+}
+
+.hm-barrow {
+    color: var(--silver);
+}
+
+.hm-bstats {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.hm-bstat {
+    text-align: center;
+}
+
+.hm-bstat .bs-num {
+    display: block;
+    color: var(--ink);
+}
+
+.hm-bstat .bs-label {
+    display: block;
+    color: var(--slate);
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.hm-bfeat {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: 24px 18px;
+    text-align: center;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.hm-bfeat:hover {
+    border-color: var(--mist);
+    box-shadow: var(--sh-m);
+}
+
+.hm-bfeat h3 {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.hm-bfeat p {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+
+    .hm-bflow {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hm-barrow {
+        transform: rotate(90deg);
+        margin: 4px 0;
+    }
+
+    .hm-bnode {
+        width: 100%;
+        max-width: 280px;
+        padding: 18px;
+    }
+
+    .hm-bstats {
+        gap: 24px 10px;
+        justify-content: space-evenly;
+    }
+
+    .hm-bstat {
+        width: 40%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hm-bstat {
+        width: 100%;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   08  WHY MANAGELY
+   Six reasons, one card each.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-benefits {
+    padding: var(--sec-y) 24px;
+}
+
+.hm-ben-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.hm-ben-item {
+    padding: 32px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.hm-ben-item::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-ben-item:hover {
+    border-color: var(--mist);
+}
+
+.hm-ben-item:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-ben-item img,
+.hm-ben-item h3,
+.hm-ben-item p {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-ben-item img {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    object-fit: contain;
+}
+
+.hm-ben-item h3 {
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.hm-ben-item p {
+    color: var(--slate);
+}
+
+.hm-sec-foot {
+    text-align: center;
+    margin-block-start: 40px;
+}
+
+@media (max-width: 900px) {
+
+    .hm-ben-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   09  WHO FOR
+   The Meta partner line and the client logos.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-clients {
+    padding: var(--sec-y) 24px;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.hm-clients-link {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* The Meta mark sits inside the trust section rather than the hero: it is proof,
+   not a promise, and it belongs next to the other proof. One line, one link - the
+   detail lives on /whatsapp. */
+.hm-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 18px;
+    margin: 0 auto 44px;
+    padding: 16px 22px;
+    max-inline-size: max-content;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: 14px;
+}
+
+.hm-meta img {
+    display: block;
+    block-size: 30px;
+    inline-size: auto;
+}
+
+.hm-meta-t {
+    font-size: var(--fs-sm);
+    color: var(--slate);
+}
+
+.hm-meta-t a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hm-meta-t a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+
+    .hm-meta {
+        flex-direction: column;
+        text-align: center;
+        max-inline-size: none;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   10  INDUSTRY FIT
+   The interactive setup preview and everything its script builds
+   inside it.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* See for yourself */
+@keyframes hmSimFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hmSimSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes hmSimPopIn {
+    0% {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes hmSimGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(var(--blue-rgb), 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba(var(--blue-rgb), .12);
+    }
+}
+
+.hm-sim {
+    padding: var(--sec-y) 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-sim .hm-mx {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-sim-card {
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    transition: border-color .25s;
+}
+
+.hm-sim-card::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-sim-card:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-sim-disclaimer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 20px;
+    background: var(--snow);
+    border-bottom: 1px solid var(--mist);
+    font-weight: 700;
+    color: var(--slate);
+}
+
+.hm-sim-disclaimer svg {
+    color: var(--blue);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.hm-sim-chat {
+    padding: 15px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 60px;
+    max-height: 380px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.hm-sim-chat::-webkit-scrollbar {
+    width: 6px;
+}
+
+.hm-sim-chat::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.hm-sim-chat::-webkit-scrollbar-thumb {
+    background: var(--mist);
+    border-radius: 10px;
+}
+
+.hm-sim-chat::-webkit-scrollbar-thumb:hover {
+    background: var(--mist);
+}
+
+.hm-sim-row {
+    display: flex;
+}
+
+.hm-sim-row--user {
+    justify-content: flex-end;
+}
+
+.hm-sim-row--bot {
+    justify-content: flex-start;
+}
+
+.hm-sim-bubble {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin: 0 18px 10px;
+    font-weight: 600;
+    line-height: 1.65;
+    animation: hmSimFadeUp .3s ease both;
+}
+
+.hm-sim-bubble--user {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 12px 12px 4px 12px;
+}
+
+.hm-sim-bubble--bot {
+    background: var(--snow);
+    color: var(--ink);
+    border: 1px solid var(--mist);
+    margin: 0 auto;
+    border-radius: 12px 12px 12px 4px;
+}
+
+.hm-sim-acard {
+    margin: 0 18px 10px;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--mist);
+    padding: 12px 14px;
+    background: var(--snow);
+    animation: hmSimFadeUp .4s ease both;
+    transition: border-color .3s, background .3s;
+}
+
+.hm-sim-acard,
+.hm-sim-row {
+    flex-shrink: 0;
+    height: auto;
+    text-align: start;
+}
+
+.hm-sim-acard--active {
+    border-color: var(--blue-xl);
+    animation: hmSimFadeUp .4s ease both, hmSimGlow 2s ease infinite;
+}
+
+.hm-sim-acard--done {
+    border-color: var(--green-xl);
+    background: var(--green-l);
+}
+
+.hm-sim-acard-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hm-sim-acard-title {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.hm-sim-acard-sub {
+    font-weight: 600;
+    color: var(--slate);
+    margin-top: 2px;
+    transition: color .3s;
+}
+
+.hm-sim-acard-sub--ok {
+    color: var(--green-d);
+}
+
+.hm-sim-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all .3s;
+}
+
+.hm-sim-check--spin {
+    background: var(--blue-l);
+    border: 2px solid var(--blue-xl);
+}
+
+.hm-sim-check--done {
+    background: var(--green);
+    color: var(--white);
+    animation: hmSimPopIn .4s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+.hm-sim-bar-wrap {
+    height: 5px;
+    background: var(--mist);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.hm-sim-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--blue);
+    /* --pct is the step's progress, set by the demo's script */
+    width: calc(var(--pct, 0) * 1%);
+    transition: width 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.hm-sim-bar-fill--done {
+    width: 100%;
+    background: var(--green);
+}
+
+.hm-sim-spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--mist);
+    border-top-color: var(--blue);
+    animation: hmSimSpin .7s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.hm-sim-modwrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.hm-sim-modtag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 700;
+    border: 2px solid;
+    animation: hmSimPopIn .35s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+/* The five colours the installed apps' tags take in turn. */
+.hm-sim-modtag--1 { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.hm-sim-modtag--2 { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.hm-sim-modtag--3 { background: #f5f3ff; color: #4c1d95; border-color: #ddd6fe; }
+.hm-sim-modtag--4 { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.hm-sim-modtag--5 { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+.hm-sim-emaillist {
+    margin-top: 8px;
+}
+
+.hm-sim-emailrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--mist);
+    animation: hmSimFadeUp .3s ease both;
+    font-weight: 600;
+}
+
+.hm-sim-emailrow:last-child {
+    border-bottom: none;
+}
+
+.hm-sim-email-addr {
+    color: var(--ink);
+    flex: 1;
+    min-width: 0;
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hm-sim-email-dept {
+    color: var(--slate);
+}
+
+.hm-sim-email-ok {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--green-xl);
+    color: var(--green-d);
+    font-weight: 700;
+}
+
+.hm-sim-summary-title {
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.hm-sim-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.hm-sim-summary-item {
+    background: var(--white);
+    border-radius: var(--r-s);
+    padding: 8px 10px;
+    border: 1px solid var(--mist);
+}
+
+.hm-sim-sk {
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 2px;
+}
+
+.hm-sim-sv {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.hm-sim-input {
+    padding: 15px 15px 15px;
+
+}
+
+.hm-sim-ind-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.hm-sim-ind-btn {
+    padding: 13px 10px;
+    border-radius: var(--r-l);
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--mist);
+    transition: border-color .18s, background .18s, color .18s;
+    text-align: center;
+    animation: hmSimFadeUp .3s ease both;
+    /* --i is the button's place in the grid: they arrive one after another */
+    animation-delay: calc(var(--i, 0) * 60ms);
+    position: relative;
+    overflow: hidden;
+    z-index: 3;
+}
+
+.hm-sim-ind-btn:hover {
+    border-color: var(--blue);
+    background: var(--blue-l);
+    color: var(--blue);
+}
+
+.hm-sim-ind-btn::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 95%;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-sim-ind-btn:hover::after,
+.hm-sim-ind-btn.is-active::after {
+    bottom: -5%;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-sim-ind-btn.is-active {
+    border-color: var(--blue);
+    background: var(--blue-l);
+    color: var(--blue);
+}
+
+.hm-sim-or {
+    text-align: center;
+    color: var(--slate);
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.hm-sim-or button {
+    background: none;
+    border: none;
+    color: var(--blue);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.hm-sim-custom-row {
+    display: flex;
+    gap: 8px;
+    animation: hmSimFadeUp .3s ease both;
+    position: relative;
+    z-index: 2;
+}
+
+.hm-sim-custom-inp {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: var(--r-m);
+    border: 1px solid var(--mist);
+    background: var(--white);
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s;
+}
+
+.hm-sim-custom-inp:focus {
+    border-color: var(--blue);
+}
+
+.hm-sim-custom-go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0 14px;
+    color: var(--mnx-text);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--r-m);
+    border: 1px solid var(--mist);
+    background: var(--white);
+    gap: 6px;
+    transition: 0.2s;
+}
+
+.hm-sim-custom-go:hover {
+    opacity: .88;
+}
+
+.hm-sim-cta {
+    padding: 0 18px;
+}
+
+.hm-sim-cta-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 0 18px;
+    animation: hmSimFadeUp .4s ease both;
+    position: relative;
+    z-index: 2;
+}
+
+.hm-sim-ctabtn {
+    animation: hmSimPopIn .5s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+.hm-sim-restart {
+    font-weight: 700;
+    color: var(--slate);
+    background: none;
+    border: 1px solid var(--mist);
+    border-radius: var(--r-s);
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+}
+
+.hm-sim-restart:hover {
+    background: var(--snow);
+    color: var(--ink);
+}
+
+@keyframes hmBalloonRise {
+    0% {
+        transform: translateX(0) translateY(0) rotate(-3deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateX(var(--bx)) translateY(-55vh) rotate(3deg);
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(calc(var(--bx) * 1.3)) translateY(-105vh) rotate(-2deg);
+        opacity: 0;
+    }
+}
+
+@keyframes hmConfettiFall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.hm-sim-balloon {
+    position: absolute;
+    width: var(--bs);
+    height: calc(var(--bs) * 1.25);
+    border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+    bottom: -60px;
+    left: var(--bl);
+    pointer-events: none;
+    z-index: 10;
+    animation: hmBalloonRise var(--bd) cubic-bezier(.4, 0, .2, 1) forwards;
+    animation-delay: var(--bdelay);
+}
+
+.hm-sim-balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5px;
+    height: 14px;
+    background: rgba(0, 0, 0, .2);
+}
+
+.hm-sim-confetti {
+    position: absolute;
+    top: -10px;
+    left: var(--cl);
+    width: var(--cw);
+    height: var(--ch);
+    border-radius: var(--cr);
+    pointer-events: none;
+    z-index: 10;
+    animation: hmConfettiFall var(--cd) linear forwards;
+    animation-delay: var(--cdelay);
+}
+
+/* The celebration's eight colours; the script picks one per piece. */
+.hm-tint--1 { background: #3b82f6; }
+.hm-tint--2 { background: #f59e0b; }
+.hm-tint--3 { background: #10b981; }
+.hm-tint--4 { background: #ef4444; }
+.hm-tint--5 { background: #8b5cf6; }
+.hm-tint--6 { background: #ec4899; }
+.hm-tint--7 { background: #06b6d4; }
+.hm-tint--8 { background: #f97316; }
+
+.hm-sim-ind-grid:hover .hm-sim-ind-btn.is-active:not(:hover) {
+    border-color: var(--mist);
+    background: var(--white);
+    color: var(--ink);
+}
+
+.hm-sim-ind-grid:hover .hm-sim-ind-btn.is-active:not(:hover)::after {
+    bottom: -120px;
+    animation: none;
+}
+
+.hm-sim-link {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.hm-sim-acard-title { flex: 1; }
+
+.hm-sim-micro { font-size: var(--fs-micro); }
+
+.hm-sim-accent { color: var(--blue); }
+
+.hm-sim-spinner--sm {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+    border-top-color: #fff;
+}
+
+.hm-ind-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+@media (max-width: 480px) {
+
+    .hm-sim-ind-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hm-sim-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hm-sim-bubble {
+        max-width: 90%;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   11  THE JOURNEY
+   From live in minutes to ongoing support: the numbered steps.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-journey {
+    padding: var(--sec-y) 24px;
+}
+
+.hm-jtrack {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hm-jstep {
+    display: flex;
+    gap: 18px;
+}
+
+.hm-jleft {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 44px;
+}
+
+.hm-jnum {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.hm-jline {
+    width: 2px;
+    flex-grow: 1;
+    background: var(--mist);
+    margin: 4px 0;
+}
+
+.hm-jcard {
+    padding: 26px 24px;
+    flex-grow: 1;
+    margin-bottom: 16px;
+    transition: border-color .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.hm-jcard::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -120px;
+    width: 200%;
+    height: 120px;
+    background: rgba(var(--blue-rgb), 0.06);
+    border-radius: 40% 60% 0 0;
+    transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+}
+
+.hm-jcard:hover {
+    border-color: var(--mist);
+}
+
+.hm-jcard:hover::after {
+    bottom: -40px;
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.hm-jcard>* {
+    position: relative;
+    z-index: 1;
+}
+
+.hm-jcard h3 {
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.hm-jcard .jt {
+    color: var(--blue);
+    margin-bottom: 8px;
+}
+
+.hm-jcard p {
+    color: var(--slate);
+    margin-bottom: 12px;
+}
+
+.hm-jtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hm-jtags span {
+    padding: 4px 10px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: 6px;
+    color: var(--slate);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   12  PARTNERS
+   Who builds with Managely, and the two ways in.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-partner {
+    padding: var(--sec-y) 24px;
+    text-align: center;
+}
+
+.hm-partner-btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* New UI Elements for Realism */
+.sim-badge {
+    display: inline-block;
+    background: var(--blue-l);
+    color: var(--blue);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: calc(0.5px * var(--track));
+}
+
+/* `.pg-home a { color: inherit }
+
+/* Ghaith on WhatsApp: the one AI-flavoured button (same as the chat's, mani-globals) */
+@property --dr-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.hm-git-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.hm-git-field {
+    flex: 1 1 140px;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.hm-git-ico { flex-shrink: 0; color: #94a3b8; }
+
+.hm-git-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    color: var(--code-bg);
+}
+
+.hm-git-btn {
+    flex: 1 1 auto;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: var(--white);
+    font-size: var(--fs-2xs);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.hm-git-status {
+    margin-block-start: 6px;
+    min-height: 14px;
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    color: var(--silver);
+    word-break: break-word;
+}
+
+.hm-git-demo {
+    margin-top: 10px;
+}
+
+/* The deploy button's three moments: the address is typed (it glows),
+   it is pulling, it is live. */
+.hm-git-btn.is-ready {
+    animation: hmSimGlow 1s ease infinite;
+}
+
+.hm-git-btn.is-busy {
+    background: #1d4ed8;
+}
+
+.hm-git-btn.is-done {
+    background: #22c55e;
+}
+
+.hm-git-status.is-done {
+    color: #166534;
+}
+
+/* ON A PHONE THE TWO HERO BUTTONS ARE A SIZE DOWN: the paint and the words
+   as they are, the box around them about two thirds of its height. Last in
+   the file, so it outranks the desktop rules of the same weight above. */
+@media (max-width: 600px) {
+    .pg-home .hm-hero--center .hm-hero-row .mni-btn,
+    .pg-home .hm-hero--center .hm-hero-row .mni-btn--lg {
+        min-block-size: 0;
+        padding: 13px 18px;
+        font-size: 16px;
+    }
+
+    .pg-home .hm-hero--center .hm-hero-demo {
+        min-block-size: 0;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   10  ONE EVENT, THE WHOLE COMPANY (shared/_story.html)
+   One system, automation and the AI Team as one event passing
+   through three cards. Written with logical properties: the same
+   rules read right to left on the Arabic page.
+   ═══════════════════════════════════════════════════════════════ */
+
+.hm-story {
+    --st-card: #f5f7fb;
+    --st-on: #eef4ff;
+    --st-line: #e2e8f0;
+    --st-mute: #64748b;
+    --st-soft: #94a3b8;
+    --st-ok: #16a34a;
+    --st-ok-bg: #dcfce7;
+    padding: 72px 24px;
+}
+
+.hm-story__top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-block-end: 36px;
+}
+
+.pg-home .hm-story .hm-side-head {
+    max-inline-size: 560px;
+}
+
+.hm-story .mni-say {
+    margin-block-end: 0;
+}
+
+.hm-story__pick p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--st-mute);
+}
+
+.hm-story__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-inline-size: 480px;
+}
+
+.hm-story__chips button {
+    font: inherit;
+    font-size: 14px;
+    padding: 9px 16px;
+    border: 1px solid var(--st-line);
+    border-radius: 999px;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.hm-story__chips button:hover {
+    border-color: #93c5fd;
+}
+
+.hm-story__chips button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+.hm-story__chips button:focus-visible,
+.hm-story__race a:focus-visible,
+.hm-story__ask button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* The three cards and the two links between them. */
+.hm-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr);
+}
+
+.hm-story__card {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 440px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--st-card);
+    outline: 2px solid transparent;
+    transition: outline-color .4s, background .4s;
+}
+
+.hm-story__card.is-on {
+    outline-color: rgba(37, 99, 235, .35);
+    background: var(--st-on);
+}
+
+.hm-story__txt {
+    padding: 26px 26px 0;
+}
+
+.hm-story__k {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.hm-story__k b {
+    display: grid;
+    place-items: center;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+}
+
+.hm-story__txt h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+/* The screen in each card, bleeding off its end and bottom. */
+.hm-story__vis {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-block-start: 20px;
+    margin-inline-start: 26px;
+    padding: 16px;
+    border-start-start-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 40px -24px rgba(15, 23, 42, .25);
+}
+
+.hm-story__feed,
+.hm-story__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.hm-story__feed li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--snow);
+    font-size: 13.5px;
+    color: #475569;
+}
+
+.hm-story__feed li b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.hm-story__feed .hm-story__msg {
+    justify-content: flex-start;
+    align-items: center;
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.hm-story__ic svg {
+    display: block;
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: var(--st-ok);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hm-story__rule {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-block-end: 12px;
+    margin-block-end: 12px;
+    border-block-end: 1px solid #eef2f7;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.hm-story__sw {
+    position: relative;
+    flex: none;
+    inline-size: 30px;
+    block-size: 18px;
+    border-radius: 9px;
+    background: #22c55e;
+}
+
+.hm-story__sw::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-end: 2px;
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.hm-story__steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+.hm-story__steps svg,
+.hm-story__b--done svg {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--st-ok-bg);
+    fill: none;
+    stroke: var(--st-ok);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The AI employee. */
+.hm-story__who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.hm-story__who span {
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hm-story__chat {
+    display: grid;
+    gap: 8px;
+}
+
+.hm-story__b {
+    justify-self: start;
+    max-inline-size: 92%;
+    margin: 0;
+    padding: 8px 11px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #0f172a;
+}
+
+.hm-story__b--me {
+    justify-self: end;
+    background: var(--blue);
+    color: #fff;
+}
+
+.hm-story__b--done {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* «Now ask me about it»: the box that hands the question to Ghaith. */
+.hm-story__ask {
+    margin-block-start: auto;
+    padding-block-start: 12px;
+}
+
+.hm-story__ask p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 7px;
+    font-size: 12.5px;
+    color: var(--st-mute);
+}
+
+.hm-story__ask p i {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px var(--st-ok-bg);
+}
+
+.hm-story__ask form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 5px;
+    padding-inline: 12px 5px;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.hm-story__ask form:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+}
+
+.hm-story__ask input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.hm-story__ask input::placeholder {
+    color: var(--st-soft);
+}
+
+.hm-story__ask button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--blue);
+    cursor: pointer;
+}
+
+.hm-story__ask button svg {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The link between two cards, and the dot that runs along it. */
+.hm-story__link {
+    position: relative;
+    align-self: center;
+    block-size: 2px;
+    background: var(--st-line);
+}
+
+.hm-story__link i {
+    position: absolute;
+    inset-block-start: -3px;
+    inset-inline-start: 0;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: 0;
+}
+
+.hm-story__link.is-go i {
+    animation: hm-story-go .65s ease-in-out forwards;
+}
+
+@keyframes hm-story-go {
+    from { inset-inline-start: 0; opacity: 1; }
+    to { inset-inline-start: calc(100% - 8px); opacity: 1; }
+}
+
+/* Only once the script runs do the lines wait for their turn. */
+.hm-story.is-live .hm-story__feed li,
+.hm-story.is-live .hm-story__steps li,
+.hm-story.is-live .hm-story__b,
+.hm-story.is-live .hm-story__ask {
+    opacity: .16;
+    transform: translateY(4px);
+    transition: opacity .35s, transform .35s;
+}
+
+.hm-story.is-live .hm-story__ask {
+    opacity: 0;
+}
+
+.hm-story.is-live .hm-story__feed li.is-in,
+.hm-story.is-live .hm-story__steps li.is-in,
+.hm-story.is-live .hm-story__b.is-in,
+.hm-story.is-live .hm-story__ask.is-in,
+.hm-story.is-live .hm-story__ask:focus-within {
+    opacity: 1;
+    transform: none;
+}
+
+/* The race: the seconds it took against the minutes by hand. */
+.hm-story__race {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 40px;
+    margin-block-start: 28px;
+    padding: 18px 26px;
+    border-radius: 18px;
+    background: var(--st-card);
+}
+
+.hm-story__race p {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0;
+}
+
+.hm-story__race span {
+    font-size: 14px;
+    color: var(--st-mute);
+}
+
+.hm-story__race b {
+    font-size: 28px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.hm-story__race b {
+    min-inline-size: 4ch;
+    color: var(--blue);
+}
+
+.hm-story__race .hm-story__gain {
+    color: var(--st-ok);
+}
+
+.hm-story__race small {
+    font-size: 13px;
+    color: var(--st-soft);
+}
+
+.hm-story__race a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.hm-story__race a svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[dir="rtl"] .hm-story__race a svg {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 1100px) {
+    .hm-story__txt {
+        padding: 22px 20px 0;
+    }
+
+    .hm-story__txt h3 {
+        font-size: 17px;
+    }
+
+    .hm-story__vis {
+        margin-inline-start: 20px;
+        padding: 14px;
+    }
+}
+
+/* Narrow: the head stacks, centred; the three cards become a row the
+   visitor swipes, and the running story brings its card into view. */
+@media (max-width: 900px) {
+    .hm-story {
+        padding: 56px 0;
+    }
+
+    .hm-story .hm-mx {
+        padding-inline: 0;
+    }
+
+    .hm-story__top {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        padding-inline: 20px;
+        margin-block-end: 26px;
+    }
+
+    .hm-story__pick {
+        text-align: center;
+    }
+
+    .hm-story__chips {
+        justify-content: center;
+    }
+
+    .hm-story__grid {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+        padding: 4px 20px 8px;
+        scrollbar-width: none;
+    }
+
+    .hm-story__grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hm-story__link {
+        display: none;
+    }
+
+    .hm-story__card {
+        flex: 0 0 min(84%, 360px);
+        min-block-size: 430px;
+        scroll-snap-align: start;
+    }
+
+    .hm-story__race {
+        margin-inline: 20px;
+        gap: 12px 24px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hm-story__chips button {
+        font-size: 13px;
+        padding: 8px 13px;
+    }
+
+    .hm-story__race {
+        padding: 16px 18px;
+    }
+
+    .hm-story__race b {
+        font-size: 22px;
+    }
+
+    .hm-story__race a {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hm-story__card,
+    .hm-story.is-live .hm-story__feed li,
+    .hm-story.is-live .hm-story__steps li,
+    .hm-story.is-live .hm-story__b {
+        transition: none;
+    }
+}

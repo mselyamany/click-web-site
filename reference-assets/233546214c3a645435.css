@@ -1,0 +1,17 @@
+/* ARABIC HEADINGS SET AT 1.3.
+   Arabic letters reach far above and below the line - the dots and the tall
+   stems - so a heading set as tight as the Latin display sizes (1.1 to 1.15)
+   collides with the line above it. Every heading rule on the site reads its
+   leading as var(--lh-head, <its own value>): unset in English, so each
+   heading keeps its own; 1.3 here, on the headings only.
+   Registered as non-inherited, so it never reaches the text inside a
+   heading, which keeps its own leading. */
+@property --lh-head {
+    syntax: '*';
+    inherits: false;
+}
+
+:root:lang(ar) :is(h1, h2, h3, .pr-pkg-name) {
+    --lh-head: 1.3;
+    line-height: var(--lh-head);
+}

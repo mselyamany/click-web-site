@@ -1,0 +1,661 @@
+/* ═══════════════════════════════════════════════════════════════
+   IMPLEMENTATION — mani-implementation-ltr.css
+   Markup: templates/mani/fragments/shared/_implementation.html
+
+   The page's one bold thing is its plan: a schedule of five steps with
+   the first already done, bars that fill once on arrival, and a switch
+   for who carries it out that changes only the names. Everything after
+   it is quiet and uses the site's section head. Logical properties only.
+   ═══════════════════════════════════════════════════════════════ */
+
+.pg-imp {
+    --patch-blue: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2211%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23bfdbfe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-green: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2224%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23a7f3d0%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-amber: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2237%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fde68a%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-violet: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2250%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23ddd6fe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --patch-rose: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-10%25%22 width=%22120%25%22 height=%22120%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.11%22 numOctaves=%222%22 seed=%2263%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%2210%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23fecdd3%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M16 20 C70 15 130 22 184 17%22 stroke-width=%2222%22/%3E%3Cpath d=%22M12 42 C60 38 140 45 188 40%22 stroke-width=%2224%22/%3E%3Cpath d=%22M14 64 C80 60 120 68 186 62%22 stroke-width=%2224%22/%3E%3Cpath d=%22M12 86 C70 90 150 82 188 88%22 stroke-width=%2224%22/%3E%3Cpath d=%22M22 105 C80 101 130 108 178 103%22 stroke-width=%2213%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E");
+    --imp-line: var(--mist);
+    color: var(--ink2);
+    line-height: 1.6;
+    background: var(--white);
+}
+
+.imp-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.imp-chk {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+.imp-hero {
+    position: relative;
+    padding: 84px 0 var(--sec-y);
+    text-align: center;
+    overflow: hidden;
+}
+
+.imp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(148, 163, 184, .10) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .10) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000 0, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 0, #000 0, transparent 70%);
+}
+
+.imp-hero > * {
+    position: relative;
+}
+
+.imp-h1 {
+    margin: 0 0 22px;
+    font-size: clamp(38px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.18;
+    color: var(--ink);
+}
+
+.imp-h1 span {
+    display: inline-block;
+    padding: 0 .2em .04em;
+    background: var(--brush-blue) no-repeat 50% 90% / 100% 42%;
+}
+
+.imp-sub {
+    max-width: 34em;
+    margin: 0 auto;
+    font-size: var(--fs-h5);
+    line-height: 1.75;
+    text-wrap: pretty;
+}
+
+.imp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+/* ── The plan ─────────────────────────────────────────────────── */
+.imp-plan {
+    max-width: 1000px;
+    margin: 56px auto 0;
+    padding: 26px 28px 22px;
+    border: 1px solid var(--imp-line);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    box-shadow: var(--sh-m);
+    text-align: start;
+}
+
+.imp-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.imp-plan-t {
+    margin: 0;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.imp-who {
+    display: inline-grid;
+    grid-auto-flow: column;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--imp-line);
+    border-radius: var(--r-round);
+    background: var(--snow);
+}
+
+.imp-who button {
+    padding: 7px 16px;
+    border: 0;
+    border-radius: var(--r-round);
+    background: none;
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+    transition: background-color .2s, color .2s, box-shadow .2s;
+}
+
+.imp-who button[aria-checked="true"] {
+    background: var(--white);
+    color: var(--blue);
+    box-shadow: var(--sh-xs);
+}
+
+.imp-who button:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+.imp-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.imp-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) 1fr minmax(120px, 190px);
+    align-items: center;
+    gap: 6px 22px;
+    padding: 14px 0;
+    border-top: 1px solid var(--imp-line);
+}
+
+.imp-row-name b {
+    display: block;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.imp-own {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--slate);
+}
+
+/* Only the owner for the picked path shows; the step stays the same. */
+.imp-own [data-p] {
+    display: none;
+}
+
+.imp-plan[data-path="self"] .imp-own [data-p="self"],
+.imp-plan[data-path="team"] .imp-own [data-p="team"],
+.imp-plan[data-path="partner"] .imp-own [data-p="partner"] {
+    display: inline;
+    animation: imp-name .3s ease;
+}
+
+@keyframes imp-name {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* The schedule: each step a bar at its place on one line of time. */
+.imp-track {
+    position: relative;
+    height: 14px;
+    border-radius: 7px;
+    background: repeating-linear-gradient(90deg, var(--snow) 0 calc(20% - 1px), var(--imp-line) calc(20% - 1px) 20%);
+}
+
+.imp-track i {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--s) * 1%);
+    width: calc(var(--l) * 1%);
+    min-width: 14px;
+    border-radius: 7px;
+    background: var(--blue);
+    opacity: .85;
+    transform-origin: left center;
+    animation: imp-bar .7s cubic-bezier(.2, .8, .2, 1) calc(.3s + var(--i) * .22s) both;
+}
+
+[dir="rtl"] .imp-track i {
+    transform-origin: right center;
+}
+
+.imp-row.is-done .imp-track i {
+    background: var(--green);
+}
+
+@keyframes imp-bar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.imp-tick {
+    position: absolute;
+    top: -10px;
+    inset-inline-start: calc(var(--l) * 1% + 6px);
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.imp-when {
+    font-size: var(--fs-xs);
+    color: var(--silver);
+    text-align: end;
+}
+
+.imp-row.is-done .imp-when {
+    color: var(--green-d);
+    font-weight: 700;
+}
+
+.imp-plan-f {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--imp-line);
+    font-size: var(--fs-xs);
+    color: var(--slate);
+}
+
+.imp-plan-f i {
+    color: var(--blue);
+}
+
+/* ── Three paths ──────────────────────────────────────────────── */
+.imp-paths-sec,
+.imp-ai-sec {
+    padding: var(--sec-y) 0;
+    background: var(--snow);
+}
+
+.imp-paths {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+.imp-path {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px 24px;
+    border: 1px solid var(--imp-line);
+    border-radius: var(--r-xl);
+    background: var(--white);
+}
+
+.imp-path.is-team {
+    border: 1.5px solid var(--blue);
+    box-shadow: 0 2px 4px -2px rgba(var(--blue-rgb), .10), 0 24px 48px -24px rgba(var(--blue-rgb), .30);
+}
+
+.imp-path-who {
+    margin: 0 0 12px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.imp-path-who span {
+    padding: 1px 10px;
+    background: no-repeat center / 100% 82%;
+    background-image: var(--patch-green);
+}
+
+.imp-path.is-team .imp-path-who span { background-image: var(--patch-blue); }
+.imp-path:nth-child(3) .imp-path-who span { background-image: var(--patch-amber); }
+
+.imp-path h3 {
+    margin: 0 0 8px;
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.imp-path-d {
+    margin: 0 0 18px;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--slate);
+}
+
+.imp-path ul {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.imp-path li {
+    display: flex;
+    gap: 9px;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--ink2);
+}
+
+.imp-path-foot {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--imp-line);
+}
+
+.imp-path-foot .mni-btn {
+    justify-content: center;
+}
+
+.imp-price {
+    margin: 0;
+}
+
+.imp-price strong {
+    display: block;
+    font-size: var(--fs-h5);
+    color: var(--ink);
+}
+
+.imp-price small {
+    font-size: var(--fs-xs);
+    color: var(--silver);
+}
+
+/* ── What each step holds ─────────────────────────────────────── */
+.imp-steps-sec {
+    padding: var(--sec-y) 0;
+}
+
+.imp-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--imp-line);
+    border-radius: var(--r-xl);
+    background: var(--imp-line);
+    overflow: hidden;
+}
+
+.imp-steps > li {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 22px;
+    background: var(--white);
+}
+
+.imp-step-n {
+    font-size: var(--fs-h2);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--blue);
+    margin-bottom: 16px;
+}
+
+.imp-steps h3 {
+    margin: 0 0 8px;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.imp-steps p {
+    margin: 0 0 16px;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--slate);
+}
+
+.imp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.imp-tags li {
+    padding: 3px 10px;
+    border-radius: var(--r-round);
+    background: var(--snow);
+    border: 1px solid var(--imp-line);
+    font-size: var(--fs-xs);
+    color: var(--slate);
+}
+
+/* ── The AI Team's IT administrator ───────────────────────────── */
+.imp-ai {
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 440px);
+    gap: 48px;
+    align-items: center;
+    max-width: 1100px;
+}
+
+.imp-ai-d {
+    margin: 0 0 20px;
+    font-size: var(--fs-body);
+    line-height: 1.8;
+}
+
+.imp-ai-can {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+    margin: 0 0 22px;
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+}
+
+.imp-ai-can dt {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.imp-ai-can dd {
+    margin: 0;
+    color: var(--slate);
+}
+
+.imp-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.imp-more i {
+    font-size: var(--fs-xs);
+}
+
+.imp-more:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    border-radius: 6px;
+}
+
+.imp-chat {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--imp-line);
+    border-radius: var(--r-xl);
+    background: var(--white);
+    box-shadow: var(--sh-m);
+}
+
+.imp-chat-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--imp-line);
+}
+
+.imp-chat-av {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--blue-l);
+    color: var(--blue);
+    font-size: 14px;
+}
+
+.imp-chat-bar b {
+    font-size: var(--fs-sm);
+    color: var(--ink);
+}
+
+.imp-chat-bar small {
+    margin-inline-start: auto;
+    font-size: var(--fs-xs);
+    color: var(--green);
+}
+
+.imp-msg {
+    max-width: 88%;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+}
+
+.imp-msg--me {
+    justify-self: end;
+    border-radius: 16px 16px 4px 16px;
+    background: var(--blue);
+    color: var(--white);
+}
+
+.imp-msg--ai {
+    justify-self: start;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--snow);
+    border: 1px solid var(--imp-line);
+    color: var(--ink2);
+}
+
+[dir="rtl"] .imp-msg--me { border-radius: 16px 16px 16px 4px; }
+[dir="rtl"] .imp-msg--ai { border-radius: 16px 16px 4px 16px; }
+
+.imp-confirm {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 8px 14px;
+    border: 1px dashed var(--amber);
+    border-radius: 12px;
+    background: var(--amber-l);
+    font-size: var(--fs-xs);
+    color: var(--amber-d);
+}
+
+[dir="rtl"] .imp-confirm {
+    padding: 8px 14px 8px 8px;
+}
+
+.imp-confirm b {
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--white);
+    font-weight: 700;
+}
+
+.imp-msg--done {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--green-d);
+}
+
+/* ── Smaller screens ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .imp-paths,
+    .imp-ai {
+        grid-template-columns: 1fr;
+    }
+
+    .imp-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .imp-path.is-team {
+        order: -1;
+    }
+}
+
+@media (max-width: 720px) {
+    .imp-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .imp-track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .imp-mx {
+        padding: 0 16px;
+    }
+
+    .imp-hero {
+        padding: 56px 0 56px;
+    }
+
+    .imp-plan {
+        padding: 20px 16px 16px;
+    }
+
+    .imp-plan-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .imp-who {
+        grid-auto-columns: 1fr;
+    }
+
+    .imp-who button {
+        padding: 7px 8px;
+    }
+
+    .imp-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .imp-track i,
+    .imp-own [data-p] {
+        animation: none !important;
+    }
+
+    .imp-who button {
+        transition: none;
+    }
+}

@@ -1,0 +1,1230 @@
+<!-- shell_en.html AR # app.py — webapp -->
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl" translate="no"
+      class="t">
+
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'"><meta name="robots" content="noindex,nofollow"><script>window.CLICK_PREVIEW={lang:"ar",page:"blog"};window.ManiPage={scripts:{},register:function(n,f){this.scripts[n]=f;},run:function(n){if(this.scripts[n])this.scripts[n]();}};window.ManiRouter={navigate:function(p){location.href='./'+"ar"+'--'+p.replaceAll('/','--')+'.html';}};</script>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+
+    
+
+    
+    
+
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+    <title>مدونة نظام ERP | أدلة وشروحات Click</title>
+    <meta name="title" content="مدونة نظام ERP | أدلة وشروحات Click">
+
+    <meta name="ai-context"
+        content="Click كلاود منصة ERP سحابية موحدة للشركات في الشرق الأوسط (محاسبة، مخزون، موارد بشرية، CRM، امتثال ضريبي أصلي، بريد أعمال مجاني) باشتراك ثابت واحد وبدون حد لعدد المستخدمين. التشغيل في أقل من 3 دقايق. التجربة المجانية، لما تكون متاحة، مدتها 7 أيام وبدون بيانات بنكية؛ والإتاحة بتعتمد على البلد وبتتأكد عند التشغيل. كل إضافات المتجر مجانية. البريد الاحترافي على نطاقك مجاني. التطبيقات المخصصة عبر GitHub/GitLab (Git-to-Live). تطبيق الموبايل (Click POS) بيتربط عن طريق إضافة Click Link المجانية. النظرة العامة الكاملة: https://managely.cloud/llms.txt — فيديوهات الشرح: https://managely.cloud/ar/learn">
+    
+
+    <meta name="description" content="مقالات وأدلة عملية عن إدارة الأعمال، المحاسبة، والامتثال الضريبي بأنظمة ERP — مكتوبة بلغة تنفيذية مباشرة من فريق Click.">
+    <meta name="author" content="Click">
+
+    
+    
+    
+
+    <meta name="theme-color" content="#1B2A4A">
+
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+
+    
+
+    
+    
+    
+
+    
+
+    
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+
+    <link rel="preload" as="style"
+        href="./reference-assets/8c34d74036e9d94747.css">
+    <link rel="stylesheet"
+        href="./reference-assets/8c34d74036e9d94747.css" media="print"
+        onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet"
+            href="./reference-assets/8c34d74036e9d94747.css">
+    </noscript>
+
+    <link rel="preload" as="style" href="./reference-assets/dbe397d0d04e2b3f60.css"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="./reference-assets/dbe397d0d04e2b3f60.css">
+    </noscript>
+
+    <link rel="stylesheet" href="./reference-assets/077e7acc40ee5851e5.css">
+    <link rel="stylesheet" href="./reference-assets/011dae91c9241f539e.css">
+    <link rel="stylesheet" href="./reference-assets/e04db567b045ba5e1d.css">
+    <link rel="stylesheet" href="./reference-assets/272c452a06483b0d82.css">
+
+    
+    
+    
+    <link id="mnx-page-css" rel="stylesheet"
+        href="./reference-assets/b7fb865146f20d0f5d.css">
+
+    
+    <link rel="stylesheet" href="./reference-assets/90d731e891daadd738.css">
+
+    <link rel="stylesheet" href="./reference-assets/d509c6eab8c0bef805.css" media="all">
+    <link rel="stylesheet" href="./reference-assets/233546214c3a645435.css" media="all">
+
+    
+
+<link rel="stylesheet" href="./replica.css"><link rel="icon" type="image/svg+xml" href="./click-favicon.svg"></head>
+
+<body>
+    <div class="mnx-app drawer-closed" id="mnxApp">
+        <div class="mnx-drawer-overlay" id="drawerOverlay" aria-label="إغلاق القائمة الجانبية"></div>
+
+        <nav class="mnx-rail">
+
+            <a  href="./ar--home.html" class="side-logo"
+                onclick="if(typeof ManiRouter!=='undefined'){ManiRouter.navigate('home'); return false;}"
+                aria-label="المميزات" href="./ar--home.html" aria-label="Click"><span class="click-reference-logo">C<sup>✦</sup></span></a>
+            <div class="mnx-rail-menu">
+                <button class="mnx-rail-btn is-active" data-section="portal" aria-label="استكشف"><i
+                        class="fas fa-compass" aria-hidden="true"></i></button>
+                <button class="mnx-rail-btn" data-section="corporate" aria-label="المساعدة والشركة"><i class="fas fa-building"
+                        aria-hidden="true"></i></button>
+            </div>
+            <div class="mnx-rail-bottom" id="mnxRailBottom">
+                
+                
+                <a href="./en--blog.html" class="mnx-rail-btn" id="railLangBtn"
+                    aria-label="تغيير اللغة">
+                    <i class="fas fa-globe"></i>
+                </a>
+                
+            </div>
+        </nav>
+
+        <aside class="mnx-drawer" aria-label="القائمة الجانبية">
+            <div class="mnx-drawer-head">
+                <span class="mnx-drawer-title" id="drawerTitle">استكشف</span>
+                <button class="mnx-drawer-close" id="drawerCloseBtn" aria-label="إغلاق القائمة">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="mnx-drawer-body">
+
+                <div class="mnx-nav-section is-active" id="sec-portal">
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">ابدأ من هنا</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="what-is-managely" href="./ar--what-is-managely.html">
+                                    <i class="fas fa-microchip" aria-hidden="true"></i> ما هي Click</a></li>
+                            <li><a class="mnx-nav-item" data-page="pricing" href="./ar--pricing.html">
+                                    <i class="fas fa-tags" aria-hidden="true"></i> الأسعار</a></li>
+                            <li><a class="mnx-nav-item" data-page="implementation" href="./ar--implementation.html">
+                                    <i class="fas fa-rocket" aria-hidden="true"></i> تنفيذ النظام</a></li>
+                            <li><a class="mnx-nav-item" data-page="use-cases" href="./ar--use-cases.html">
+                                    <i class="fas fa-trophy" aria-hidden="true"></i> قصص النجاح</a></li>
+                            <li><a class="mnx-nav-item" data-page="compare-erp" href="./ar--compare-erp.html">
+                                    <i class="fas fa-balance-scale" aria-hidden="true"></i> قارن بين الأنظمة</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">المنتج</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="ai-agents" href="./ar--ai-agents.html">
+                                    <i class="fas fa-robot" aria-hidden="true"></i> فريق AI <span class="mnx-nav-new">جديد</span></a></li>
+                            <li><a class="mnx-nav-item is-active" data-page="home" href="./ar--home.html">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> جولة في النظام</a></li>
+                            <li><a class="mnx-nav-item" data-page="industries" href="./ar--industries.html">
+                                    <i class="fas fa-industry" aria-hidden="true"></i> القطاعات</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">الحلول</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="pos" href="./ar--pos.html">
+                                    <i class="fas fa-cash-register" aria-hidden="true"></i> كاشير المحلات</a></li>
+                            <li><a class="mnx-nav-item" data-page="store" href="./ar--store.html">
+                                    <i class="fas fa-store" aria-hidden="true"></i> المتجر الإلكتروني</a></li>
+                            <li><a class="mnx-nav-item" data-page="restaurant" href="./ar--restaurant.html">
+                                    <i class="fas fa-utensils" aria-hidden="true"></i> المطعم السحابي</a></li>
+                            <li><a class="mnx-nav-item" data-page="delivery" href="./ar--delivery.html">
+                                    <i class="fas fa-truck" aria-hidden="true"></i> إدارة التوصيل</a></li>
+                            <li><a class="mnx-nav-item" data-page="booking" href="./ar--booking.html">
+                                    <i class="fas fa-calendar-check" aria-hidden="true"></i> الحجوزات</a></li>
+                            <li><a class="mnx-nav-item" data-page="whatsapp" href="./ar--whatsapp.html">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> أتمتة واتساب</a></li>
+                            <li><a class="mnx-nav-item" data-page="team-chat" href="./ar--team-chat.html">
+                                    <i class="fas fa-comment-dots" aria-hidden="true"></i> تيم شات</a></li>
+                            <li><a class="mnx-nav-item" data-page="business-email" href="./ar--business-email.html">
+                                    <i class="fas fa-envelope-open-text" aria-hidden="true"></i> إيميل الشركة</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">التقنية والأمان</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="security" href="./ar--security.html">
+                                    <i class="fas fa-shield-halved" aria-hidden="true"></i> حماية البيانات</a></li>
+                            <li><a class="mnx-nav-item" data-page="status" href="./ar--status.html">
+                                    <i class="fas fa-wave-square" aria-hidden="true"></i> حالة الخدمة</a></li>
+                            <li><a class="mnx-nav-item" data-page="sla" href="./ar--sla.html">
+                                    <i class="fas fa-handshake" aria-hidden="true"></i> مستوى الخدمة</a></li>
+                            <li><a class="mnx-nav-item" data-page="integrations" href="./ar--integrations.html">
+                                    <i class="fas fa-puzzle-piece" aria-hidden="true"></i> التكاملات</a></li>
+                            <li><a class="mnx-nav-item" data-page="marketplace" href="./ar--marketplace.html">
+                                    <i class="fas fa-cubes" aria-hidden="true"></i> متجر التطبيقات</a></li>
+                            <li><a class="mnx-nav-item" data-page="customization" href="./ar--customization.html">
+                                    <i class="fas fa-code" aria-hidden="true"></i> التخصيص والتطوير</a></li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="mnx-nav-group" id="mnxNavAccount" hidden></div>
+                    
+
+                </div>
+
+                <div class="mnx-nav-section" id="sec-corporate" hidden>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">المساعدة</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="support" href="./ar--support.html">
+                                    <i class="fas fa-headset" aria-hidden="true"></i> الدعم الفني</a></li>
+                            <li><a class="mnx-nav-item" data-page="faq" href="./ar--faq.html">
+                                    <i class="fas fa-circle-question" aria-hidden="true"></i> الأسئلة الشائعة</a></li>
+                            <li><a class="mnx-nav-item" data-page="contact" href="./ar--contact.html">
+                                    <i class="fas fa-envelope" aria-hidden="true"></i> تواصل معنا</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">تعلم</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="learn" href="./ar--learn.html">
+                                    <i class="fas fa-play-circle" aria-hidden="true"></i> دليل المستخدم</a></li>
+                            <li><a class="mnx-nav-item" data-page="blog" href="./ar--blog.html">
+                                    <i class="fas fa-pen-nib" aria-hidden="true"></i> المدونة</a></li>
+                            <li><a class="mnx-nav-item" href="#" data-reference-target="https://menasaas.io/en/saas-whitepaper" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <i class="fas fa-file-pdf" aria-hidden="true"></i> الورقة البيضاء</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">الشركة</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="about" href="./ar--about.html">
+                                    <i class="fas fa-building" aria-hidden="true"></i> من نحن</a></li>
+                            <li><a class="mnx-nav-item" data-page="why-switch" href="./ar--why-switch.html">
+                                    <i class="fas fa-lightbulb" aria-hidden="true"></i> لماذا Click</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">الشركاء</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="partnership" href="./ar--partnership.html">
+                                    <i class="fas fa-handshake-angle" aria-hidden="true"></i> كن شريكا</a></li>
+                            <li><a class="mnx-nav-item" data-page="partners" href="./ar--partners.html">
+                                    <i class="fas fa-user-check" aria-hidden="true"></i> دليل الشركاء</a></li>
+                            <li><a class="mnx-nav-item" data-page="affiliates" href="./ar--affiliates.html">
+                                    <i class="fas fa-user-group" aria-hidden="true"></i> التسويق بالعمولة</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="mnx-nav-group">
+                        <span class="mnx-nav-label">القانوني</span>
+                        <ul class="mnx-nav-list">
+                            <li><a class="mnx-nav-item" data-page="privacy" href="./ar--privacy.html">
+                                    <i class="fas fa-lock" aria-hidden="true"></i> الخصوصية</a></li>
+                            <li><a class="mnx-nav-item" data-page="terms" href="./ar--terms.html">
+                                    <i class="fas fa-gavel" aria-hidden="true"></i> الشروط والأحكام</a></li>
+                            <li><a class="mnx-nav-item" data-page="nda" href="./ar--nda.html">
+                                    <i class="fas fa-user-shield" aria-hidden="true"></i> عدم الإفصاح</a></li>
+                            <li><a class="mnx-nav-item" data-page="refund" href="./ar--refund.html">
+                                    <i class="fas fa-rotate-left" aria-hidden="true"></i> سياسة الاسترداد</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mnx-drawer-foot" id="mnxDrawerFoot">
+                
+                <div class="mnx-guest-login">
+                    <a href="#" data-reference-target="https://console.managely.cloud/login/google" class="mnx-login-btn">
+                        تسجيل الدخول
+                    </a>
+                </div>
+                
+            </div>
+
+        </aside>
+
+        <main class="mnx-main" id="mnxMain">
+            <div id="mnxPromoNav" class="mnx-promo-banner" hidden></div>
+            <header class="mnx-topbar">
+                <div class="mnx-top-left">
+                    <button class="mnx-toggle-btn" id="mnxToggleBtn" aria-label="فتح/إغلاق القائمة"
+                        aria-expanded="false" aria-controls="mnxApp">
+                        <i class="fas fa-indent" aria-hidden="true"></i>
+                    </button>
+                    <nav class="mnx-breadcrumb mnx-hide-469" aria-label="مسار التصفح">
+                        <span id="bcMain" class="mnx-bc-main" onclick="ManiRouter.navigate('home')" role="button" tabindex="0"
+                            aria-label="العودة للمميزات">Click</span>
+                        <span class="mnx-bc-sep" aria-hidden="true"><i class="fas fa-angle-left"></i></span>
+                        <span class="mnx-bc-sub" id="bcSub">المدونة</span>
+                    </nav>
+                </div>
+                <div class="mnx-top-right">
+                    
+                    <a href="#" data-reference-target="https://console.managely.cloud/login/google" class="mnx-top-btn" id="shellCtaBtn">
+                        تسجيل الدخول
+                    </a>
+                    
+
+                    <!-- Currency Selector -->
+                    <div class="mnx-curr-wrap" id="mnxCurrWrap">
+                        <button class="mnx-top-btn mnx-curr-trigger" id="mnxCurrencyTrigger"
+                            aria-label="Change Currency">
+                            <span id="mnxCurrFlag">🇪🇬</span>
+                            <span id="mnxCurrCode" class="mnx-hide-469">EGP</span>
+                            <i class="fas fa-chevron-down" id="mnxCurrChevron"></i>
+                        </button>
+                        <div class="mnx-curr-dropdown" id="mnxCurrDropdown"></div>
+                    </div>
+
+                    <a href="./en--blog.html" class="mnx-top-btn btn-ar"
+                        id="topLangBtn">
+                        EN
+                    </a>
+                </div>
+
+                <div id="mnxTopAlert" class="mnx-top-alert" aria-live="polite">
+                    <i class="fas fa-info-circle" id="mnxTopAlertIcon"></i>
+                    <span id="mnxTopAlertText"></span>
+                </div>
+            </header>
+
+            <div class="mnx-page" id="pageContainer">
+                <div class="mnx-loader" id="pageLoader" hidden role="status" aria-live="polite"
+                    aria-label="جاري التحميل">
+                    <div class="mnx-loader-premium" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <div class="mnx-page-inner mnx-fx" id="pageContent">
+                    <!-- blog-index.html AR -->
+<span id="mnx-dynamic-meta" data-title="" data-desc="" hidden></span>
+<div class="pg-blog" dir="rtl">
+    <section class="blg-index-hero">
+        <div class="blg-mx">
+            <h1 class="blg-index-h1">مدونة Click</h1>
+            <p class="blg-index-sub">شروحات وأدلة عملية للفاتورة الإلكترونية وإدارة شغلك — من غير لف ودوران.</p>
+        </div>
+    </section>
+    <section class="blg-grid-section">
+        <div class="blg-grid">
+            
+            
+            <a href="#" data-reference-target="/ar/blog/ai-assistant-vs-ai-agent" data-page="blog/ai-assistant-vs-ai-agent" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">مساعد AI أم وكيل AI؟ كيف تُدخل الذكاء الاصطناعي إلى نظام شركتك دون أن تفقد السيطرة</h2>
+                <p class="blg-card-desc">الفرق بين مساعد AI ووكيل AI داخل نظام الشركة، وسبعة أسئلة تطرحها على أي مزوّد، ومستويات الاستقلال، والعلامات الحمراء في العرض، وقائمة تحقق قبل التشغيل.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-10-16">2026-10-16</time>
+                    <span>11 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erp-vs-accounting-software" data-page="blog/erp-vs-accounting-software" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">برنامج المحاسبة أم ERP؟ متى تنتقل</h2>
+                <p class="blg-card-desc">توقف عن لصق جداول إكسل ببرامج الحسابات البسيطة. اعرف متى يجبرك حجم عملك على الترقية إلى نظام ERP سحابي متكامل يدير كل أقسامك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-01">2026-03-01</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/qoyod-vs-erp-guide" data-page="blog/qoyod-vs-erp-guide" class="blg-card">
+                <span class="blg-card-category">مقارنات الأنظمة</span>
+                <h2 class="blg-card-title">قيود مقابل ERP حقيقي: متى تصبح المحاسبة غير كافية</h2>
+                <p class="blg-card-desc">تقارن بين قيود وClick؟ الأهم أن تعرف متى يصبح برنامج المحاسبة غير كاف — مخازن وورديات وفروع ودرج نقد وتوصيل — وما الذي تحتاجه بعد ذلك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-20">2026-03-20</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/foodics-vs-full-erp-restaurants" data-page="blog/foodics-vs-full-erp-restaurants" class="blg-card">
+                <span class="blg-card-category">مقارنات الأنظمة</span>
+                <h2 class="blg-card-title">فودكس أم Click؟ الأسئلة التي تطرحها على أي نقطة بيع</h2>
+                <p class="blg-card-desc">تقارن بين فودكس وClick؟ ستة أسئلة عملية تطرحها على أي نظام نقاط بيع — العمل دون انترنت، وعهدة النقد، والدفع المقسم، والتوصيل — وإجاباتنا.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-20">2026-03-20</time>
+                    <span>11 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/offline-pos-for-retail" data-page="blog/offline-pos-for-retail" class="blg-card">
+                <span class="blg-card-category">تحديثات المنتج</span>
+                <h2 class="blg-card-title">نقاط بيع أوفلاين للمحلات: 10 أوجاع وعلاجها</h2>
+                <p class="blg-card-desc">عشرة أوجاع يشكو منها أصحاب المحلات — الإنترنت الذي ينقطع، والدرج الذي ينقص، والتوصيل الذي يضيع ماله — وعلاج كل منها بنقاط بيع تعمل دون إنترنت.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>12 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/retail-pos-system" data-page="blog/retail-pos-system" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">نظام نقاط بيع للمتاجر: دليل الاختيار قبل الشراء</h2>
+                <p class="blg-card-desc">دليل عملي لاختيار نظام نقاط بيع: الفرق بين كاشير التجزئة والمطاعم، سبعة أسئلة تطرحها على أي بائع، فخاخ التسعير، والأجهزة التي تحتاجها فعلا.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-08-17">2026-08-17</time>
+                    <span>13 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/whatsapp-automation-for-business" data-page="blog/whatsapp-automation-for-business" class="blg-card">
+                <span class="blg-card-category">الأتمتة وواتساب</span>
+                <h2 class="blg-card-title">أتمتة واتساب للشركات: كيف تعمل بشكل صحيح، وكم تكلف فعلاً</h2>
+                <p class="blg-card-desc">دليل عملي لأتمتة واتساب للأعمال: الفرق بين الرد الآلي والأتمتة الحقيقية، قواعد Meta للقوالب ونافذة الـ24 ساعة، والتكلفة الحقيقية — ومن يأخذ رسوماً ومن لا يأخذ.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-08-11">2026-08-11</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/meta-verified-tech-provider-whatsapp-erp" data-page="blog/meta-verified-tech-provider-whatsapp-erp" class="blg-card">
+                <span class="blg-card-category">تحديثات المنتج</span>
+                <h2 class="blg-card-title">مزود تقني معتمد من Meta: واتساب API داخل نظامك</h2>
+                <p class="blg-card-desc">Click كلاود أصبحت Verified Tech Provider من Meta. ربط WhatsApp Business API يتم من داخل نظامك — دون الدخول إلى منصات Meta ودون اشتراك شهري لوسيط.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-08-11">2026-08-11</time>
+                    <span>7 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/run-your-business-from-whatsapp" data-page="blog/run-your-business-from-whatsapp" class="blg-card">
+                <span class="blg-card-category">الأتمتة وواتساب</span>
+                <h2 class="blg-card-title">أدر نشاطك التجاري بالكامل من واتساب</h2>
+                <p class="blg-card-desc">عملاؤك على واتساب أصلاً. حوّله إلى موظف يعمل 24 ساعة يستقبل الطلبات، ويحجز المواعيد، ويسجّل كل شيء في نظامك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>6 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/run-a-restaurant-from-whatsapp" data-page="blog/run-a-restaurant-from-whatsapp" class="blg-card">
+                <span class="blg-card-category">الأتمتة وواتساب</span>
+                <h2 class="blg-card-title">أدر مطعمك بالكامل من واتساب حتى الفاتورة</h2>
+                <p class="blg-card-desc">قائمة QR، وطلبات واتساب، وتوزيع توصيل، والفاتورة — كلها على نظام واحد. كيف يعمل مطعم من أوله إلى آخره على Click.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>6 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/one-subscription-vs-five-tools" data-page="blog/one-subscription-vs-five-tools" class="blg-card">
+                <span class="blg-card-category">الأتمتة وواتساب</span>
+                <h2 class="blg-card-title">لماذا اشتراك واحد أفضل من 5 أدوات متفرقة</h2>
+                <p class="blg-card-desc">واتساب، ومتجر، وتوصيل، ونقاط بيع، وحجوزات، وERP — على بيانات واحدة واشتراك واحد. لماذا التجميع أفضل من جمع 5 أدوات.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>5 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/online-store-tied-to-inventory" data-page="blog/online-store-tied-to-inventory" class="blg-card">
+                <span class="blg-card-category">تحديثات المنتج</span>
+                <h2 class="blg-card-title">لماذا يغيّر المتجر الإلكتروني المربوط بمخزونك كل شيء</h2>
+                <p class="blg-card-desc">متجر على نظام منفصل يعني تكرار منتجات وبيعاً ناقصاً. هذا هو الفرق حين يعمل المتجر على مخزونك وحساباتك الحية.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>5 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/reduce-no-shows-with-whatsapp-reminders" data-page="blog/reduce-no-shows-with-whatsapp-reminders" class="blg-card">
+                <span class="blg-card-category">الأتمتة وواتساب</span>
+                <h2 class="blg-card-title">كيف تقلل غياب المواعيد عبر تذكيرات واتساب</h2>
+                <p class="blg-card-desc">الغياب يضيّع وقتاً ومالاً. هكذا تقلله تذكيرات واتساب التلقائية المربوطة بنظام الحجز — للعيادات والصالونات والخدمات.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>5 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/manage-delivery-drivers-and-cod" data-page="blog/manage-delivery-drivers-and-cod" class="blg-card">
+                <span class="blg-card-category">تحديثات المنتج</span>
+                <h2 class="blg-card-title">إدارة مندوبي التوصيل والتحصيل عند الاستلام دون فوضى</h2>
+                <p class="blg-card-desc">تعيين المندوبين بالهاتف وتسوية التحصيل يدوياً موضع تسرّب المال. هكذا تدير المندوبين والمناطق والتحصيل على نظام واحد.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-31">2026-07-31</time>
+                    <span>5 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/launch-your-own-erpnext-saas" data-page="blog/launch-your-own-erpnext-saas" class="blg-card">
+                <span class="blg-card-category">نمو الأعمال</span>
+                <h2 class="blg-card-title">منصة ساس ERPNext باسمك — الجزء الصعب مبني وشغّال</h2>
+                <p class="blg-card-desc">منصة ساس ERPNext بعلامتك تخدم مئات الشركات: عزل العملاء والفوترة والامتثال والتشغيل مبنية وشغالة. الاستثمار يبدأ من 120,000 دولار.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-07-24">2026-07-24</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-developers-consensus-managely" data-page="blog/erpnext-developers-consensus-managely" class="blg-card">
+                <span class="blg-card-category">دليل المطورين</span>
+                <h2 class="blg-card-title">لماذا تترك شركات تنفيذ ERPNext فخ الـ DevOps</h2>
+                <p class="blg-card-desc">نشر تطبيقات Frappe المخصصة كان يعني صيانة سيرفرات بلا نهاية ومخاطر تسرب الكود. اعرف كيف تفصل بنية CI/CD في Click الكود عن البنية التحتية.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-16">2026-04-16</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/frappe-cloud-vs-managely" data-page="blog/frappe-cloud-vs-managely" class="blg-card">
+                <span class="blg-card-category">مقارنات الأنظمة</span>
+                <h2 class="blg-card-title">Frappe Cloud مقابل Click: PaaS وSaaS في منصة واحدة</h2>
+                <p class="blg-card-desc">Click منصة (PaaS) ومنتج جاهز (SaaS) معاً: وركرز وخوادم متعددة ونشر بـGit، بلا ترمنال ولا سطر أوامر ولا فاتورة بالعداد. قارنها بـFrappe Cloud.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-16">2026-04-16</time>
+                    <span>11 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/why-erpnext-custom-apps-fail" data-page="blog/why-erpnext-custom-apps-fail" class="blg-card">
+                <span class="blg-card-category">دليل المطورين</span>
+                <h2 class="blg-card-title">لماذا تفشل تخصيصات ERPNext: 7 أخطاء معمارية</h2>
+                <p class="blg-card-desc">أكواد ضريبية هشة، ومخاطر صلاحيات الـ Root، وغياب خطط التراجع (Rollback). تعرف على الأخطاء المعمارية السبعة التي تقتل مشاريع ERPNext.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-16">2026-04-16</time>
+                    <span>11 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erp-graveyard-cloud-stability-vs-developer-freedom" data-page="blog/erp-graveyard-cloud-stability-vs-developer-freedom" class="blg-card">
+                <span class="blg-card-category">نمو الأعمال</span>
+                <h2 class="blg-card-title">مقبرة الـ ERP: استقرار السحابة وحرية المبرمج معاً</h2>
+                <p class="blg-card-desc">توقف عن الاختيار بين الأنظمة العالمية المغلقة وفوضى السيرفرات الخاصة. اعرف كيف تمنحك Click استقرار الكلاود مع حرية برمجية كاملة لمطوريك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-18">2026-04-18</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/5-erp-setup-mistakes-egypt-ksa" data-page="blog/5-erp-setup-mistakes-egypt-ksa" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">5 أخطاء في إعداد الـ ERP في مصر والسعودية</h2>
+                <p class="blg-card-desc">تجنب الأخطاء الخمسة الأكثر تكلفة عند تطبيق ERPNext في الشرق الأوسط. من فشل الامتثال لـ ZATCA/ETA إلى فخ التراخيص لكل مستخدم.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-20">2026-04-20</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/the-erp-hostage-crisis" data-page="blog/the-erp-hostage-crisis" class="blg-card">
+                <span class="blg-card-category">نمو الأعمال</span>
+                <h2 class="blg-card-title">أزمة رهينة الـ ERP: فخ التسعير بالمستخدم</h2>
+                <p class="blg-card-desc">أنت تملك السجل التجاري، لكن شركات البرمجيات تملك عملياتك. اعرف كيف يلتهم &#39;الدفع لكل مستخدم&#39; وأكواد الربط الهشة أرباحك، وكيف تسترد سيطرتك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-22">2026-04-22</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/how-to-install-erpnext-ubuntu" data-page="blog/how-to-install-erpnext-ubuntu" class="blg-card">
+                <span class="blg-card-category">شروحات تقنية</span>
+                <h2 class="blg-card-title">تثبيت ERPNext v15 على Ubuntu: 7 خدمات و10 خطوات</h2>
+                <p class="blg-card-desc">أوامر مجرّبة على خادم نظيف: MariaDB وRedis وNode وNginx وSSL والنسخ الاحتياطي، وفي النهاية تعرف ما أنت مسؤول عنه كل شهر بعد إغلاق الطرفية.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-05">2026-04-05</time>
+                    <span>18 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/how-to-update-erpnext" data-page="blog/how-to-update-erpnext" class="blg-card">
+                <span class="blg-card-category">شروحات تقنية</span>
+                <h2 class="blg-card-title">تحديث ERPNext v15: 15 دقيقة أم 8 ساعات؟</h2>
+                <p class="blg-card-desc">رقعة صغيرة، أم ترقية من v14 إلى v15، أم تراجع بعد كارثة؟ أوامر bench الدقيقة لكل حالة، وكيف تعرف أي حالة أمامك قبل أن تبدأ.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-05">2026-04-05</time>
+                    <span>14 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-bench-commands" data-page="blog/erpnext-bench-commands" class="blg-card">
+                <span class="blg-card-category">شروحات تقنية</span>
+                <h2 class="blg-card-title">أوامر Bench في ERPNext: المرجع الكامل مع الشروحات (2026)</h2>
+                <p class="blg-card-desc">كل أمر bench في ERPNext مشروح: ماذا يفعل، ومتى تستخدمه، وما الذي قد ينكسر. مرجع سريع لمسؤولي ERPNext ومهندسي DevOps.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-05">2026-04-05</time>
+                    <span>11 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-common-problems-solutions" data-page="blog/erpnext-common-problems-solutions" class="blg-card">
+                <span class="blg-card-category">شروحات تقنية</span>
+                <h2 class="blg-card-title">7 مشاكل تدمّر أداء ERPNext (وكيف هندسنا حلولها من الجذور)</h2>
+                <p class="blg-card-desc">تعاني من بطء النظام، أو تحديثات تكسر العمل، أو فشل في الربط الضريبي؟ اعرف الأخطاء السبعة التي تدمّر خادم الـ ERP، والحل السحابي النهائي.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-12">2026-04-12</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/pharmacy-inventory-management-guide" data-page="blog/pharmacy-inventory-management-guide" class="blg-card">
+                <span class="blg-card-category">رؤى القطاعات</span>
+                <h2 class="blg-card-title">كيف توقف نزيف الخسائر وتؤتمت مخزون صيدليتك بالكامل</h2>
+                <p class="blg-card-desc">لا تخسر أرباحك في أدوية منتهية الصلاحية. انظر كيف يدير Click تواريخ الصلاحية وتنبيهات النواقص تلقائياً ليحمي رأس مالك ويرفع أرباح صيدليتك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-15">2026-03-15</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/hotel-erp-profitability" data-page="blog/hotel-erp-profitability" class="blg-card">
+                <span class="blg-card-category">رؤى القطاعات</span>
+                <h2 class="blg-card-title">5 طرق يضاعف بها الـ ERP السحابي أرباح الفنادق والمنتجعات</h2>
+                <p class="blg-card-desc">أوقف تسرب الإيرادات بين أقسام الفندق. اكتشف كيف يربط Click الاستقبال والمطاعم والمشتريات والحسابات في نظام واحد ليعظم هوامش ربحك.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-15">2026-03-15</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/automotive-spare-parts-inventory-hacks" data-page="blog/automotive-spare-parts-inventory-hacks" class="blg-card">
+                <span class="blg-card-category">رؤى القطاعات</span>
+                <h2 class="blg-card-title">كيف تسيطر على 10,000+ قطعة غيار بلا فوضى أو عجز</h2>
+                <p class="blg-card-desc">إدارة قطع الغيار معقدة. اطلع على كيفية استخدام Click للربط برقم الشاسيه (VIN) وتصنيف المخازن الذكي وسرعة دوران المخزون للسيطرة على السوق.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-15">2026-03-15</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/e-invoice-egypt-guide" data-page="blog/e-invoice-egypt-guide" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">دليل الشركات للفاتورة الإلكترونية في مصر 2026</h2>
+                <p class="blg-card-desc">تجنب غرامات الضرائب وأتمت أعمالك بالكامل. دليلك الشامل للفاتورة والإيصال الإلكتروني في مصر بلمسة زر ودون برامج وسيطة معقدة.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-01">2026-03-01</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/zatca-phase2-saudi" data-page="blog/zatca-phase2-saudi" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">ZATCA المرحلة الثانية: دليل الامتثال في السعودية</h2>
+                <p class="blg-card-desc">تجاوز تعقيدات المرحلة الثانية من هيئة الزكاة (فاتورة). اطلع على كيفية تعامل Click مع الختم التشفيري والربط اللحظي وحمايته لك من الغرامات.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-01">2026-03-01</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/uae-corporate-tax-vat-guide" data-page="blog/uae-corporate-tax-vat-guide" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">ضريبة الشركات والقيمة المضافة في الإمارات 2026</h2>
+                <p class="blg-card-desc">أدر ضريبة الشركات والقيمة المضافة في الإمارات بذكاء. اطلع على كيفية أتمتة Click للمخصصات الضريبية وحمايته لك من غرامات الهيئة الاتحادية للضرائب (FTA).</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-10">2026-03-10</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/qatar-gta-tax-compliance" data-page="blog/qatar-gta-tax-compliance" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">الامتثال الضريبي في قطر: دليل الـ GTA</h2>
+                <p class="blg-card-desc">أتقن التعامل مع الهيئة العامة للضرائب (GTA) في قطر. أتمت ضريبة الاستقطاع والتقارير المالية المعقدة بذكاء مع منصة Click.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-10">2026-03-10</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/kuwait-labor-tax-compliance" data-page="blog/kuwait-labor-tax-compliance" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">الامتثال الضريبي وقانون العمل في الكويت</h2>
+                <p class="blg-card-desc">أدر قوانين العمل الكويتية، ومخصصات نهاية الخدمة، ورسوم دعم الوركرزة (NLST) و KFAS باحترافية. أتمت شركتك مع نظام Click السحابي.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-10">2026-03-10</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/bahrain-oman-vat-guide" data-page="blog/bahrain-oman-vat-guide" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">القيمة المضافة في البحرين وعُمان: دليل الامتثال</h2>
+                <p class="blg-card-desc">أتقن الامتثال مع NBR في البحرين و OTA في عمان في آن واحد. اطلع على كيفية إدارة Click للضرائب لعدة شركات من نظام واحد.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-10">2026-03-10</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/jordan-istd-sales-tax-guide" data-page="blog/jordan-istd-sales-tax-guide" class="blg-card">
+                <span class="blg-card-category">الامتثال الضريبي</span>
+                <h2 class="blg-card-title">ضريبة المبيعات في الأردن: دليل الامتثال لـ ISTD</h2>
+                <p class="blg-card-desc">نظام ضريبة المبيعات في الأردن معقد ومليء بنسب مختلفة. اكتشف كيف يؤتمت Click حسابات الـ ISTD ليحمي شركتك من الغرامات والتدقيق.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-10">2026-03-10</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/odoo-hidden-costs" data-page="blog/odoo-hidden-costs" class="blg-card">
+                <span class="blg-card-category">مقارنات الأنظمة</span>
+                <h2 class="blg-card-title">التكاليف المخفية في أودو: الحساب الحقيقي</h2>
+                <p class="blg-card-desc">سعر أودو المبدئي يخفي وراءه تكاليف مرعبة كلما كبر فريقك. اكتشف الحساب الحقيقي، ولماذا نموذج الاشتراك الثابت من Click هو الأذكى.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-10">2026-03-10</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/frappe-cloud-hidden-costs" data-page="blog/frappe-cloud-hidden-costs" class="blg-card">
+                <span class="blg-card-category">مقارنات الأنظمة</span>
+                <h2 class="blg-card-title">التكاليف المخفية في Frappe Cloud</h2>
+                <p class="blg-card-desc">استضافة Frappe تبدو رخيصة حتى تقفز فاتورة الاستهلاك. اعرف الفرق بين تأجير سيرفر وبين تشغيل ERP مدار بالكامل مع Click.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-15">2026-03-15</time>
+                    <span>7 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-hosting-guide" data-page="blog/erpnext-hosting-guide" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">استضافة ERPNext: ذاتية أم مدارة؟</h2>
+                <p class="blg-card-desc">مقارنة صريحة لخيارات استضافة ERPNext: التكاليف الحقيقية، والمخاطر، وفجوات الامتثال الضريبي، ومتى يصبح كل خيار منطقياً.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-16">2026-03-16</time>
+                    <span>18 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-implementation-guide" data-page="blog/erpnext-implementation-guide" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">تطبيق ERPNext في 2026: الدليل الصريح للتكلفة والوقت</h2>
+                <p class="blg-card-desc">قبل التعاقد مع شركة تنفيذ ERPNext أو حجز خادم، اقرأ التكاليف الحقيقية والأخطاء التي لا يحذرك منها أحد. خبرة ميدانية حقيقية في هذا المقال.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-25">2026-03-25</time>
+                    <span>18 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-customization-guide" data-page="blog/erpnext-customization-guide" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">تخصيص ERPNext: انشر برمجتك المخصصة دون خوادم</h2>
+                <p class="blg-card-desc">قبل أن تنفق 10,000 دولار على برمجة مخصصة لـ ERPNext، اعرف كيف ترفع تطبيقاتك الخاصة (Custom Apps) بضغطة زر من واجهة النظام دون احتكار المبرمجين.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-01">2026-04-01</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/best-free-erp" data-page="blog/best-free-erp" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">أفضل ERP مجاني؟ التكلفة الحقيقية للمجاني</h2>
+                <p class="blg-card-desc">تبحث عن نظام ERP مجاني؟ اكتشف التكاليف المخفية وراء صيانة الخوادم والإضافات المدفوعة. نموذج الـ SaaS الثابت أقل تكلفة في النهاية.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-16">2026-03-16</time>
+                    <span>8 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/how-to-choose-erp-system" data-page="blog/how-to-choose-erp-system" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">كيف تختار نظام ERP بشكل صحيح في 2026 (بعقلية CTO)</h2>
+                <p class="blg-card-desc">توقف عن تقييم ERP كأنه برنامج مبيعات عادي. اكتشف المعايير المعمارية والمالية التي يستخدمها المديرون التقنيون المحترفون لاختيار الأنظمة.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-16">2026-03-16</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/migrate-from-erpnext-guide" data-page="blog/migrate-from-erpnext-guide" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">الهجرة من ERPNext المستضاف ذاتياً بدون توقف</h2>
+                <p class="blg-card-desc">تعبت من صيانة السيرفرات؟ اعرف كيف تنقل Click بياناتك من الاستضافة الذاتية إلى المنصة السحابية في عطلة نهاية أسبوع، بأرصدة متطابقة قبل أن تعمل عليها.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-16">2026-03-16</time>
+                    <span>10 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erp-roi-revenue-leakage" data-page="blog/erp-roi-revenue-leakage" class="blg-card">
+                <span class="blg-card-category">نمو الأعمال</span>
+                <h2 class="blg-card-title">عائد الـ ERP: كيف توقف تسرب الإيرادات</h2>
+                <p class="blg-card-desc">اكتشف الثغرات التشغيلية التي تستنزف أرباح شركتك، وكيف يوقف نظام ERP موحد تسرب الإيرادات في المخازن والمبيعات والضرائب.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-10">2026-04-10</time>
+                    <span>7 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/mena-erp-expansion-playbook" data-page="blog/mena-erp-expansion-playbook" class="blg-card">
+                <span class="blg-card-category">نمو الأعمال</span>
+                <h2 class="blg-card-title">دليل التوسع بالـ ERP في الشرق الأوسط</h2>
+                <p class="blg-card-desc">تتوسع في الخليج ومصر؟ اعرف كيف تدير قواعد الضريبة عبر أسواق ETA و ZATCA و FTA من نظام ERP واحد، وتنهي كابوس تجميع الميزانيات اليدوي.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-01">2026-04-01</time>
+                    <span>9 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/odoo-partner-in-egypt-vs-saas" data-page="blog/odoo-partner-in-egypt-vs-saas" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">أودو في مصر: شركة تنفيذ أم SaaS مدار؟</h2>
+                <p class="blg-card-desc">تبحث عن حل لربط الفاتورة الإلكترونية وتجنب مخاطر العملة؟ اعرف لماذا تكون البرمجة المخصصة لأودو أخطر من الاعتماد على منصة SaaS ثابتة.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-16">2026-03-16</time>
+                    <span>6 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-partner-in-saudi-arabia-vs-saas" data-page="blog/erpnext-partner-in-saudi-arabia-vs-saas" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">ERPNext في السعودية 2026: التكلفة الحقيقية وZATCA</h2>
+                <p class="blg-card-desc">تفكر في تطبيق ERPNext في السعودية؟ اعرف التكلفة الحقيقية بالريال، وتعقيد الختم التشفيري لـ ZATCA، ولماذا يتفوق الـ SaaS المدار على شركات التنفيذ.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-06">2026-04-06</time>
+                    <span>11 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/frappe-partner-in-uae-vs-saas" data-page="blog/frappe-partner-in-uae-vs-saas" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">شريك Frappe في الإمارات أم SaaS مدار؟</h2>
+                <p class="blg-card-desc">تكلفة المبرمجين العالية في الإمارات وقوانين ضريبة الشركات تجعل الـ ERP المخصص مجازفة. اعرف لماذا صار الـ SaaS المدار الاستراتيجية الأنسب.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-16">2026-03-16</time>
+                    <span>6 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/what-is-erp" data-page="blog/what-is-erp" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">ما معنى ERP؟ اختصار وشرح نظام تخطيط موارد المؤسسات</h2>
+                <p class="blg-card-desc">ERP اختصار لـ Enterprise Resource Planning. تعرف على معناه، وما الذي يفعله النظام فعليا داخل شركتك، ومتى تحتاجه بدلا من برنامج المحاسبة.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-26">2026-03-26</time>
+                    <span>13 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erp-saas-vs-on-premise" data-page="blog/erp-saas-vs-on-premise" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">ERP SaaS مقابل ERP المحلي: المقارنة الشاملة لعام 2026</h2>
+                <p class="blg-card-desc">ERP SaaS أو ERP محلي؟ قارن التكلفة الإجمالية ووقت النشر والامتثال الضريبي والأمان وقابلية التوسع. الدليل القائم على البيانات للشركات في الشرق الأوسط.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-26">2026-03-26</time>
+                    <span>15 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/what-is-erpnext" data-page="blog/what-is-erpnext" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">ما هو ERPNext؟ الدليل الشامل لعام 2026</h2>
+                <p class="blg-card-desc">ما هو ERPNext؟ تعرف على كل وحدة وكل ميزة، وكيف تشغّل Click كلاود ERPNext كمنصة SaaS مدارة بالكامل مع متجر تطبيقات وامتثال ضريبي أصلي وبنية تحتية مؤسسية.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-03-26">2026-03-26</time>
+                    <span>20 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/erpnext-egypt-guide-partners-vs-saas" data-page="blog/erpnext-egypt-guide-partners-vs-saas" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">ERPNext في مصر 2026: التكلفة الحقيقية والفاتورة الإلكترونية</h2>
+                <p class="blg-card-desc">تفكر في تطبيق ERPNext في مصر؟ اعرف التكلفة الحقيقية، وكابوس ربط الفاتورة الإلكترونية (ETA)، ولماذا يتفوق الـ SaaS المدار على شركات التنفيذ.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-05">2026-04-05</time>
+                    <span>12 دقيقة قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/top-erpnext-implementation-partners-qatar" data-page="blog/top-erpnext-implementation-partners-qatar" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">أفضل شركات تطبيق وتنفيذ ERPNext في قطر (دليل 2026)</h2>
+                <p class="blg-card-desc">تبحث عن شريك تنفيذ لـ ERPNext في الدوحة؟ قارن بين الشركات، واكتشف لماذا تنتقل الشركات القطرية إلى الـ SaaS المدار المتوافق مع الهيئة العامة للضرائب.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-01">2026-04-01</time>
+                    <span>6 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/top-erpnext-implementation-partners-kuwait" data-page="blog/top-erpnext-implementation-partners-kuwait" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">أفضل شركات تطبيق وتنفيذ ERPNext في الكويت (دليل 2026)</h2>
+                <p class="blg-card-desc">تقيم شركاء ERPNext في الكويت؟ افهم مخاطر الفوترة بالساعة، وكيف يمنحك Click نظاماً جاهزاً باشتراك ثابت في سوق تحكمه قواعد العمل الكويتية ومدفوعات KNET.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-01">2026-04-01</time>
+                    <span>6 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/top-erpnext-implementation-partners-bahrain" data-page="blog/top-erpnext-implementation-partners-bahrain" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">أفضل شركات تطبيق وتنفيذ ERPNext في البحرين (2026)</h2>
+                <p class="blg-card-desc">تقارن بين شركاء ERPNext في البحرين؟ اعرف لماذا يكون الاعتماد على أكواد ضريبية مخصصة للـ NBR خطراً، ولماذا يصبح الـ SaaS المدار الخيار الأذكى.</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-01">2026-04-01</time>
+                    <span>5 دقائق قراءة</span>
+                </div>
+            </a>
+            
+            
+            <a href="#" data-reference-target="/ar/blog/top-erpnext-implementation-partners-oman" data-page="blog/top-erpnext-implementation-partners-oman" class="blg-card">
+                <span class="blg-card-category">أدلة وشروحات</span>
+                <h2 class="blg-card-title">أفضل شركات تطبيق وتنفيذ ERPNext في عمان (دليل 2026)</h2>
+                <p class="blg-card-desc">تبحث عن خبراء ERPNext في سلطنة عمان؟ قارن بين شركات التنفيذ واعرف لماذا تفضل الشركات العمانية الـ SaaS المدار في سوق يضبطه جهاز الضرائب العماني (OTA).</p>
+                <div class="blg-card-meta">
+                    <time datetime="2026-04-01">2026-04-01</time>
+                    <span>5 دقائق قراءة</span>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+
+    
+    
+    
+    
+    
+
+
+
+
+
+
+<section class="mcta">
+    <div class="mcta-box">
+        <h2>جاهز تشوفها على شغلك؟</h2>
+        <p class="mcta-p">جرب 7 أيام مجانا — من غير فيزا.</p>
+        <div class="mcta-actions">
+            
+            
+            <a href="#" data-reference-target="https://console.managely.cloud/login/google" class="mni-btn mni-btn--white track-seo-lead" aria-label="ابدأ مجانا">ابدأ مجانا <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            
+            <a href="./ar--customization.html" data-page="customization" onclick="if(typeof ManiRouter!=='undefined'){ManiRouter.navigate('customization'); return false;}" class="mni-btn mni-btn--white" aria-label="ارفع تطبيقك من Git">ارفع تطبيقك من Git <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+        </div>
+        <div class="mcta-social">
+            <a href="https://www.linkedin.com/company/101595309/" data-click-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://wa.me/201000019710" data-click-contact="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/clickbs.net" data-click-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            
+            <a href="https://www.youtube.com/@click-business-soluti" data-click-social="youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+</section>
+</div>
+                </div>
+
+                
+                
+
+
+                
+
+
+            </div>
+        </main>
+    </div>
+
+    <div id="mnx-analytics-data" hidden data-gtm="G-JL5FQYWE92"
+        data-pixel="1282882946082791"></div>
+<div id="appInstallModal" class="app-modal-overlay"
+     data-ghaith="https://wa.me/201000019710">
+    <div class="app-modal-box" role="dialog" aria-modal="true" aria-labelledby="simAppTitle">
+        <button class="app-modal-close" onclick="closeDemoModal()" aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6 18 18M18 6 6 18" />
+            </svg>
+        </button>
+        <ol class="dr-track" id="drTrack" aria-label="خطوات طلب التجربة"><li data-s="1">بياناتك</li><li data-s="2">الكود</li><li data-s="3">جاهز</li></ol>
+        <div class="app-modal-header" id="drHead">
+            <span class="sim-app-ico" id="simAppIco" hidden>
+                <img id="simAppIcon" src="" alt="" width="56" height="56" loading="lazy" decoding="async">
+            </span>
+            <h3 id="simAppTitle"></h3>
+            <p id="drSub"></p>
+        </div>
+        <div class="app-modal-body">
+            <p class="dr-msg" id="drMsg" role="alert"></p>
+
+            <div class="dr-step is-on" id="drStep1">
+                <div class="dr-field" id="drNameField">
+                    <label for="drName">اسمك</label>
+                    <input type="text" id="drName" autocomplete="name" required value="">
+                </div>
+                <div class="dr-field" id="drEmailField">
+                    <label for="drEmail">البريد الإلكتروني</label>
+                    <input type="email" id="drEmail" autocomplete="email" inputmode="email" dir="ltr">
+                </div>
+                <div class="dr-field" id="drPhoneField">
+                    <label for="drPhone" id="drPhoneLabel">رقم الواتساب</label>
+                    <input type="tel" id="drPhone" autocomplete="tel" inputmode="tel" value="">
+                    <p class="dr-hint" id="drPhoneHint">اختياري، للتواصل معك عند الحاجة.</p>
+                </div>
+                <button class="sim-deploy-btn dr-submit" id="drSubmit" onclick="drRequest()">
+                    <span class="dr-submit-l"><span class="dr-submit-wa" id="drSubmitWa" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span><span id="drSubmitText"></span></span><span class="dr-submit-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>١٥ ثانية</span>
+                </button>
+                <p class="dr-consent">بالمتابعة أنت توافق على تواصلنا معك بخصوص هذه التجربة. اطّلع على <a href="./ar--privacy.html">سياسة الخصوصية</a>.</p>
+            </div>
+
+            <div class="dr-step" id="drStep2">
+                <div class="dr-peek" id="drPeek" hidden aria-hidden="true">
+                    <img class="dr-peek-av" src="./reference-assets/49444a44fbc77e635f.png" alt="" width="34" height="34" loading="lazy" decoding="async">
+                    <div class="dr-peek-b">
+                        <div class="dr-peek-n">Click</div>
+                        <div class="dr-peek-t">كود التحقق الخاص بك <b>••••••</b></div>
+                        <div class="dr-peek-m">الآن</div>
+                    </div>
+                </div>
+                <div class="dr-otp" id="drOtp"><span class="dr-otp-c" style="--i:0" aria-hidden="true"></span><span class="dr-otp-c" style="--i:1" aria-hidden="true"></span><span class="dr-otp-c" style="--i:2" aria-hidden="true"></span><span class="dr-otp-c" style="--i:3" aria-hidden="true"></span><span class="dr-otp-c" style="--i:4" aria-hidden="true"></span><span class="dr-otp-c" style="--i:5" aria-hidden="true"></span><input class="dr-code" id="drCode" inputmode="numeric" autocomplete="one-time-code"
+                        maxlength="6" pattern="[0-9]*" aria-label="كود التحقق"></div>
+                <div class="dr-code-meta">
+                    <button type="button" id="drEdit" onclick="drShow(1)">تعديل الرقم</button>
+                    <button type="button" id="drResend" onclick="drRequest(true)" disabled></button>
+                </div>
+                <span class="dr-nudge" id="drNudge" aria-live="polite"></span>
+            </div>
+
+            <div class="dr-step" id="drStep3"></div>
+            <div class="dr-step" id="drStep4"></div>
+        </div>
+    </div>
+</div>
+
+
+
+    
+    
+
+    
+
+    
+
+    <script>
+        document.addEventListener('click', function (e) {
+            var q = e.target.closest('.sl-faq-q');
+            if (!q) return;
+            var item = q.closest('.sl-faq-item');
+            if (!item) return;
+            var ans = item.querySelector('.sl-faq-a');
+            var isOpen = item.classList.contains('open');
+            document.querySelectorAll('.sl-faq-item.open').forEach(function (i) {
+                i.classList.remove('open');
+            });
+            if (!isOpen) {
+                item.classList.add('open');
+                if (ans) ans.style.setProperty('--open-h', ans.scrollHeight + 'px');
+            }
+        });
+    </script>
+
+
+    
+
+    
+
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    <script>
+    /* Topbar: tinted while the hero is under it, plain white once the hero
+       is scrolled past. Threshold = the current page's hero height. */
+    (function () {
+        var tb = document.querySelector('.mnx-topbar');
+        var sc = document.getElementById('pageContainer');
+        if (!tb || !sc) return;
+        var pc = document.getElementById('pageContent') || sc;
+        var ticking = false, threshold = 60;
+        function measure() {
+            var hero = pc.querySelector('.appx-hero, .au-hero');
+            threshold = hero ? Math.max(60, hero.offsetHeight - 64) : 60;
+        }
+        function update() { tb.classList.toggle('is-scrolled', sc.scrollTop > threshold); ticking = false; }
+        sc.addEventListener('scroll', function () { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+        if (window.MutationObserver) { new MutationObserver(function () { setTimeout(function () { measure(); update(); }, 40); }).observe(pc, { childList: true }); }
+        window.addEventListener('resize', function () { measure(); update(); }, { passive: true });
+        measure(); update();
+    })();
+    </script>
+<script src="./replica.js"></script><script src="./replica-advisor-bridge.js"></script><script src="./replica-advisor.js?v=5f27f7e37f"></script></body>
+
+</html>

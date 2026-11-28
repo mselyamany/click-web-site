@@ -1,0 +1,3 @@
+/* PAGE: booking | uses shared .appx-* from globals; accent from design tokens */
+.pg-booking { --app-accent: var(--blue); }
+

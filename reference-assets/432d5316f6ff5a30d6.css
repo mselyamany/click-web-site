@@ -1,0 +1,3 @@
+/* PAGE: restaurant (/restaurant) | root class .pg-menu | uses shared .appx-* from globals; accent from design tokens */
+.pg-menu { --app-accent: var(--blue); }
+

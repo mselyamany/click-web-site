@@ -1,0 +1,4512 @@
+/* THE BLUE BRUSH. One pass of a brush in the brand's pale blue: the mark under
+   the word that opens a section or a page. It is defined here, once, because
+   more than one page uses it (the home page, the pricing page). */
+:root {
+    --brush-blue: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 64%22 preserveAspectRatio=%22none%22%3E%3Cfilter id=%22r%22 x=%22-10%25%22 y=%22-40%25%22 width=%22120%25%22 height=%22180%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.035 0.42%22 numOctaves=%222%22 seed=%223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%229%22/%3E%3C/filter%3E%3Cg filter=%22url%28%23r%29%22 fill=%22none%22 stroke=%22%23bfdbfe%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 44 C60 38 140 42 188 44%22 stroke-width=%2217%22/%3E%3Cpath d=%22M26 56 C70 52 130 55 176 52%22 stroke-width=%227%22 opacity=%22.8%22/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MANI GLOBALS LTR — Shared Animations + Button System
+   File: /static/css/shell/mani-globals-ltr.css
+
+   STRUCTURE:
+   1. Shared Animations
+   2. Shared Button System (mni-btn)
+   3. Shared Components (Client Logos, etc.)
+
+   RULES:
+   — This file must stay small and stable.
+   — Only add here if the style is used across 2+ pages.
+   — Page-specific styles go in mani-[page]-ltr.css
+   ═══════════════════════════════════════════════════════════════ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ═══ 1. SHARED ANIMATIONS ═══ */
+@keyframes mni-rise {
+    from {
+        opacity: 0;
+        transform: translateY(22px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes mni-logo-scroll {
+    0% {
+        transform: translateX(0)
+    }
+
+    100% {
+        transform: translateX(-50%)
+    }
+}
+
+@keyframes mni-pulse {
+
+    0%,
+    100% {
+        opacity: .55
+    }
+
+    50% {
+        opacity: 1
+    }
+}
+
+.mni-ri {
+    animation: mni-rise .6s cubic-bezier(.22, 1, .36, 1) both
+}
+
+.mni-d1 {
+    animation-delay: .06s
+}
+
+.mni-d2 {
+    animation-delay: .12s
+}
+
+.mni-d3 {
+    animation-delay: .18s
+}
+
+.mni-d4 {
+    animation-delay: .24s
+}
+
+.mni-d5 {
+    animation-delay: .30s
+}
+
+.mni-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    gap: 10px;
+    height: 48px;
+    padding: 0 32px;
+    background: var(--btn-bg);
+    color: var(--white);
+    border-radius: var(--r-m);
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    line-height: 1;
+    overflow: hidden;
+    z-index: 0;
+    isolation: isolate;
+    transition: filter 0.4s ease;
+    filter: brightness(1.12);
+}
+
+.mni-btn::after {
+    content: '';
+    position: absolute;
+    left: -60%;
+    bottom: -15%;
+    width: 220%;
+    height: 100%;
+    background: linear-gradient(180deg, var(--btn-grad-top) 0%, var(--btn-grad-bot) 100%);
+    border-radius: 45% 45% 0 0;
+    z-index: -1;
+    pointer-events: none;
+
+    transform: translateY(108%);
+    animation: wave-calm 4s infinite ease-in-out;
+
+    opacity: 0.75;
+    filter: brightness(0.95);
+
+    transition:
+        bottom 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.4s ease,
+        filter 0.4s ease;
+}
+
+.mni-btn:hover {
+    filter: brightness(1.2);
+}
+
+.mni-btn:hover::after {
+    bottom: -5%;
+    transform: translateY(88%);
+    opacity: 1;
+    filter: brightness(1.1);
+}
+
+.mni-btn:hover i,
+.mni-btn:hover span {
+    transform: translateX(4px);
+}
+
+.mni-btn i,
+.mni-btn span {
+    position: relative;
+    z-index: 1;
+    font-weight: 800;
+    color: inherit;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wave-calm {
+    0% {
+        border-radius: 45% 55% 0 0;
+        transform: scaleX(1);
+    }
+
+    50% {
+        border-radius: 55% 45% 0 0;
+        transform: scaleX(1.04);
+    }
+
+    100% {
+        border-radius: 45% 55% 0 0;
+        transform: scaleX(1);
+    }
+}
+
+.mni-btn--outline {
+    background: var(--white);
+    color: var(--blue);
+    border: 2px solid var(--blue);
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, transform 0.3s ease;
+    filter: none;
+}
+
+.mni-btn--outline::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -5%;
+    width: 200%;
+    height: 95%;
+    background: rgba(var(--blue-rgb), 0.08);
+    border-radius: 40% 40% 0 0;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(90%);
+}
+
+.mni-btn--outline:hover {
+    background: var(--white);
+    color: var(--blue);
+    border-color: var(--blue);
+    box-shadow: none;
+    filter: none;
+}
+
+.mni-btn--outline:hover::after {
+    transform: translateY(0%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+.mni-btn--white {
+    background: var(--white);
+    border: 2px solid var(--white);
+    color: var(--mnx-ink);
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    filter: none;
+}
+
+.mni-btn--white::after {
+    content: '';
+    position: absolute;
+    left: -50%;
+    bottom: -5%;
+    width: 200%;
+    height: 95%;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 40% 40% 0 0;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform: translateY(90%);
+}
+
+.mni-btn--white:hover {
+    box-shadow: var(--sh-dark);
+    border: 2px solid var(--white);
+    color: var(--mnx-ink);
+    animation: none;
+    filter: none;
+}
+
+.mni-btn--white:hover::after {
+    transform: translateY(0%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: wave-sway 2s infinite ease-in-out;
+}
+
+/* Primary — alias of the base button (kept so `mni-btn mni-btn--primary`
+   in the templates is not a silent no-op). */
+.mni-btn--primary {
+    background: var(--btn-bg);
+    color: var(--white);
+}
+
+/* Large */
+.mni-btn--lg {
+    height: 54px;
+    padding: 0 40px;
+    border-radius: var(--r-l);
+}
+
+/* Small */
+.mni-btn--sm {
+    height: 40px;
+    padding: 0 24px;
+    border-radius: var(--r-s);
+}
+
+/* Ad-hoc page link-buttons — they inherit the shared small-button metrics
+   here instead of redeclaring their own heights/radii. Only their colour
+   treatment stays in the page stylesheet.
+   (Globals loads before page CSS, so the page rules were stripped of geometry.) */
+.frag-learn .vd-back-btn,
+.frag-learn .vd-watch-btn,
+.frag-learn .vd-load-more-btn,
+.uc-filter-btn,
+.blg-vote-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 24px;
+    border-radius: var(--r-s);
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* pill-shaped variants of the same metrics */
+.uc-filter-btn,
+.blg-vote-btn {
+    border-radius: var(--r-round);
+}
+
+/* Ghost — for dark backgrounds */
+.mni-btn--ghost {
+    background: transparent;
+    color: var(--btn-text);
+    box-shadow: none;
+    border: 2px solid var(--btn-bg);
+}
+
+.mni-btn--ghost:hover {
+    border: 2px solid var(--blue-h);
+    color: var(--btn-text);
+}
+
+@keyframes wave-sway {
+    0% {
+        left: -50%;
+        border-radius: 40% 60% 0 0;
+    }
+
+    50% {
+        left: -55%;
+        border-radius: 60% 40% 0 0;
+    }
+
+    100% {
+        left: -50%;
+        border-radius: 40% 60% 0 0;
+    }
+}
+
+/* ═══ SHARED PAGE COMPONENTS (were duplicated verbatim across 2-4 files) ═══ */
+
+/* Sticky sub-nav strip */
+.mni-nav-strip,
+.aff-nav-strip,
+.sup-nav-strip {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(14px);
+    border-block-end: 1px solid var(--mist);
+    padding: 0 24px;
+}
+
+/* Sub-nav pill */
+.mni-nav-pill,
+.aff-nav-pill,
+.prt-nav-pill,
+.sup-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: var(--r-round);
+    font-weight: 700;
+    color: var(--slate);
+    white-space: nowrap;
+    transition: .2s;
+    flex-shrink: 0;
+}
+
+/* Callout row */
+.mni-callout,
+.aff-callout,
+.prt-callout,
+.sup-callout {
+    display: flex;
+    gap: 22px;
+    padding: 18px 20px;
+    border-radius: var(--r-xl);
+    border: 1px solid var(--mist);
+    margin-block-end: 16px;
+}
+
+/* Three-up stats strip */
+.mni-stats,
+.aff-stats,
+.sup-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    margin-block-end: 40px;
+}
+
+/* Page-root reset (was .frag-aff / .frag-prt / .frag-sup / .frag-wim, identical) */
+.mni-page,
+.frag-aff,
+.frag-prt,
+.frag-sup {
+    color: var(--ink2);
+    line-height: 1.6;
+    background: var(--white);
+}
+
+/* Gradient <em> inside a hero h1 */
+.mni-grad-em,
+.hom-hero h1 em,
+.prt-hero h1 em,
+.plt-hero h1 em {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Text Link — low-priority navigation */
+.mni-btn--text {
+    background: transparent;
+    color: var(--blue);
+    border: none;
+    padding: 0;
+    height: auto;
+    font-weight: 700;
+    gap: 6px;
+}
+
+.mni-btn--text:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    text-decoration: underline;
+    color: var(--blue);
+}
+
+/* ═══ ONE SECTION HEAD ═══
+   Every section on the site opens the same way, the way the home page does:
+   one large word on the blue brush (.mni-word), under it the section's
+   heading as a short, quiet sentence (h2.mni-say) whose second half, set in
+   an em, turns blue on its own line, and under that, when the section needs
+   one, a plain paragraph (.mni-sp). Sizes live in mani-type.css.
+   A hero may carry a small line above its title instead (.mni-kicker). */
+.mni-word {
+    display: table;
+    margin: 0 auto;
+    padding: 0 .28em .06em;
+    background: var(--brush-blue) no-repeat 50% 88% / 100% 46%;
+    color: var(--ink);
+}
+
+h2.mni-say {
+    margin: 18px 0 12px;
+    text-align: center;
+    color: #475569;
+}
+
+.mni-say em {
+    display: block;
+    font-style: normal;
+    color: var(--btn-bg, var(--blue));
+}
+
+.mni-sp {
+    text-align: center;
+    font-weight: 600;
+    color: var(--slate);
+    max-width: 900px;
+    margin: 0 auto 44px;
+    line-height: 1.7;
+}
+
+/* A head that reads from the start edge, beside something it describes. */
+.mni-word--start {
+    margin-inline: 0;
+}
+
+h2.mni-say--start,
+.mni-sp--start {
+    text-align: start;
+}
+
+.mni-kicker {
+    display: block;
+    text-align: center;
+    color: var(--app-accent, var(--blue));
+    text-transform: uppercase;
+    margin-block-end: 10px;
+}
+
+/* ═══ 3. SHARED COMPONENTS (Fragments) ═══
+   Components loaded globally across multiple views.
+   ─────────────────────────────────────────────────────────────── */
+
+.hm-clients-link {
+    text-align: center;
+    margin-top: 22px;
+}
+
+/* Client Logos Slideshow */
+.mnx-client-logos {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 30px 0;
+    mask-image: linear-gradient(to right,
+            transparent,
+            black 20%,
+            black 80%,
+            transparent),
+        linear-gradient(to bottom,
+            transparent,
+            black 20%,
+            black 80%,
+            transparent);
+    mask-composite: intersect;
+    background: linear-gradient(to right,
+            transparent,
+            rgba(255, 255, 255, 0.92) 15%,
+            rgba(255, 255, 255, 0.92) 85%,
+            transparent);
+}
+
+/* Fading edges for a premium enterprise look */
+.mnx-client-logos::before,
+.mnx-client-logos::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.mnx-client-logos::before {
+    left: 0;
+}
+
+.mnx-client-logos::after {
+    right: 0;
+}
+
+.mnx-logos-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: mni-logo-scroll 45s linear infinite;
+}
+
+/* Pause animation on hover */
+.mnx-logos-track:hover {
+    animation-play-state: paused;
+}
+
+.mnx-logos-track img {
+    height: 50px;
+    width: auto;
+    margin: 0 35px;
+    object-fit: contain;
+    filter: grayscale(100%) opacity(0.5);
+    transition: filter 0.3s ease;
+    display: block;
+}
+
+.mnx-logos-track img:hover {
+    filter: grayscale(0%) opacity(1);
+}
+
+/* ═══ Shared App-Page component (.appx-*) — used by store/delivery/pos/booking ═══
+   Accent per page via --app-accent on the page root (.pg-store, .pg-delivery, ...).
+   Logical properties → RTL-safe. */
+.appx {
+    --app-accent: var(--blue);
+    --appx-ink: var(--ink);
+    --appx-slate: var(--slate);
+    --appx-line: var(--mist);
+    color: var(--appx-ink);
+    line-height: 1.6;
+}
+
+:where(.appx) a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.appx img {
+    max-width: 100%;
+    display: block;
+}
+
+.appx-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-inline: 24px;
+}
+
+.appx-section {
+    padding-block: var(--sec-y);
+}
+
+.appx-head {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+    margin-block-end: 40px;
+}
+
+.appx-head > :last-child {
+    margin-block-end: 0;
+}
+
+.appx-hero {
+    position: relative;
+    padding-block: 84px 64px;
+}
+
+.appx-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(var(--blue-rgb), .08), transparent 70%);
+    pointer-events: none;
+}
+
+.appx-hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.appx-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid color-mix(in srgb, var(--app-accent) 25%, var(--white));
+    color: var(--app-accent);
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-block-end: 18px;
+}
+
+/* The badge normally holds a word. When it holds a certification MARK instead,
+   the text padding and the icon colour both stop applying: the mark brings its
+   own colours and its own white field, and the pill is only there to give it a
+   surface. Height is fixed and width follows the aspect ratio, so swapping the
+   file for a differently-proportioned one cannot distort it. */
+.appx-badge--mark {
+    padding: 7px 15px;
+    gap: 0;
+}
+
+.appx-badge--mark img {
+    display: block;
+    block-size: 30px;
+    inline-size: auto;
+}
+
+@media (max-width: 600px) {
+    .appx-badge--mark img {
+        block-size: 26px;
+    }
+}
+
+.appx-h1 {
+    font-weight: 800;
+    line-height: var(--lh-head, 1.12);
+    letter-spacing: calc(-.5px * var(--track));
+    margin: 0 0 16px;
+}
+
+.appx-hero-sub {
+    font-weight: 400;
+    color: var(--appx-slate);
+    margin: 0 auto 28px;
+    max-width: 620px;
+}
+
+.appx-actions {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.appx-note {
+    margin-block-start: 16px;
+    color: var(--appx-slate);
+}
+
+.appx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* Same grid, packed instead of fixed at three. Seven cards in a three-column
+   grid leave one orphan on its own row; auto-fill gives four then three. */
+.appx-grid--auto {
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+}
+
+/* Short rows centre themselves.
+   auto-fill keeps the empty tracks it made room for, so a row of two or three
+   in a four-track grid sits hard against the start edge with a hole at the end.
+   Below four cards there is nothing left to pack, so the row stops stretching
+   (a capped track instead of 1fr), auto-fit drops the empty tracks, and
+   justify-content centres what is left. Four or more cards are untouched --
+   the seven platform apps still give four then three. */
+.appx-grid--auto:has(> :last-child:nth-child(-n+3)) {
+    grid-template-columns: repeat(auto-fit, minmax(268px, 360px));
+    justify-content: center;
+}
+
+/* The card is sometimes the whole link (the app cards on /erpnext and /how).
+   Nothing here changes how a non-link card looks. */
+a.appx-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s;
+}
+
+a.appx-card:hover {
+    border-color: color-mix(in srgb, var(--app-accent) 45%, var(--mist));
+}
+
+.appx-card {
+    padding: 22px;
+}
+
+/* ═══ THE ONE CARD ═══ single source for every content card on the site.
+   background: var(--snow) · border: 2px solid var(--mist) · border-radius: var(--r-xl)
+   Legacy per-page class names are kept as aliases so the templates keep working. */
+.mni-card,
+.appx-card,
+.appx-biz-card,
+.au-biz-card,
+.au-step,
+.hm-ecard,
+.hm-jcard,
+.hm-ben-item,
+.hm-app-card,
+.hm-sim-card {
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+}
+
+.appx-card>i {
+    color: var(--app-accent);
+    margin-block-end: 12px;
+}
+
+.appx-card h3 {
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.appx-card p {
+    color: var(--appx-slate);
+    margin: 0;
+}
+
+.appx-biz {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.appx-biz-card {
+    padding: 24px;
+}
+
+.appx-biz-card h3 {
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.appx-biz-card p {
+    color: var(--appx-slate);
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+
+    .appx-grid,
+    .appx-biz {
+        grid-template-columns: 1fr;
+    }
+
+    .appx-section,
+    .plat-band {
+        padding-block: 52px;
+    }
+
+    /* The packed variant keeps packing here. The 1fr above would hand it a single
+       850px-wide card on a tablet, which is not a card any more. */
+    .appx-grid--auto {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    /* The centring above is a desktop concern. Here the row is one or two cards
+       wide and stretching is what you want, so the cap is handed back to 1fr. */
+    .appx-grid--auto:has(> :last-child:nth-child(-n+3)) {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+/* ═══ Shared cross-link strip (.plat-*) — platform apps, self-contained ═══ */
+.plat-band {
+    padding-block: var(--sec-y);
+}
+
+/* ── Shared section container ──
+   THE convention, matching every mani-<page>-ltr.css: the <section> carries the
+   horizontal padding and the wrapper is a bare max-width. Mixing the two — padding
+   on the wrapper AND a 1180 cap — makes a border-box element render 48px narrower
+   than its neighbours, which is exactly how the payment section ended up misaligned
+   on /pricing. Shared components must use .mni-mx so they line up on any page.
+   TODO next pass: migrate .plat-mx and .xlnk, which still carry the old pattern. */
+.mni-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.plat-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-inline: 24px;
+    text-align: center;
+}
+
+.plat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.plat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: 100px;
+    padding: 9px 16px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .15s, color .15s;
+}
+
+.plat-chip i {
+    color: var(--blue);
+}
+
+.plat-chip:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* Second row: platform sections (industries / marketplace / customization).
+   Identical chip to the row above — the only difference is the line break, which
+   keeps add-on apps and platform sections readable as two groups. Do NOT
+   re-introduce a "ghost" variant here; two chip styles in one strip reads broken. */
+.plat-chips--more {
+    margin-block-start: 10px;
+}
+
+/* ── Shared internal SEO cross-links strip (blog + SEO pages) ── */
+.xlnk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 24px;
+}
+
+.xlnk-t {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: calc(.5px * var(--track));
+    color: var(--slate);
+}
+
+.xlnk-a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .15s, color .15s;
+}
+
+.xlnk-a i {
+    color: var(--blue);
+}
+
+.xlnk-a:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* ── Shared "from the Managely marketplace" note (under app-page heroes) ── */
+.mkt-note {
+    display: flex;
+    justify-content: center;
+    padding: 22px 24px 4px;
+    text-align: center;
+}
+
+.mkt-note-inner {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: 100px;
+    padding: 9px 20px;
+    color: var(--slate);
+    line-height: 1.5;
+}
+
+.mkt-note-inner>i {
+    color: var(--blue);
+}
+
+.mkt-note-inner strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.mkt-note-inner a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mkt-note-inner a:hover {
+    text-decoration: underline;
+}
+
+/* Universal CTA (.mcta-*) lives in mani-colors-ltr.css — single source. */
+
+/* ── Shared payment methods (fragments/shared/_payment_methods.html) ──
+   Three variants off one component: 'section' (default), 'cards' (no heading),
+   'strip' (one line). All tokenised; RTL handled by logical properties so no
+   [dir] overrides are needed. */
+/* ══════════════════════════════════════════════════════════════
+   PAY — how the site says it takes money (.pay-*)
+
+   THE STRUCTURE IS THE ARGUMENT. The rails are grouped by WHEN the balance
+   moves, not by which acquirer collects - the customer has no opinion about the
+   acquirer and every opinion about when their subscription starts. Three groups,
+   one per answer, and the grouping is the same `instant` fact the console stores
+   on every payment method.
+
+   THE MARKS ARE FILES, NOT DRAWINGS. Each brand's official SVG lives in
+   /static/img/pay/. A chip is a fixed 40px tall box holding either that file or,
+   when it is not there, the brand's name in our own type - so six marks with six
+   different aspect ratios sit on one optical line instead of stair-stepping,
+   which is what makes most logo walls look broken.
+
+   Logical properties throughout -> RTL-safe with no overrides.
+   ══════════════════════════════════════════════════════════════ */
+
+.pay-band {
+    padding: var(--sec-y) 24px;
+    background: var(--snow);
+}
+
+.pay-band--bare {
+    padding: 0;
+    background: transparent;
+}
+
+.pay-mx {
+    max-width: 1180px;
+    margin: 0 auto;
+    text-align: start;
+    position: relative;
+}
+
+.pay-h2 {
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 10px;
+}
+
+.pay-sub {
+    font-weight: 600;
+    color: var(--slate);
+    margin: 0 0 28px;
+    max-width: 62ch;
+}
+
+/* ── The three groups ─────────────────────────────────────────── */
+.pay-whens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+    /* auto-fit, not a hard 3: a group that is switched off must not leave a hole,
+       and `later` disappears entirely in a country with no cash rail. */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.pay-when {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    padding: 20px 18px;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.pay-local .pay-when {
+    background: var(--white);
+}
+
+.pay-when:hover {
+    background: var(--white);
+    box-shadow: var(--sh-s);
+}
+
+/* TIMING, NOT BRAND. Green/purple/amber carry the meaning; --blue stays the
+   site's identity and is never asked to also mean "instant". */
+.pay-when-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: flex-start;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--r-round);
+    border: 1px solid;
+}
+
+.pay-when-tag::before {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+}
+
+.pay-when[data-when="now"] .pay-when-tag {
+    color: var(--green-d);
+    background: var(--green-l);
+    border-color: var(--green-xl);
+}
+
+.pay-when[data-when="now"]:hover {
+    border-color: var(--green-xl);
+}
+
+.pay-when[data-when="split"] .pay-when-tag {
+    color: var(--purple-d);
+    background: var(--purple-l);
+    border-color: var(--purple-xl);
+}
+
+.pay-when[data-when="split"]:hover {
+    border-color: var(--purple-xl);
+}
+
+.pay-when[data-when="later"] .pay-when-tag {
+    color: var(--amber-d);
+    background: var(--amber-l);
+    border-color: var(--amber-xl);
+}
+
+.pay-when[data-when="later"]:hover {
+    border-color: var(--amber-xl);
+}
+
+.pay-when-say {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.75;
+    color: var(--slate);
+}
+
+.pay-when-say b {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* What a rail must say for itself - PayPal charges dollars, a transfer is
+   annual-only. Small, but never dropped: a qualifier that only appears on some
+   pages is worse than no qualifier at all. */
+.pay-quals {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 600;
+    color: var(--silver);
+}
+
+/* ── The local band, tightened ──────────────────────────────────
+   This block was 805px tall: three cards side by side, each with its own
+   paragraph, each stretched to the width of the widest. A group with one mark in
+   it then read as an empty box. Here the groups size to their own content and
+   sit on one line, the per-rail sentences are left to the FAQ variant that has
+   room for them, and the qualifiers none of them may drop gather into one line
+   underneath. Scoped to .pay-local so the fuller version is untouched. */
+.pay-local .pay-whens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pay-local .pay-when {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    gap: 9px;
+    padding: 14px 15px;
+    border-width: 1.5px;
+    border-radius: var(--r-m, 14px);
+    background: var(--snow);
+}
+
+.pay-local .pay-when-say,
+.pay-local .pay-quals {
+    display: none;
+}
+
+.pay-local .pay-mark {
+    block-size: 34px;
+    min-inline-size: 0;
+    padding: 0 11px;
+    font-size: var(--fs-sm);
+}
+
+.pay-local .pay-mark img {
+    block-size: 16px;
+}
+
+/* Every qualifier from every rail, in one fine line. Gathered from the rail
+   table, not retyped, so a rail that gains a caveat gains it here too. */
+.pay-fine {
+    margin: 12px 0 0;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--snow);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--silver);
+    line-height: 1.75;
+}
+
+/* ── Optical sizing, used wherever a mark is drawn ──────────────
+   Six marks capped at one HEIGHT do not read as one size: Mastercard's two
+   circles are nearly square, so at Visa's height it looks half as big, and
+   Fawry's badge does the same. Each mark gets the height its own proportions
+   need. Keyed off the file name the rail table names, so adding a mark is still
+   one row in that table plus, if it is a squarish one, one line here. */
+.pay-mark img[data-mark="mastercard"],
+.pay-row img[data-mark="mastercard"],
+.pay-mark img[data-mark="fawry"],
+.pay-row img[data-mark="fawry"] {
+    block-size: 30px;
+}
+
+.pay-mark img[data-mark="meeza"],
+.pay-row img[data-mark="meeza"] {
+    block-size: 28px;
+}
+
+.pay-mark img[data-mark="valu"],
+.pay-row img[data-mark="valu"] {
+    block-size: 24px;
+}
+
+/* ── The trust row ──────────────────────────────────────────────
+   Artwork on the page, with nothing drawn around it. A chip around a logo adds
+   a second border inside a card that already has one, and six of them read as a
+   toolbar rather than as the brands a customer recognises. */
+.pay-row {
+    margin-block-start: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.pay-row img {
+    block-size: 22px;
+    inline-size: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* The sheet is one wide picture, so it is capped by WIDTH and allowed to shrink
+   on a phone rather than capped by height like a single mark would be. 30px is
+   what the six marks measure at in the sheet's own proportions at 720px wide. */
+.pay-row--sheet img {
+    block-size: auto;
+    /* Sized against the promises above it, not against the container: at 720px
+       the six marks stood taller than the pills they sit under and read as the
+       loudest thing on a page that has already finished talking. */
+    inline-size: min(460px, 86%);
+    max-inline-size: 100%;
+}
+
+.pay-row-txt {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--silver);
+}
+
+/* The same, inside the local band: the marks sit on the card, not in boxes. */
+.pay-local .pay-marks {
+    gap: 20px 24px;
+    align-items: center;
+}
+
+.pay-local .pay-mark {
+    block-size: auto;
+    min-inline-size: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.pay-local .pay-mark img {
+    block-size: 22px;
+}
+
+/* A rail with no single mark -- a mobile wallet, a bank transfer -- keeps its
+   icon and its name, set to sit beside the artwork rather than in a chip. */
+.pay-local .pay-mark--icon {
+    gap: 7px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--slate);
+}
+
+.pay-local .pay-mark--icon i {
+    color: var(--silver);
+}
+
+.pay-local .pay-mark--soon {
+    opacity: .5;
+}
+
+/* ── The marks ────────────────────────────────────────────────── */
+.pay-marks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pay-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    /* FIXED HEIGHT IS THE WHOLE TRICK. Six marks drawn to six different aspect
+       ratios line up only if the BOX is constant and the artwork is capped
+       inside it. */
+    block-size: 40px;
+    min-inline-size: 62px;
+    padding: 0 12px;
+    background: var(--white);
+    border: 1.5px solid var(--mist);
+    border-radius: var(--r-s);
+    box-shadow: var(--sh-xs);
+}
+
+.pay-mark img {
+    block-size: 20px;
+    inline-size: auto;
+    max-inline-size: 74px;
+    display: block;
+    /* The file is somebody else's artwork at somebody else's ratio; never let the
+       width attribute stretch it. */
+    object-fit: contain;
+}
+
+.pay-mark-txt {
+    font-weight: 700;
+    letter-spacing: calc(.02em * var(--track));
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.pay-mark--icon i {
+    color: var(--slate);
+}
+
+/* Not live yet: dashed and muted, with the word on the chip. The truth guard in
+   _payment_methods.html is what sets this - a rail we do not have can never read
+   as one we do. */
+.pay-mark--soon {
+    background: var(--snow);
+    border-style: dashed;
+    box-shadow: none;
+}
+
+.pay-mark--soon img,
+.pay-mark--soon .pay-mark-txt {
+    opacity: .55;
+}
+
+.pay-mark-soon {
+    font-weight: 700;
+    color: var(--silver);
+}
+
+/* ── Footer line ────────────────────────────────────────────── */
+.pay-foot,
+.pay-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    text-align: start;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--slate);
+}
+
+.pay-foot {
+    margin: 22px 0 0;
+}
+
+.pay-strip {
+    margin: 22px 0 0;
+    max-width: 760px;
+}
+
+.pay-foot i,
+.pay-strip i {
+    color: var(--blue);
+}
+
+/* ── 'local' variant — "pay in YOUR currency" ───────────────────────────
+   ONE COLUMN, NOT TWO. The promise used to sit beside the rails in a 1.05/.95
+   grid, which left the methods in a column too narrow to line marks up in - and
+   the marks are the part people scan for. Promise on top at reading measure,
+   groups across the full width underneath. */
+.pay-local {
+    padding: var(--sec-y) 24px;
+}
+
+.pay-local-card {
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    padding: clamp(24px, 4vw, 40px);
+    text-align: start;
+}
+
+/* Promise at reading measure, currency chip pushed to the far edge, both on the
+   same baseline. A 62ch paragraph alone in a 1180px card reads as a layout that
+   forgot to finish. */
+.pay-local-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px 32px;
+    margin-block-end: 30px;
+}
+
+.pay-local-say {
+    max-width: 62ch;
+    flex: 1 1 460px;
+}
+
+.pay-local-h2 {
+    font-weight: 800;
+    line-height: var(--lh-head, 1.28);
+    color: var(--ink);
+    margin: 10px 0 12px;
+    text-wrap: balance;
+}
+
+.pay-local-h2 em {
+    font-style: normal;
+    color: var(--blue);
+}
+
+.pay-local-sub {
+    font-weight: 600;
+    line-height: 1.75;
+    color: var(--slate);
+    margin: 0;
+}
+
+.pay-cur-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex: none;
+    padding: 9px 16px;
+    border-radius: var(--r-round);
+    background: var(--snow);
+    border: 1px solid var(--mist);
+}
+
+.pay-cur-flag {
+    line-height: 1;
+}
+
+.pay-cur-code {
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: calc(.4px * var(--track));
+}
+
+.pay-cur-name {
+    font-weight: 600;
+    color: var(--slate);
+}
+
+/* The security line covers everything above it, so it sits under everything
+   above it - with a rule to say so. */
+.pay-local .pay-foot {
+    margin: 22px 0 0;
+    padding-block-start: 18px;
+    border-block-start: 1px solid var(--mist);
+}
+
+@media (max-width: 600px) {
+    .pay-local-card {
+        padding: 26px 18px;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   IFG — the shared shell for the product infographics (.ifg-*)
+   Two pages tell two different stories with the SAME parts: a stage, a
+   before/after strip, the same cards, the same chips. Putting the parts here
+   instead of in each page's file is what stops the site reading as two
+   products. Page-specific pieces stay in the page's own stylesheet.
+   Logical properties throughout -> RTL-safe with no overrides.
+   ═══════════════════════════════════════════════════════════════ */
+
+.ifg {
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: 22px;
+    padding: 34px 30px;
+}
+
+.ifg-eye {
+    display: block;
+    font-weight: 700;
+    letter-spacing: calc(.08em * var(--track));
+    color: var(--silver);
+    text-transform: uppercase;
+    margin-block-end: 8px;
+}
+
+.ifg-hd {
+    font-weight: 700;
+    letter-spacing: calc(-.3px * var(--track));
+    margin: 0 0 22px;
+    color: var(--ink);
+}
+
+.ifg-card {
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: 14px;
+}
+
+.ifg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-weight: 700;
+}
+
+.ifg-pill--lock {
+    background: var(--snow);
+    color: var(--slate);
+    border: 1px solid var(--mist);
+}
+
+.ifg-pill--busy {
+    background: var(--amber-l);
+    color: var(--amber-d);
+    border: 1px solid var(--amber-xl);
+}
+
+.ifg-pill--auto {
+    background: var(--blue-d);
+    color: var(--white);
+}
+
+.ifg-lock {
+    width: 9px;
+    height: 9px;
+    vertical-align: -1px;
+    margin-inline-end: 3px;
+    opacity: .55;
+}
+
+/* The before/after strip. The drawing says what happens; this says what used to
+   happen instead - which is the half a visitor is actually buying. */
+.ifg-vs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-block-start: 24px;
+}
+
+.ifg-vs__c {
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--mist);
+}
+
+.ifg-vs__c--old {
+    background: var(--amber-l);
+    border-color: var(--amber-xl);
+}
+
+.ifg-vs__c--new {
+    background: var(--blue-l);
+    border-color: var(--blue-xl);
+}
+
+.ifg-vs__t {
+    font-weight: 700;
+    letter-spacing: calc(.06em * var(--track));
+    margin-block-end: 8px;
+    text-transform: uppercase;
+}
+
+.ifg-vs__c--old .ifg-vs__t {
+    color: var(--amber-d);
+}
+
+.ifg-vs__c--new .ifg-vs__t {
+    color: var(--blue-d);
+}
+
+.ifg-vs__l {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 2.05;
+    color: var(--slate);
+}
+
+.ifg-vs__l li::before {
+    content: '—';
+    color: var(--silver);
+    margin-inline-end: 7px;
+}
+
+.ifg-vs__c--new .ifg-vs__l li::before {
+    content: '\2713';
+    color: var(--blue);
+}
+
+@media (max-width: 820px) {
+    .ifg {
+        padding: 24px 18px;
+    }
+
+    .ifg-vs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ═══ App orbit — one app at the centre, the sectors that use it around it ═══
+   Every length derives from one --orb, so a single media query resizes the whole
+   figure. Connectors are rotated 2px bars, not SVG paths: a ray from the centre
+   is exactly what a rotation gives, so there is nothing to recompute at runtime.
+   Each ray runs the full distance to its node's CENTRE and the opaque card covers
+   the surplus. Stopping it at the card's edge instead would need a different
+   length per angle - a card is a rectangle, so its edge sits closer on the
+   diagonals than on the axes - and the gaps would not match.
+   The GEOMETRY is deliberately physical (left / margin-left), not logical: a
+   radial figure has no reading direction, and mixing logical insets with the
+   physical translateX inside a transform would mirror the nodes while leaving
+   the rays pointing the other way. Only the TEXT inside a node is logical.
+   No font-size lives here: every size on this figure is a role in mani-type.css. */
+.orb {
+    --orb: 900px;
+    --orb-hub: 208px;
+    --orb-ring: 120px;
+    --orb-r: 330px;
+    --orb-node: 216px;
+
+    position: relative;
+    width: var(--orb);
+    height: var(--orb);
+    margin-inline: auto;
+}
+
+/* Dashed, not solid: a solid circle reads as a container and the nodes look
+   trapped inside it. */
+.orb__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--orb-ring) * 2);
+    height: calc(var(--orb-ring) * 2);
+    margin: calc(var(--orb-ring) * -1) 0 0 calc(var(--orb-ring) * -1);
+    border: 2px dashed color-mix(in srgb, var(--app-accent) 26%, var(--white));
+    border-radius: 50%;
+}
+
+.orb__hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--orb-hub);
+    height: var(--orb-hub);
+    margin: calc(var(--orb-hub) / -2) 0 0 calc(var(--orb-hub) / -2);
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 7px;
+    padding: 20px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--appx-line);
+    border-radius: 50%;
+    box-shadow: var(--sh-l);
+}
+
+.orb__hub i {
+    color: var(--app-accent);
+    line-height: 1;
+    display: block;
+}
+
+.orb__hub b {
+    display: block;
+    font-weight: 800;
+    color: var(--appx-ink);
+}
+
+.orb__hub span {
+    display: block;
+    color: var(--appx-slate);
+}
+
+/* One ray per node. --a is the node's angle; the template sets it inline so the
+   template owns the order and this file owns the geometry. */
+.orb__ray {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 2px;
+    width: calc(var(--orb-r) - var(--orb-ring));
+    margin-top: -1px;
+    background: linear-gradient(90deg,
+            color-mix(in srgb, var(--app-accent) 40%, var(--white)),
+            color-mix(in srgb, var(--app-accent) 10%, var(--white)));
+    transform-origin: 0 50%;
+    transform: rotate(var(--a)) translateX(var(--orb-ring));
+}
+
+.orb__dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 11px;
+    margin: -5.5px 0 0 -5.5px;
+    background: var(--app-accent);
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    transform-origin: 50% 50%;
+    transform: rotate(var(--a)) translateX(var(--orb-ring)) rotate(calc(-1 * var(--a)));
+}
+
+/* The node is placed by the same angle and then pulled back onto its own centre.
+   It is never rotated - only its position comes from the angle. */
+.orb__node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--orb-node);
+    translate: -50% -50%;
+    margin-top: calc(sin(var(--a)) * var(--orb-r));
+    margin-left: calc(cos(var(--a)) * var(--orb-r));
+    display: grid;
+    gap: 3px;
+    padding: 13px 15px;
+    background: var(--white);
+    border: 1px solid var(--appx-line);
+    border-radius: 14px;
+    text-align: start;
+    text-decoration: none;
+    box-shadow: var(--sh-m);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.orb__node:hover {
+    border-color: color-mix(in srgb, var(--app-accent) 50%, var(--appx-line));
+    box-shadow: var(--sh-m);
+}
+
+.orb__node-t {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--appx-ink);
+    font-weight: 700;
+}
+
+.orb__node-t i {
+    color: var(--app-accent);
+    width: 1.15em;
+    text-align: center;
+    line-height: 1;
+    flex: none;
+}
+
+.orb__node-s {
+    color: var(--appx-slate);
+}
+
+/* Under the figure's own width a circle stops being a circle, so it becomes what
+   it always was underneath: a list of sectors and what the app does for each. */
+.orb-list {
+    display: none;
+}
+
+@media (max-width: 1120px) {
+    .orb {
+        --orb: 780px;
+        --orb-hub: 186px;
+        --orb-ring: 104px;
+        --orb-r: 288px;
+        --orb-node: 190px;
+    }
+}
+
+@media (max-width: 840px) {
+    .orb {
+        display: none;
+    }
+
+    .orb-list {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .orb-list .orb__node {
+        position: static;
+        width: auto;
+        translate: none;
+        margin: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .orb-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================================
+   Ghaith - the one button in the corner and the window it opens.
+   Markup and behaviour: js/shell/ai-agent.js.
+
+   Logical properties throughout, so the Arabic shell mirrors it with no rules
+   of its own. --ghx-side is where the page begins, measured by the script.
+   The window stands in the page's place: no gap, no shadow, no radius.
+   ========================================================================= */
+/* The dock: his card, the label under it, the hide button on the card's
+   inner corner - the one facing the page. */
+.ghx-dock {
+    position: fixed;
+    z-index: 99977;
+    inset-inline-end: 26px;
+    /* The same level in every size: no label under him any more, only the
+       AI tag on the card's edge. */
+    inset-block-end: 26px;
+    inline-size: 170px;
+    block-size: 212px;
+    transition: inline-size .45s cubic-bezier(.2, .8, .2, 1), block-size .45s cubic-bezier(.2, .8, .2, 1),
+        inset-block-end .45s cubic-bezier(.2, .8, .2, 1), opacity .2s, transform .3s;
+}
+
+body.ghx-open .ghx-dock {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+}
+
+/* HIS BUTTON IS HIM. He stands over a card of blue glass with his head above
+   its edge; the card cuts him at the chest, low enough for the logo on his
+   shirt to show. The label under the card says what he is for. */
+.ghx-launch {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ghx-card,
+.ghx-cut {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-radius: 26px;
+    transition: block-size .45s cubic-bezier(.2, .8, .2, 1), border-radius .45s, outline-color .2s;
+}
+
+/* Glass: what is behind shows through, blurred, under a blue tint, with a
+   light catching its edge. No shadow. */
+.ghx-card {
+    block-size: 143px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    outline: 1px solid rgba(37, 99, 235, .24);
+    outline-offset: -1px;
+    background: linear-gradient(155deg, rgba(236, 243, 255, .62) 0%, rgba(196, 216, 255, .5) 60%,
+        rgba(160, 192, 255, .55) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    backdrop-filter: blur(16px) saturate(170%);
+}
+
+.ghx-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(120deg, rgba(255, 255, 255, .75) 0%, rgba(255, 255, 255, 0) 32%,
+        rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .35) 100%);
+    pointer-events: none;
+}
+
+/* As tall as he is: only its bottom corners are the card's. */
+.ghx-cut {
+    block-size: 100%;
+    overflow: hidden;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+}
+
+.ghx-cut img {
+    position: absolute;
+    left: 50%;
+    bottom: -3px;
+    inline-size: 196px;
+    block-size: 196px;
+    max-inline-size: none;
+    translate: -50% 0;
+    transition: inline-size .45s cubic-bezier(.2, .8, .2, 1), block-size .45s cubic-bezier(.2, .8, .2, 1), bottom .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* HIS LIT EYES: the same photograph with his eyes lit, over his own. It
+   fades in when he looks up to speak (is-looking), breathes slowly while his
+   line waits, and lights for a moment whenever a visitor points at him. */
+.ghx-cut .ghx-glow {
+    opacity: 0;
+    transition: opacity 1.2s cubic-bezier(.4, 0, .2, 1), inline-size .45s cubic-bezier(.2, .8, .2, 1),
+        block-size .45s cubic-bezier(.2, .8, .2, 1), bottom .45s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+}
+
+.ghx-launch:hover .ghx-glow,
+.ghx-dock.is-looking .ghx-glow {
+    opacity: 1;
+}
+
+.ghx-dock.is-teasing .ghx-glow {
+    animation: ghx-breathe 4.2s ease-in-out 1.2s infinite;
+}
+
+/* Pointing at him or at his line holds his gaze: no breathing then. */
+.ghx-dock.is-teasing:hover .ghx-glow {
+    animation: none;
+}
+
+@keyframes ghx-breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-cut .ghx-glow {
+        transition-duration: .01s;
+    }
+
+    .ghx-dock.is-teasing .ghx-glow {
+        animation: none;
+    }
+}
+
+.ghx-launch:hover .ghx-card {
+    outline-color: rgba(37, 99, 235, .42);
+}
+
+.ghx-launch:focus-visible {
+    outline: none;
+}
+
+.ghx-launch:focus-visible .ghx-card,
+.ghx-min:focus-visible,
+.ghx-say-go:focus-visible,
+.ghx-say-x:focus-visible,
+.ghx-say-ask:focus-visible,
+.ghx-x:focus-visible,
+.ghx-size:focus-visible,
+.ghx-send:focus-visible,
+.ghx-chip:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 3px;
+}
+
+/* The label: a word from him, under the card, pointing up at it. */
+.ghx-tag {
+    position: absolute;
+    left: 50%;
+    inset-block-end: -48px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--ink, #0b1120);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: opacity .25s, transform .3s, background .25s;
+}
+
+.ghx-tag::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    inline-size: 10px;
+    block-size: 10px;
+    margin-left: -5px;
+    border-radius: 2px;
+    background: inherit;
+    transform: rotate(45deg);
+}
+
+.ghx-tag i {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+/* He is working for this visitor while the window is closed. */
+body.ghx-working .ghx-tag i {
+    animation: ghx-pulse 1.4s ease-in-out infinite;
+}
+
+/* An answer came while the window was closed: the label turns blue until
+   the window is opened. */
+.ghx-launch.ghx-unread .ghx-tag {
+    background: var(--btn-bg, #2563eb);
+}
+
+.ghx-dock.is-small .ghx-launch.ghx-unread .ghx-card {
+    outline: 2px solid var(--btn-bg, #2563eb);
+}
+
+@keyframes ghx-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+/* Shrinks him to his face. It sits on the card's inner corner, half on it,
+   69px down (212 - 143) less half its size; on the small button the same
+   button, arrows turned out, brings him back. One size, one stroke. */
+.ghx-min {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 53px;
+    inset-inline-start: -16px;
+    display: grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink, #0b1120);
+    color: #fff;
+    cursor: pointer;
+    transition: inset-block-start .45s cubic-bezier(.2, .8, .2, 1), inset-inline-start .45s cubic-bezier(.2, .8, .2, 1),
+        opacity .25s, background .2s;
+}
+
+.ghx-min:hover {
+    background: #1e293b;
+}
+
+/* The two arrows sit on each other and trade places with a turn, so the
+   button never blinks from one icon to the other. */
+.ghx-min svg {
+    position: absolute;
+    transition: opacity .25s, transform .4s cubic-bezier(.2, .8, .2, 1);
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ghx-min-out {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.6);
+}
+
+.ghx-dock.is-small {
+    inset-block-end: 26px;
+    inline-size: 80px;
+    block-size: 100px;
+}
+
+.ghx-dock.is-small .ghx-card {
+    block-size: 70px;
+    border: 1px solid rgba(96, 165, 250, .22);
+    /* The same rounded block of glass as his picture inside the window. */
+    border-radius: 18px;
+    /* Light-blue glass, to go with his navy suit: the page shows through,
+       softened, and the circle sits above it. */
+    background: linear-gradient(160deg, rgba(191, 219, 254, .55), rgba(96, 165, 250, .32));
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    box-shadow: 0 10px 22px -10px rgba(15, 26, 51, .38),
+        0 3px 6px -2px rgba(15, 26, 51, .10);
+}
+
+/* His head, above the circle, casts the same soft shadow downward. */
+.ghx-dock.is-small .ghx-cut img {
+    filter: drop-shadow(0 6px 6px rgba(15, 26, 51, .16));
+}
+
+/* The bottom half of the cut is the circle's; above it his hair is free. */
+.ghx-dock.is-small .ghx-cut {
+    border-radius: 0 0 18px 18px;
+}
+
+.ghx-dock.is-small .ghx-cut img {
+    inline-size: 104px;
+    block-size: 104px;
+    bottom: -6px;
+}
+
+.ghx-dock.is-small .ghx-tag {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+}
+
+/* On the small button the plus is always in view: bringing him back is one
+   click on something you can see, and it opens his window too. */
+/* The small button is only his face: no enlarge button beside it. (The rules
+   below still place it, for a visitor who has the big one and shrinks it.) */
+.ghx-dock.is-small .ghx-min {
+    display: none;
+}
+
+/* Below his far shoulder, half off the circle and clear of his face.
+   A size down for the small circle. */
+.ghx-dock.is-small .ghx-min {
+    inset-block-start: auto;
+    inset-inline-start: auto;
+    inset-block-end: -18px;
+    inset-inline-end: -17px;
+    inline-size: 26px;
+    block-size: 26px;
+}
+
+/* In Arabic the button sits on the other corner, and its arrows turn with
+   it: in both languages they point the same way relative to him. */
+[dir="rtl"] .ghx-dock.is-small .ghx-min {
+    scale: -1 1;
+}
+
+.ghx-dock.is-small .ghx-min-in {
+    opacity: 0;
+    transform: rotate(90deg) scale(.6);
+}
+
+.ghx-dock.is-small .ghx-min-out {
+    opacity: 1;
+    transform: none;
+}
+
+/* HE SPEAKS FIRST: one line from him, once a visit, in the label's place. */
+/* HIS LINE sits above him, its tip pointing at his head: who he is, one
+   line for the page the visitor is on, and two questions to ask him. */
+.ghx-say {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: calc(100% + 16px);
+    display: grid;
+    gap: 10px;
+    inline-size: 268px;
+    max-inline-size: calc(100vw - 32px);
+    padding-block-end: 14px;
+    /* Dark, like the AI mark on his button: his line reads as his, not as
+       one more white card of the page under it. */
+    border: 1px solid #24304a;
+    border-radius: 18px;
+    /* Darkest behind his name, easing lighter down to the questions. */
+    background: linear-gradient(180deg, #0b1120 0, #0b1120 34px, #182339 100%);
+    box-shadow: 0 22px 50px rgba(2, 6, 23, .45), 0 4px 14px rgba(2, 6, 23, .25);
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ghx-dock.is-teasing .ghx-say {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.ghx-dock.is-teasing .ghx-tag {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.ghx-say::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 30px;
+    bottom: -7px;
+    inline-size: 14px;
+    block-size: 14px;
+    border-right: 1px solid #24304a;
+    border-bottom: 1px solid #24304a;
+    border-radius: 0 0 3px 0;
+    background: #182339;
+    transform: rotate(45deg);
+}
+
+.ghx-say-go {
+    display: grid;
+    gap: 12px;
+    padding-block: 14px 0;
+    padding-inline: 16px 44px;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: none;
+    font: inherit;
+    color: #f8fafc;
+    text-align: start;
+    cursor: pointer;
+}
+
+.ghx-say-who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* His name breathes with the same slow light as «thinking…» in the window
+   (ghx-light-text), slower and softer: alive, never busy. */
+.ghx-say-who b {
+    --far: 0%;
+    --near: 100%;
+    color: transparent;
+    background-image: linear-gradient(90deg, #c3cddb 0, #c3cddb 34%, #ffffff 50%, #c3cddb 66%, #c3cddb 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ghx-light-text 6.5s ease-in-out infinite;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -.005em;
+    line-height: 1.4;
+}
+
+/* What he is, as a mark: blue glass on the dark card, so it never reads as
+   one of the questions below it. */
+.ghx-say-role {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(59, 130, 246, .18);
+    box-shadow: inset 0 0 0 1px rgba(147, 197, 253, .25);
+    color: #dbeafe;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+
+.ghx-say-role span {
+    color: #93c5fd;
+    font-weight: 700;
+}
+
+[dir="rtl"] .ghx-say-who b {
+    --far: 100%;
+    --near: 0%;
+}
+
+/* His line and its questions come in after him, once, as the card opens. */
+@keyframes ghx-say-rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.ghx-dock.is-teasing .ghx-say-line {
+    animation: ghx-say-rise .5s ease .4s both;
+}
+
+.ghx-dock.is-teasing .ghx-say-ask {
+    animation: ghx-say-rise .45s ease .6s both;
+}
+
+.ghx-dock.is-teasing .ghx-say-ask + .ghx-say-ask {
+    animation-delay: .75s;
+}
+
+.ghx-say-line {
+    font-size: 13.75px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #a9b5c7;
+    text-wrap: balance;
+}
+
+.ghx-say-asks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-inline: 16px;
+}
+
+.ghx-say-asks:empty {
+    display: none;
+}
+
+.ghx-say-ask {
+    padding: 7px 11px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    color: #c3cddb;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ghx-say-ask:hover {
+    border-color: rgba(147, 197, 253, .45);
+    background: rgba(59, 130, 246, .22);
+    color: #fff;
+}
+
+.ghx-say-x {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.ghx-say-x:hover {
+    background: rgba(255, 255, 255, .08);
+    color: #e2e8f0;
+}
+
+.ghx-say-x svg {
+    inline-size: 12px;
+    block-size: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* No name under him in any size: the AI mark on the card's edge says what
+   he is. */
+.ghx-dock .ghx-tag {
+    display: none;
+}
+
+/* Its white border carries one short streak of the site's blue, turning
+   slowly round it: alive, never busy. */
+@property --ghx-ai-a {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes ghx-ai-turn {
+    to { --ghx-ai-a: 360deg; }
+}
+
+.ghx-dock .ghx-ai {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: -9px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    block-size: 21px;
+    padding: 0 11px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1e293b, #0b1120) padding-box,
+        conic-gradient(from var(--ghx-ai-a), rgba(255, 255, 255, .9) 0deg, rgba(255, 255, 255, .9) 250deg,
+            #93c5fd 300deg, #3b82f6 335deg, rgba(255, 255, 255, .9) 360deg) border-box;
+    animation: ghx-ai-turn 6s linear infinite;
+    color: #fff;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .14em;
+    text-indent: .14em;
+    box-shadow: 0 2px 6px rgba(11, 17, 32, .22);
+}
+
+@media (max-width: 600px) {
+    /* On a phone he is the small button, at the same size as anywhere else. */
+    .ghx-dock {
+        inset-inline-end: 20px;
+        inset-block-end: 20px;
+    }
+
+    .ghx-say {
+        max-inline-size: calc(100vw - 32px);
+    }
+
+    .ghx-say-go {
+        padding-block-start: 12px;
+    }
+}
+
+/* His face in the header and beside each answer: a crop of its own. */
+.ghx-av,
+.ghx-row-av {
+    display: block;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--blue-l, #eff6ff);
+}
+
+.ghx-av img,
+.ghx-row-av img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ghx-win {
+    position: fixed;
+    z-index: 99979;
+    inset-block: var(--ghx-top, 0px) 0;
+    inset-inline: var(--ghx-side, 0px) 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s, transform .35s cubic-bezier(.16, 1, .3, 1), visibility 0s .35s,
+        inset-inline-start var(--mnx-ease, .4s cubic-bezier(.16, 1, .3, 1));
+}
+
+/* The window stands where the page stood, so the rail and the drawer keep
+   their place above it: the drawer peeks out over the conversation on hover,
+   exactly as it does over a page. */
+body.ghx-open.ghx-full .mnx-rail {
+    z-index: 99982;
+}
+
+body.ghx-open.ghx-full .mnx-drawer {
+    z-index: 99981;
+}
+
+/* ONE DRAWER SWITCH. The window's header lies over the top bar; instead of a
+   second button that would have to be kept identical, the top bar is lifted
+   above the window with everything in it hidden except its own switch. What
+   shows in the window's header is the real button, in its real place. */
+/* #mnxApp in the selector on purpose: the shell tints the top bar while the
+   drawer is out with a three-class rule, and this has to outrank it. */
+body.ghx-open.ghx-full #mnxApp .mnx-topbar {
+    z-index: 99980;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+body.ghx-open.ghx-full #mnxApp .mnx-topbar * {
+    visibility: hidden;
+}
+
+body.ghx-open.ghx-full #mnxApp .mnx-topbar #mnxToggleBtn,
+body.ghx-open.ghx-full #mnxApp .mnx-topbar #mnxToggleBtn * {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+body.ghx-open .ghx-win {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .25s, transform .35s cubic-bezier(.16, 1, .3, 1), visibility 0s,
+        inset-inline-start var(--mnx-ease, .4s cubic-bezier(.16, 1, .3, 1));
+}
+
+/* The same bar as the drawer's and the top bar's: one height, one rule under
+   it, one inset - so the line runs unbroken from the drawer across the window. */
+.ghx-head {
+    flex: none;
+    box-sizing: border-box;
+    block-size: var(--mnx-topbar, 60px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-inline: var(--ghx-switch, 20px) 20px;
+    border-block-end: 1px solid var(--mnx-border, #e2e8f0);
+}
+
+.ghx-av {
+    inline-size: 40px;
+    block-size: 40px;
+    flex: none;
+}
+
+.ghx-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink, #0b1120);
+}
+
+.ghx-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: #64748b;
+}
+
+.ghx-sub b {
+    font-weight: 600;
+    color: #2563eb;
+}
+
+/* He is here: the green dot sits on his picture, as it does on his button. */
+.ghx-here {
+    position: relative;
+    flex: none;
+}
+
+.ghx-here::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -1px;
+    inset-block-end: -1px;
+    inline-size: 11px;
+    block-size: 11px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid #fff;
+}
+
+/* New chat: there only once something has been said. */
+.ghx-new {
+    display: none;
+    margin-inline-start: auto;
+    block-size: 36px;
+    align-items: center;
+    gap: 7px;
+    padding-inline: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #334155;
+    cursor: pointer;
+}
+
+.ghx-talking .ghx-new {
+    display: flex;
+}
+
+.ghx-new:hover {
+    border-color: var(--btn-bg, #2563eb);
+    color: var(--btn-bg, #2563eb);
+}
+
+/* ONE GROUP AT THE END OF THE BAR. New chat, the size switch and close stand
+   together, the bar's own gap between them. Whichever of them comes first
+   takes the free space before it; the ones after it take none. */
+.ghx-size {
+    margin-inline-start: auto;
+    inline-size: 36px;
+    block-size: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.ghx-size[hidden] {
+    display: none;
+}
+
+.ghx-size svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: #475569;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ghx-size:hover {
+    border-color: var(--btn-bg, #2563eb);
+}
+
+.ghx-size:hover svg {
+    stroke: var(--btn-bg, #2563eb);
+}
+
+.ghx-size .ghx-size-in,
+.ghx-size.is-wide .ghx-size-out {
+    display: none;
+}
+
+.ghx-size.is-wide .ghx-size-in {
+    display: block;
+}
+
+.ghx-talking .ghx-new + .ghx-size,
+.ghx-size:not([hidden]) + .ghx-x,
+.ghx-talking .ghx-size[hidden] + .ghx-x {
+    margin-inline-start: 0;
+}
+
+/* The header keeps to one line at any width: his name and role never wrap,
+   they shorten. On a phone "new chat" is its icon alone - the label is what
+   pushed the name onto three lines. */
+.ghx-id {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+}
+
+.ghx-name,
+.ghx-sub {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+    .ghx-new {
+        inline-size: 36px;
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .ghx-new span {
+        display: none;
+    }
+}
+
+/* THE SMALL WINDOW. On a screen with room to spare Ghaith opens in the corner
+   his button stood in, and the page stays in view and in use behind him. Its
+   size follows the screen: a third of the width within sensible limits, and
+   as tall as the screen allows. The script puts ghx-full on the body when
+   the window should take the page instead - on a small screen always, on a
+   large one when the visitor asks for it. */
+/* While the pointer rests on the small window, the page behind it steps back.
+   Same layer as the window and placed just before it in the app shell, so the
+   window stays above it. Never with the full window or on a small screen. */
+.ghx-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 99979;
+    background: rgba(15, 23, 42, .22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .42s cubic-bezier(.22, .61, .36, 1);
+}
+
+body.ghx-open:not(.ghx-full) .ghx-veil.is-on {
+    opacity: 1;
+}
+
+/* The small window's size and its distance from the edges. Named because a
+   page's modal makes room for the window from the same numbers
+   (mani-home-ltr.css, .app-modal-overlay). */
+:root {
+    --ghx-win-w: clamp(440px, 32vw, 560px);
+    --ghx-win-gap: 20px;
+}
+
+body:not(.ghx-full) .ghx-win {
+    inset-block: auto var(--ghx-win-gap);
+    inset-inline: auto var(--ghx-win-gap);
+    inline-size: var(--ghx-win-w);
+    block-size: min(780px, calc(100vh - 40px));
+    block-size: min(780px, calc(100dvh - 40px));
+    border: 1px solid var(--mnx-border, #e2e8f0);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .07);
+}
+
+body:not(.ghx-full) .ghx-win::before {
+    display: none;
+}
+
+body:not(.ghx-full) .ghx-head {
+    padding-inline: 16px;
+}
+
+body:not(.ghx-full) .ghx-log {
+    padding: 20px;
+}
+
+.ghx-new svg {
+    inline-size: 17px;
+    block-size: 17px;
+    fill: none;
+    stroke: #475569;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ghx-new:hover svg {
+    stroke: var(--btn-bg, #2563eb);
+}
+
+.ghx-new:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 3px;
+}
+
+.ghx-x {
+    margin-inline-start: auto;
+    inline-size: 36px;
+    block-size: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.ghx-x svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: none;
+    stroke: #475569;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.ghx-log {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px max(18px, calc((100% - 760px) / 2));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* The grid is a texture for the empty margins, not a sheet under the words:
+   it is there at the two edges and fades to nothing before it reaches the
+   column the conversation is read in. It sits behind the window's contents
+   and does not scroll with them. */
+.ghx-win::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(148, 163, 184, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .09) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 26%, transparent 74%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0, transparent 26%, transparent 74%, #000 100%);
+}
+
+.ghx-win > * {
+    position: relative;
+    z-index: 1;
+}
+
+.ghx-head,
+.ghx-foot,
+.ghx-note {
+    background: #fff;
+}
+
+.ghx-hello {
+    margin: auto;
+    max-inline-size: 560px;
+    text-align: center;
+}
+
+.ghx-hello h3 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+    line-height: var(--lh-head, 1.15);
+    color: var(--ink, #0b1120);
+}
+
+.ghx-hello p {
+    margin: 0 0 18px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #475569;
+}
+
+/* The voice note: HE speaks it. His face is the play button, the ring
+   around it fills as he talks, and the language of the note sits beside it,
+   both named (EN | ع). One quiet pill, no shadow, the height of a chip. */
+.ghx-voice {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 auto 18px;
+    padding-block: 5px;
+    padding-inline: 5px 12px;
+    border: 1px solid #e3e8f2;
+    border-radius: 999px;
+    background: #fff;
+    transition: border-color .2s, background-color .2s;
+}
+
+.ghx-voice:hover {
+    border-color: #bfd0fb;
+    background: #fafcff;
+}
+
+.ghx-play-area {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.ghx-voice-av {
+    position: relative;
+    flex: none;
+    inline-size: 36px;
+    block-size: 36px;
+    padding: 2px;
+    border-radius: 50%;
+    background: conic-gradient(var(--btn-bg, #2563eb) var(--p, 0%), #dbe4f8 0);
+}
+
+.ghx-voice-av img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    object-fit: cover;
+    background: #eef2fb;
+}
+
+.ghx-play {
+    position: absolute;
+    inset-inline-end: -3px;
+    inset-block-end: -3px;
+    display: grid;
+    place-items: center;
+    inline-size: 16px;
+    block-size: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--btn-bg, #2563eb);
+}
+
+.ghx-play svg {
+    inline-size: 7px;
+    block-size: 7px;
+    fill: #fff;
+}
+
+.ghx-voice-tx {
+    display: block;
+    line-height: 1.25;
+}
+
+.ghx-voice-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink, #0b1120);
+    white-space: nowrap;
+}
+
+.ghx-voice-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: 1px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.ghx-time {
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* While he talks: a small live equaliser beside the time. */
+.ghx-eq {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    block-size: 10px;
+}
+
+.ghx-eq i {
+    inline-size: 2px;
+    border-radius: 2px;
+    background: var(--btn-bg, #2563eb);
+    animation: ghx-eq .9s ease-in-out infinite;
+}
+
+.ghx-eq i:nth-child(2) { animation-delay: .15s; }
+.ghx-eq i:nth-child(3) { animation-delay: .3s; }
+.ghx-eq i:nth-child(4) { animation-delay: .45s; }
+
+@keyframes ghx-eq {
+    0%, 100% { block-size: 3px; }
+    50% { block-size: 10px; }
+}
+
+.ghx-voice.is-playing .ghx-eq {
+    display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-eq i { animation: none; block-size: 6px; }
+}
+
+/* The note's language, both named: the one playing is lit. */
+.ghx-langs {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 999px;
+    background: #f2f4f7;
+}
+
+.ghx-langs button {
+    min-inline-size: 26px;
+    padding: 3px 8px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #98a2b3;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: color .2s, background-color .2s;
+}
+
+.ghx-langs button.is-on {
+    background: #fff;
+    color: #1d4ed8;
+    box-shadow: 0 0 0 1px #dbe4f8;
+}
+
+.ghx-langs button.is-near:not(.is-on) {
+    color: #2563eb;
+}
+
+.ghx-play-area:focus-visible,
+.ghx-langs button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.ghx-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ghx-chip {
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 10px 14px;
+    border: 1px solid #dbe3ef;
+    border-radius: 999px;
+    background: #fff;
+    color: #1e293b;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+}
+
+.ghx-chip:hover {
+    border-color: var(--btn-bg, #2563eb);
+    color: var(--btn-bg, #2563eb);
+}
+
+.ghx-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.ghx-row-me {
+    justify-content: flex-end;
+}
+
+.ghx-row-av {
+    flex: none;
+    inline-size: 30px;
+    block-size: 30px;
+}
+
+/* His answers are the long ones, so they are the quiet ones: regular weight,
+   a hairline border, room only where the text needs it. */
+/* The chat writes both languages in one face family on either site: Latin in
+   the site's face, Arabic in IBM Plex Sans Arabic - never a face the device
+   happens to have. */
+.ghx-win,
+.ghx-dock {
+    font-family: "Circular Illo", "IBM Plex Sans Arabic", sans-serif;
+}
+
+/* Arabic letters read smaller than Latin at the same size: an answer in
+   Arabic is set a size up, with the room Arabic needs between lines. */
+.ghx-bubble[lang="ar"] {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.ghx-bubble {
+    max-inline-size: min(78%, 620px);
+    padding: 9px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    color: #1e293b;
+    background: #fff;
+    border: 1px solid #eef2f7;
+    border-end-start-radius: 5px;
+}
+
+.ghx-row-me .ghx-bubble {
+    font-weight: 500;
+    white-space: pre-wrap;
+}
+
+/* What the visitor wrote: a quiet tinted frame, not a block of solid colour.
+   Long messages stay easy on the eye, and the only saturated blue left in the
+   conversation is the thing to press. */
+.ghx-row-me .ghx-bubble {
+    color: var(--ink, #0b1120);
+    background: var(--blue-l, #eff6ff);
+    border-color: var(--blue-xl, #dbeafe);
+    border-end-start-radius: 16px;
+    border-end-end-radius: 5px;
+}
+
+.ghx-link-wa,
+.ghx-link-in,
+.ghx-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+}
+
+/* A link looks like what it opens (ai-agent.js link()). WhatsApp says so
+   with its mark on a quiet button: a bright green beside the blue button
+   tires the eye and pulls it away from the one action that matters. */
+.ghx-link-wa {
+    margin-block-start: 6px;
+    background: #eef2f7;
+    color: var(--ink, #0b1120);
+}
+
+.ghx-link-wa:hover {
+    background: #e2e8f0;
+}
+
+.ghx-wa {
+    flex: none;
+    inline-size: 15px;
+    block-size: 15px;
+    fill: #1f9d55;
+}
+
+.ghx-link-in {
+    margin-block-start: 6px;
+    border: 1px solid rgba(10, 102, 194, .35);
+    background: #fff;
+    color: #0a66c2;
+    transition: background .2s, border-color .2s;
+}
+
+.ghx-link-in:hover {
+    border-color: #0a66c2;
+    background: rgba(10, 102, 194, .06);
+}
+
+.ghx-link-in {
+    gap: 10px;
+}
+
+/* LinkedIn's own wordmark, in its blue. */
+.ghx-link-in svg {
+    flex: none;
+    inline-size: 64px;
+    block-size: 16px;
+    fill: currentColor;
+}
+
+.ghx-link-in span {
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid rgba(10, 102, 194, .25);
+    color: var(--ink, #0b1120);
+}
+
+/* Any other page: a link in the sentence, not a button. */
+.ghx-link-web {
+    color: var(--btn-bg, #2563eb);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+}
+
+/* The next step, under the answer. */
+.ghx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: 10px;
+}
+
+.ghx-action {
+    background: linear-gradient(180deg, var(--btn-grad-top, #0052ff), var(--btn-grad-bot, #003bcc));
+    transition: box-shadow .2s, transform .2s;
+}
+
+.ghx-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -8px rgba(0, 59, 204, .7);
+}
+
+.ghx-action-sales,
+.ghx-action-support {
+    background: #eef2f7;
+    color: var(--ink, #0b1120);
+}
+
+/* Ghaith on WhatsApp: the one button that is an AI (ai-agent.js, kind "ghaith") -
+   a ring of colour turning slowly, his spark with WhatsApp's mark on it. The
+   demo dialog's limit step draws the same one (mani-home .dr-ghaith). */
+@property --ghx-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ghx-action.ghx-ai {
+    display: inline-flex;
+    padding: 2.5px;
+    border-radius: 999px;
+    background: conic-gradient(from var(--ghx-a), #22d3ee, #6366f1, #a855f7, #22c55e, #22d3ee);
+    animation: ghx-ai-spin 4s linear infinite;
+    box-shadow: 0 10px 26px -12px rgba(99, 102, 241, .65);
+}
+.ghx-action.ghx-ai:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -10px rgba(99, 102, 241, .75); }
+@keyframes ghx-ai-spin { to { --ghx-a: 360deg; } }
+.ghx-ai-in {
+    display: flex; align-items: center; gap: 11px;
+    padding: 8px 16px 8px 10px; border-radius: 999px; background: #0f172a; color: #fff;
+}
+.ghx-ai-ic {
+    position: relative; width: 32px; height: 32px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, #6366f1, #312e81);
+}
+.ghx-ai-ic .ghx-spark { width: 17px; height: 17px; fill: #fff; animation: ghx-ai-twinkle 2.6s ease-in-out infinite; }
+@keyframes ghx-ai-twinkle { 50% { transform: scale(.82) rotate(20deg); } }
+.ghx-ai-wa {
+    position: absolute; bottom: -3px; inset-inline-start: -3px; width: 16px; height: 16px; border-radius: 50%;
+    display: grid; place-items: center; background: #22c55e; border: 2px solid #0f172a;
+}
+.ghx-ai-wa .ghx-wa { width: 10px; height: 10px; fill: #fff; margin: 0; }
+.ghx-ai-t { display: flex; flex-direction: column; line-height: 1.3; text-align: start; }
+.ghx-ai-t b { font-size: .92rem; font-weight: 800; }
+.ghx-ai-t small { font-size: .68rem; font-weight: 600; color: #a5b4fc; }
+@media (prefers-reduced-motion: reduce) {
+    .ghx-action.ghx-ai, .ghx-ai-ic .ghx-spark { animation: none; }
+}
+
+/* The demo is the quiet alternative to the trial, as on the home page; a
+   new chat, suggested when a chat has grown long, is as quiet. */
+.ghx-action-fresh {
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ghx-action-demo,
+.ghx-action-fresh {
+    background: #e6eaf1;
+    color: #0f172a;
+}
+
+.ghx-action-demo:hover,
+.ghx-action-fresh:hover {
+    background: #d9dfe9;
+    box-shadow: none;
+}
+
+.ghx-action-sales:hover,
+.ghx-action-support:hover {
+    background: #e2e8f0;
+    box-shadow: none;
+}
+
+/* His questions in a WhatsApp verification («is this your number?»): the
+   answers as buttons that reply for them - quiet, like a chip. The hotline
+   is a call, beside the WhatsApp teams. */
+.ghx-action-reply {
+    border: 1px solid #cdd6e4;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ghx-action-reply:hover {
+    background: #f1f5f9;
+    box-shadow: none;
+}
+
+/* «Link with WhatsApp» under Ghaith's verification steps: WhatsApp's own green. */
+.ghx-action-walink {
+    background: #1fa855;
+    color: #fff;
+}
+
+.ghx-action-walink:hover {
+    background: #178a45;
+    color: #fff;
+}
+
+.ghx-action-hotline,
+.ghx-action-management {
+    background: #eef2f7;
+    color: var(--ink, #0b1120);
+}
+
+.ghx-action-hotline:hover,
+.ghx-action-management:hover {
+    background: #e2e8f0;
+    box-shadow: none;
+}
+
+/* Waiting for the first word: no bubble, just a line of text with light
+   moving across it, and a slow ring around his face. */
+.ghx-steps {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-inline-size: min(78%, 560px);
+    margin-inline-start: 38px;
+    padding: 10px 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.ghx-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #334155;
+    animation: ghx-step-in .25s ease-out both;
+}
+
+.ghx-step.is-run span:last-child {
+    color: transparent;
+    background-image: linear-gradient(90deg, #94a3b8 0, #94a3b8 40%, var(--ink, #0b1120) 50%, #94a3b8 60%, #94a3b8 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ghx-light-text 2.2s linear infinite;
+}
+
+.ghx-step-spin {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    margin-block-start: 3px;
+    border: 2.2px solid #dbeafe;
+    border-block-start-color: var(--btn-bg, #2563eb);
+    border-radius: 50%;
+    animation: ghx-step-spin .8s linear infinite;
+}
+
+.ghx-tick {
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+    margin-block-start: 2px;
+    fill: none;
+    stroke: #16a34a;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ghx-steps.is-folded {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.ghx-steps.is-folded .ghx-step {
+    display: none;
+}
+
+.ghx-steps.is-folded.is-open {
+    padding: 10px 13px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+.ghx-steps.is-folded.is-open .ghx-step {
+    display: flex;
+}
+
+.ghx-steps-fold {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 32px;
+    padding: 4px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    color: #475569;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: start;
+    cursor: pointer;
+}
+
+.ghx-steps-fold:hover {
+    border-color: #cbd5e1;
+    color: var(--ink, #0b1120);
+}
+
+.ghx-steps-fold:focus-visible {
+    outline: 2px solid var(--btn-bg, #2563eb);
+    outline-offset: 2px;
+}
+
+@keyframes ghx-step-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes ghx-step-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-step,
+    .ghx-step-spin,
+    .ghx-step.is-run span:last-child {
+        animation: none;
+    }
+    .ghx-step.is-run span:last-child {
+        color: #475569;
+        background: none;
+    }
+}
+
+.ghx-bubble.ghx-typing {
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+}
+
+/* ONE LIGHT. It crosses the words to his face, runs once round it as a
+   border, and goes back the way it came. The two animations share one clock:
+   the words rest while the ring turns, and the ring is dark while the light
+   is on the words. --far / --near are the two ends of the text; --from / --to
+   make the ring start at the side the light arrives from. */
+.ghx-think {
+    font-size: 14px;
+    font-weight: 500;
+    color: transparent;
+    background-image: linear-gradient(90deg, #94a3b8 0, #94a3b8 40%, var(--ink, #0b1120) 50%, #94a3b8 60%, #94a3b8 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: ghx-light-text 3.4s linear infinite;
+}
+
+.ghx-row:has(.ghx-typing) {
+    --far: 0%;
+    --near: 100%;
+    --from: 90deg;
+    --to: -270deg;
+}
+
+[dir="rtl"] .ghx-row:has(.ghx-typing) {
+    --far: 100%;
+    --near: 0%;
+    --from: -90deg;
+    --to: 270deg;
+}
+
+/* The face clips itself to a circle, so the frame around it may show. */
+.ghx-row:has(.ghx-typing) .ghx-row-av {
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px #e8eef7;
+}
+
+.ghx-row:has(.ghx-typing) .ghx-row-av::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: conic-gradient(transparent 0 62%, #93c5fd 80%, var(--btn-bg, #2563eb) 94%, var(--ink, #0b1120) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: ghx-light-ring 3.4s linear infinite;
+}
+
+@keyframes ghx-light-text {
+    0% { background-position: var(--far) 0; }
+    32% { background-position: var(--near) 0; }
+    68% { background-position: var(--near) 0; }
+    100% { background-position: var(--far) 0; }
+}
+
+@keyframes ghx-light-ring {
+    0%, 31% { opacity: 0; transform: rotate(var(--from)); }
+    33% { opacity: 1; transform: rotate(var(--from)); }
+    67% { opacity: 1; transform: rotate(var(--to)); }
+    69%, 100% { opacity: 0; transform: rotate(var(--to)); }
+}
+
+.ghx-foot {
+    display: flex;
+    gap: 10px;
+    padding: 12px max(18px, calc((100% - 760px) / 2));
+    border-block-start: 1px solid #eef2f7;
+}
+
+/* ONE FIELD. The box is what looks like the input: the text, the character
+   count and the send key all live inside it, and the key stands the same
+   distance from the box's top, bottom and end. It grows with the text, and
+   the key stays at the bottom, by the last line. */
+.ghx-box {
+    flex: 1;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    min-block-size: 48px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding-block: 5px;
+    padding-inline: 14px 8px;
+    border: 1px solid #dbe3ef;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.ghx-box:focus-within {
+    border-color: var(--btn-bg, #2563eb);
+    box-shadow: var(--ring, 0 0 0 3px rgba(37, 99, 235, .14));
+}
+
+/* «تفكير أعمق»: a quiet switch under the text, off by default and for one
+   message at a time. On, the box takes the light-blue glass of his card and
+   a short line says what it costs: a few seconds more. */
+.ghx-box {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    min-block-size: 0;
+    padding-block: 10px 8px;
+    padding-inline: 14px 10px;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+/* Two rows, as in any good chat: the words across the whole box, then the
+   tools at the start and the send button at the end, on one line. */
+.ghx-box .ghx-in {
+    order: 1;
+    flex: 1 1 100%;
+    block-size: auto;
+    min-block-size: 26px;
+    padding-block: 2px 4px;
+}
+
+.ghx-tools {
+    order: 2;
+    /* Whatever is left beside the counter and the send button, never more:
+       the line under the button shortens itself, the row never breaks. */
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
+    margin-inline-start: -4px;
+}
+
+.ghx-box .ghx-count {
+    order: 3;
+}
+
+.ghx-box .ghx-send {
+    order: 4;
+    inline-size: 32px;
+    block-size: 32px;
+    margin: 0;
+    border-radius: 10px;
+}
+
+/* Today's allowance: a small ring beside the send button, the number left
+   inside it. Quiet - the line under the box speaks only for the last three. */
+.ghx-quota {
+    order: 3;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 26px;
+    block-size: 26px;
+    color: #64748b;
+    font-size: 10.5px;
+    line-height: 1;
+    cursor: default;
+}
+
+.ghx-quota[hidden] {
+    display: none;
+}
+
+.ghx-quota svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-90deg);
+}
+
+.ghx-quota circle {
+    fill: none;
+    stroke-width: 2;
+}
+
+.ghx-quota-track {
+    stroke: #e2e8f0;
+}
+
+.ghx-quota-fill {
+    stroke: #60a5fa;
+    stroke-linecap: round;
+    stroke-dasharray: var(--left, 100) 100;
+    transition: stroke-dasharray .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ghx-quota b {
+    font-weight: 600;
+}
+
+.ghx-deep,
+.ghx-deep-again {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    block-size: 28px;
+    padding-inline: 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: transparent;
+    color: #64748b;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+
+.ghx-deep svg,
+.ghx-deep-again svg {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+}
+
+.ghx-deep:hover,
+.ghx-deep-again:hover {
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+    background: rgba(219, 234, 254, .4);
+}
+
+.ghx-deep[aria-pressed="true"] {
+    color: #1d4ed8;
+    border-color: rgba(96, 165, 250, .45);
+    background: linear-gradient(160deg, rgba(191, 219, 254, .7), rgba(147, 197, 253, .45));
+}
+
+.ghx-deep[aria-pressed="true"] svg {
+    fill: #60a5fa;
+    stroke: #2563eb;
+}
+
+.ghx-deep-hint {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+    color: #64748b;
+    opacity: 0;
+    transition: opacity .25s;
+    pointer-events: none;
+}
+
+.ghx-box.is-deep .ghx-deep-hint {
+    opacity: 1;
+}
+
+/* On a narrow screen the button says enough on its own. */
+@media (max-width: 340px) {
+    .ghx-deep-hint {
+        display: none;
+    }
+}
+
+.ghx-box.is-deep,
+.ghx-box.is-deep:focus-within {
+    border-color: rgba(96, 165, 250, .55);
+    box-shadow: 0 0 0 3px rgba(191, 219, 254, .45);
+}
+
+.ghx-deep-again {
+    display: flex;
+    margin-block-start: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-box,
+    .ghx-deep,
+    .ghx-deep-hint {
+        transition: none;
+    }
+}
+
+.ghx-in {
+    flex: 1;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    block-size: 36px;
+    max-block-size: 132px;
+    overflow-y: auto;
+    resize: none;
+    padding-block: 6px;
+    padding-inline: 0;
+    border: 0;
+    font: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--ink, #0b1120);
+    background: none;
+    outline: none;
+}
+
+/* Past its tallest the box scrolls: a thin quiet bar, and the lines fade
+   at the edges instead of being cut. */
+.ghx-in {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.ghx-in::-webkit-scrollbar {
+    inline-size: 4px;
+}
+
+.ghx-in::-webkit-scrollbar-track {
+    background: transparent;
+    margin-block: 6px;
+}
+
+.ghx-in::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: #cbd5e1;
+}
+
+.ghx-in::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.ghx-in.is-scroll {
+    padding-inline-end: 6px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+}
+
+/* The character count, once it matters, sits above the box's corner - the
+   writing keeps the box's whole width. */
+.ghx-box {
+    position: relative;
+}
+
+.ghx-count {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-end: 10px;
+    padding: 1px 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 11px;
+    line-height: 18px;
+    font-variant-numeric: tabular-nums;
+    color: #94a3b8;
+}
+
+.ghx-count:empty {
+    display: none;
+}
+
+.ghx-count.is-full {
+    color: var(--red, #ef4444);
+}
+
+/* THE SEND KEY is the Enter key, drawn: quiet while the box is empty, the
+   site's blue the moment there is something to send. */
+/* 30px, centred on the box's 36px line: its ring then stands 4px clear of
+   the border on every side. */
+.ghx-send {
+    inline-size: 30px;
+    block-size: 30px;
+    margin-block-end: 3px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #f1f5f9;
+    color: #94a3b8;
+    transition: background .25s ease, color .25s ease;
+}
+
+.ghx-box.has-text .ghx-send {
+    background: var(--btn-grad-top, #0052ff);
+    color: #fff;
+}
+
+.ghx-box.has-text .ghx-send:hover {
+    background: var(--btn-grad-bot, #003bcc);
+}
+
+.ghx-send:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.ghx-send svg {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* WHO FOUNDED AND RUNS MANAGELY: his photo and name under the answer that
+   names him - the same card as Ghaith's own, at a smaller size. */
+.ghx-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    inline-size: 208px;
+    margin: 12px 0 2px;
+    padding: 14px 14px 12px;
+    border: 1px solid rgba(37, 99, 235, .18);
+    border-radius: 22px;
+    background: linear-gradient(160deg, #f5f8ff 0%, #e3ebff 100%);
+    text-align: center;
+}
+
+.ghx-person img {
+    display: block;
+    inline-size: 112px;
+    block-size: 112px;
+    margin-block-end: 10px;
+    border: 1px solid rgba(37, 99, 235, .16);
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+.ghx-person b {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink, #0b1120);
+}
+
+.ghx-person span {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.ghx-person a {
+    margin-block-start: 8px;
+    padding: 5px 14px;
+    border: 1px solid #dbe3ef;
+    border-radius: 999px;
+    background: #fff;
+    color: #0a66c2;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ghx-person a:hover {
+    border-color: #0a66c2;
+}
+
+/* TODAY'S ALLOWANCE: a thin ring round the send button that empties with
+   each message, and - only for the last three - one line under the box. */
+.ghx-send {
+    position: relative;
+}
+
+.ghx-send .ghx-meter {
+    position: absolute;
+    inset-block-start: -4px;
+    inset-inline-start: -4px;
+    inline-size: 38px;
+    block-size: 38px;
+    overflow: visible;
+    pointer-events: none;
+    stroke: none;
+}
+
+.ghx-meter rect {
+    fill: none;
+    stroke-width: 2;
+}
+
+.ghx-meter-track {
+    stroke: #e2e8f0;
+}
+
+.ghx-meter-fill {
+    stroke: var(--btn-bg, #2563eb);
+    stroke-linecap: round;
+    stroke-dasharray: var(--left, 100) 100;
+    transition: stroke-dasharray .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ghx-send.is-spent .ghx-meter-fill {
+    opacity: 0;
+}
+
+.ghx-left {
+    margin: 0;
+    padding: 2px 18px 0;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.ghx-left[hidden] {
+    display: none;
+}
+
+.ghx-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--btn-bg, #2563eb);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ghx-more:hover {
+    text-decoration: underline;
+}
+
+.ghx-more:focus-visible {
+    outline: 2px solid var(--btn-bg, #2563eb);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.ghx-foot {
+    padding-block-end: 6px;
+}
+
+.ghx-note {
+    margin: 0;
+    padding: 0 18px 10px;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+.ghx-note a {
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: none;
+}
+
+.ghx-note a:hover {
+    color: var(--btn-bg, #2563eb);
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-dock,
+    .ghx-card,
+    .ghx-cut,
+    .ghx-cut img,
+    .ghx-tag,
+    .ghx-say,
+    .ghx-win,
+    body.ghx-open .ghx-win {
+        transition: none;
+    }
+
+    .ghx-veil {
+        transition: none;
+    }
+
+    .ghx-think,
+    .ghx-tag i,
+    .ghx-say-who b,
+    .ghx-dock.is-teasing .ghx-say-line,
+    .ghx-dock.is-teasing .ghx-say-ask,
+    .ghx-row:has(.ghx-typing) .ghx-row-av::before {
+        animation: none;
+    }
+
+    .ghx-say-who b {
+        color: #fff;
+        background: none;
+    }
+
+    .ghx-row:has(.ghx-typing) .ghx-row-av::before {
+        display: none;
+    }
+
+    .ghx-think {
+        color: #64748b;
+        background: none;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   RIGHT TO LEFT
+   The logical properties above mirror this page for Arabic by
+   themselves. What follows is what the Arabic page does differently
+   on purpose, not by mirroring.
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes mni-logo-scroll-rtl {
+   0% {
+      transform: translateX(0);
+   }
+
+   100% {
+      transform: translateX(50%);
+   }
+}
+
+[dir="rtl"] .mnx-logos-track {
+    animation: mni-logo-scroll-rtl 45s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VISITOR NOTICE
+   The card a person on the team sends to one visitor, and the veil
+   behind it. Same card as the voice note: same radius, shadow, footer
+   rule and tokens - two docked cards that do not match read as two
+   different products. The script (visitor-notice.js) only switches
+   classes and hands over one number, --lift.
+   ═══════════════════════════════════════════════════════════════ */
+
+#visitorNotice {
+    position: fixed;
+    z-index: 99990;
+    /* Raised above Ghaith's button when they share a corner (--lift). */
+    inset-block-end: var(--lift, 26px);
+    inset-inline-end: 26px;
+    inline-size: min(374px, calc(100vw - 40px));
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-l);
+    box-shadow: var(--sh-l);
+    font-family: inherit;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(20px) scale(.975);
+    transition: opacity .38s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+#visitorNotice.mnx-in {
+    opacity: 1;
+    transform: none;
+}
+
+#visitorNotice.mnx-out {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+    transition-duration: .20s;
+}
+
+/* Docked on the side away from the navigation rail, whatever the language. */
+#visitorNotice.is-dock-left {
+    left: 26px;
+    right: auto;
+}
+
+#visitorNotice.is-dock-right {
+    left: auto;
+    right: 26px;
+}
+
+/* The veil. The page stays readable and scrollable underneath - this is a
+   message, not a gate - but it goes soft so the card is the only sharp
+   thing on screen. */
+#visitorVeil {
+    position: fixed;
+    inset: 0;
+    z-index: 99989;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(11, 17, 32, .34);
+    -webkit-backdrop-filter: blur(7px) saturate(.85);
+    backdrop-filter: blur(7px) saturate(.85);
+    transition: opacity .55s ease;
+}
+
+#visitorVeil.mnx-in {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #visitorVeil {
+        background: rgba(11, 17, 32, .52);
+    }
+}
+
+/* center, not flex-start: the 46px avatar is taller than the name and meta
+   beside it, and flex-start left the text riding high against the circle it
+   is paired with. The close button opts back out: it belongs on the top edge. */
+#visitorNotice .mnx-nh {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 18px 0;
+}
+
+#visitorNotice .mnx-ava {
+    position: relative;
+    flex: none;
+    inline-size: 46px;
+    block-size: 46px;
+}
+
+#visitorNotice .mnx-ava img {
+    inline-size: 46px;
+    block-size: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+#visitorNotice .mnx-ava::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -2px;
+    inset-inline-start: -2px;
+    inline-size: 13px;
+    block-size: 13px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2.5px solid var(--white);
+    z-index: 2;
+}
+
+#visitorNotice .mnx-ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid var(--blue);
+    opacity: 0;
+    pointer-events: none;
+    animation: mnxRing 2.4s cubic-bezier(.16, 1, .3, 1) .6s 2;
+}
+
+@keyframes mnxRing {
+    0% { opacity: .55; transform: scale(.86); }
+    70% { opacity: 0; transform: scale(1.14); }
+    100% { opacity: 0; }
+}
+
+#visitorNotice .mnx-who {
+    flex: 1;
+    min-inline-size: 0;
+}
+
+#visitorNotice .mnx-nm {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#visitorNotice .mnx-vf {
+    inline-size: 14px;
+    block-size: 14px;
+    color: var(--blue);
+    flex: none;
+}
+
+#visitorNotice .mnx-mt {
+    font-size: var(--fs-2xs);
+    color: var(--silver);
+    margin-block-start: 2px;
+}
+
+#visitorNotice .mnx-x {
+    flex: none;
+    align-self: flex-start;
+    inline-size: 28px;
+    block-size: 28px;
+    border: 0;
+    background: transparent;
+    border-radius: 8px;
+    color: var(--silver);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+#visitorNotice .mnx-x:hover {
+    background: var(--snow);
+    color: var(--ink);
+}
+
+#visitorNotice .mnx-bd {
+    margin: 12px 0 0;
+    padding: 0 18px;
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+    color: var(--ink2);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-block-size: 220px;
+    overflow-y: auto;
+}
+
+/* Footer: replying is the whole point of the card, so it is the filled
+   button. Acknowledging is available without being urged. */
+#visitorNotice .mnx-ft {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding: 15px 18px 17px;
+    margin-block-start: 13px;
+    border-block-start: 1px solid var(--mist);
+}
+
+#visitorNotice .mnx-b {
+    flex: 1;
+    padding: 11px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    font-size: var(--fs-2xs);
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--white);
+    text-decoration: none;
+    line-height: 1.6;
+    display: block;
+    transition: background .15s;
+}
+
+#visitorNotice .mnx-b:hover {
+    background: var(--ink2);
+}
+
+#visitorNotice .mnx-g {
+    flex: none;
+    background: none;
+    border: 0;
+    color: var(--silver);
+    font-size: var(--fs-micro);
+    padding: 11px 12px;
+    white-space: nowrap;
+    transition: color .15s, background .15s;
+}
+
+#visitorNotice .mnx-g:hover {
+    color: var(--ink);
+    background: var(--snow);
+}
+
+#visitorNotice.mnx-in .mnx-nh {
+    animation: mnxRise .42s cubic-bezier(.16, 1, .3, 1) both .04s;
+}
+
+#visitorNotice.mnx-in .mnx-bd {
+    animation: mnxRise .42s cubic-bezier(.16, 1, .3, 1) both .10s;
+}
+
+#visitorNotice.mnx-in .mnx-ft {
+    animation: mnxRise .42s cubic-bezier(.16, 1, .3, 1) both .16s;
+}
+
+@keyframes mnxRise {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Each rule below repeats the selector it quiets, so it wins by coming
+   later, not by force. */
+@media (prefers-reduced-motion: reduce) {
+    #visitorNotice,
+    #visitorNotice.mnx-out,
+    #visitorVeil {
+        transition-duration: .01ms;
+    }
+
+    #visitorNotice.mnx-in .mnx-nh,
+    #visitorNotice.mnx-in .mnx-bd,
+    #visitorNotice.mnx-in .mnx-ft,
+    #visitorNotice .mnx-ring {
+        animation: none;
+    }
+}
+
+@media (max-width: 560px) {
+    #visitorNotice {
+        inset-inline: 12px;
+        inset-block-end: var(--lift, 14px);
+        inline-size: auto;
+    }
+}
+
+/* ============================================================================
+   NOTHING LEFT TODAY: the box and the suggestions give way to one line - when
+   he is back, a thin bar filling from the moment the messages ran out to the
+   renewal, and the sales team on WhatsApp.
+   ========================================================================== */
+.ghx-win.is-resting .ghx-chips,
+.ghx-win.is-resting .ghx-foot,
+.ghx-win.is-resting .ghx-left {
+    display: none;
+}
+
+.ghx-rest {
+    display: none;
+    gap: 8px;
+    margin: 0 16px 2px;
+}
+
+.ghx-win.is-resting .ghx-rest {
+    display: grid;
+    margin-block-end: 14px;
+}
+
+.ghx-rest-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    padding-inline-start: 12px;
+    overflow: hidden;
+    border: 1px solid #e1e8f7;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff, #f7f9ff);
+}
+
+.ghx-rest-row::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    block-size: 2px;
+    inline-size: calc(var(--p, 0) * 1%);
+    border-radius: 0 2px 2px 0;
+    background: #2563eb;
+    transition: inline-size .6s ease;
+}
+
+.ghx-rest-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 12px;
+    background: #eef3ff;
+    color: #2563eb;
+}
+
+.ghx-rest-icon svg {
+    inline-size: 20px;
+    block-size: 20px;
+}
+
+.ghx-rest-txt {
+    flex: 1;
+    min-inline-size: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.ghx-rest-txt b {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink, #0b1120);
+    font-variant-numeric: tabular-nums;
+}
+
+.ghx-rest-txt span {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+.ghx-rest-go {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #3b82f6, #2563eb);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.ghx-rest-go:hover {
+    background: linear-gradient(180deg, #2563eb, #1d4ed8);
+}
+
+.ghx-rest-go:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 3px;
+}
+
+.ghx-rest-go svg {
+    inline-size: 16px;
+    block-size: 16px;
+}
+
+.ghx-rest-more {
+    margin: 0;
+    justify-self: center;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+.ghx-rest-more button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #1d4ed8;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ghx-rest-more button:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .ghx-rest-go span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-rest-row::before {
+        transition: none;
+    }
+}
+
+/* ============================================================================
+   LINKS INSIDE AN ANSWER (made by managely_ai/links.py). A page of this site
+   is a chip with its own name that opens here; an address elsewhere names its
+   host and opens in a new tab.
+   ========================================================================== */
+.ghx-link-page,
+.ghx-link-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block: 4px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+.ghx-link-page {
+    border: 1px solid #d5e1fb;
+    background: #f3f7ff;
+    color: #1d4ed8;
+}
+
+.ghx-link-page:hover {
+    border-color: #bfd0f5;
+    background: #e7efff;
+}
+
+.ghx-link-page svg {
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+}
+
+.ghx-link-page .ghx-link-go {
+    opacity: .7;
+}
+
+/* Forward points the way the text runs. */
+.ghx-link-page:dir(rtl) .ghx-link-go,
+:lang(ar) .ghx-link-page .ghx-link-go {
+    transform: scaleX(-1);
+}
+
+.ghx-link-out {
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: var(--ink, #0b1120);
+}
+
+.ghx-link-out:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.ghx-link-out small {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.ghx-link-out svg {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    color: #64748b;
+}
+
+.ghx-link-page:focus-visible,
+.ghx-link-out:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 2px;
+}
+
+/* The large card carries it a size up. */
+.ghx-dock:not(.is-small) .ghx-ai {
+    bottom: -11px;
+    block-size: 25px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ghx-dock .ghx-ai {
+        animation: none;
+    }
+}

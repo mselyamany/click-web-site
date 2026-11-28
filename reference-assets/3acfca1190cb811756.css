@@ -1,0 +1,1027 @@
+/* ══════════════════════════════════════
+   CONTACT ANIMATIONS
+══════════════════════════════════════ */
+@keyframes ct-rise {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ct-success-pop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    65% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes ct-check-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes ct-x-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes ct-pulse-ring {
+    0% {
+        transform: scale(0.85);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.18);
+        opacity: 0.12;
+    }
+
+    100% {
+        transform: scale(0.85);
+        opacity: 0.6;
+    }
+}
+
+@keyframes ct-dot-pop {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--dx), var(--dy)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ══════════════════════════════════════
+   ROOT TOKENS
+══════════════════════════════════════ */
+.pg-contact {
+    color: var(--ink2);
+    line-height: 1.6;
+}
+
+:where(.pg-contact) a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.pg-contact img {
+    max-width: 100%;
+    display: block;
+}
+
+.ct-mx {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.ct-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 24px 72px;
+    text-align: center;
+}
+
+.ct-hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 50% -5%, rgba(var(--blue-rgb), .08), transparent 68%);
+}
+
+.ct-hero .ct-mx {
+    position: relative;
+    z-index: 2;
+}
+
+.ct-h1 {
+    font-weight: 800;
+    color: var(--ink);
+    line-height: var(--lh-head, 1.1);
+    letter-spacing: calc(-2px * var(--track));
+    margin-bottom: 18px;
+}
+
+.ct-h1 em {
+    color: var(--blue);
+    font-style: normal;
+}
+
+.ct-hero-sub {
+    font-weight: 600;
+    color: var(--slate);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.75;
+}
+
+/* ══════════════════════════════════════
+   MAIN SECTION
+══════════════════════════════════════ */
+.ct-main {
+    padding: 64px 0px 80px;
+}
+
+.ct-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    /* One step between every card on the page: 16px, the same as the cards
+       stacked in each column (.ct-card margin) and the two WhatsApp cards. */
+    gap: 16px;
+    align-items: start;
+}
+
+.ct-card {
+    background: var(--white);
+    border: 1px solid var(--mist);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    margin-bottom: 16px;
+    animation: ct-rise .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.ct-card:last-child {
+    margin-bottom: 0;
+}
+
+/* ══════════════════════════════════════
+   FORM CARD
+══════════════════════════════════════ */
+.ct-form-card {
+    padding: 0;
+}
+
+.ct-card-head {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 28px 28px 0;
+}
+
+.ct-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--blue-l);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ct-card-head .ct-card-title {
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 3px;
+}
+
+.ct-card-sub {
+    font-weight: 700;
+    color: var(--slate);
+    margin: 0;
+}
+
+.ct-field {
+    padding: 0 28px;
+    margin-top: 20px;
+}
+
+.ct-label {
+    display: block;
+    font-weight: 600;
+    color: var(--ink2);
+    margin-bottom: 6px;
+}
+
+.ct-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    border-radius: 12px;
+    color: var(--ink);
+    transition: .2s;
+    outline: none;
+    resize: none;
+}
+
+.ct-input::placeholder {
+    color: var(--silver);
+}
+
+.ct-input:focus {
+    border-color: var(--blue);
+    background: var(--white);
+    box-shadow: var(--ring);
+}
+
+.ct-textarea {
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+.ct-submit-btn {
+    margin: 20px 28px 28px;
+    width: calc(100% - 56px);
+}
+
+/* ══════════════════════════════════════
+   SUCCESS STATE
+══════════════════════════════════════ */
+.ct-success-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 52px 32px 44px;
+    min-height: 360px;
+    justify-content: center;
+}
+
+.ct-success-state.ct-visible {
+    display: flex;
+    animation: ct-rise .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.ct-success-icon-wrap {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 26px;
+}
+
+.ct-success-ring {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(5, 150, 105, .25);
+    animation: ct-pulse-ring 2.4s ease-in-out infinite;
+}
+
+.ct-success-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sh-ok);
+    animation: ct-success-pop .5s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+
+.ct-success-circle svg {
+    width: 36px;
+    height: 36px;
+}
+
+.ct-check-path {
+    animation: ct-check-draw .45s ease .38s forwards;
+}
+
+.ct-success-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ct-success-dots span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    animation: ct-dot-pop .6s ease .5s both;
+}
+
+.ct-success-dots span:nth-child(1) {
+    background: var(--amber);
+    --dx: -38px;
+    --dy: -28px;
+}
+
+.ct-success-dots span:nth-child(2) {
+    background: var(--blue);
+    --dx: 36px;
+    --dy: -32px;
+}
+
+.ct-success-dots span:nth-child(3) {
+    background: var(--green);
+    --dx: -40px;
+    --dy: 26px;
+}
+
+.ct-success-dots span:nth-child(4) {
+    background: var(--purple);
+    --dx: 38px;
+    --dy: 24px;
+}
+
+.ct-success-dots span:nth-child(5) {
+    background: var(--purple);
+    --dx: 0px;
+    --dy: -44px;
+}
+
+.ct-success-title {
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: calc(-.5px * var(--track));
+    margin: 0 0 10px;
+}
+
+.ct-success-msg {
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.75;
+    margin: 0 0 24px;
+    max-width: 300px;
+}
+
+.ct-success-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green-l);
+    border: 1px solid rgba(5, 150, 105, .18);
+    color: var(--green);
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+}
+
+.ct-success-reset {
+    background: none;
+    border: 1px solid var(--mist);
+    color: var(--slate);
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ct-success-reset:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-l);
+}
+
+/* ══════════════════════════════════════
+   ERROR STATE
+══════════════════════════════════════ */
+.ct-error-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 52px 32px 44px;
+    min-height: 360px;
+    justify-content: center;
+}
+
+.ct-error-state.ct-visible {
+    display: flex;
+    animation: ct-rise .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.ct-error-icon-wrap {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 26px;
+}
+
+.ct-error-ring {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 2px solid rgba(220, 38, 38, .22);
+    animation: ct-pulse-ring 2.4s ease-in-out infinite;
+}
+
+.ct-error-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sh-bad);
+    animation: ct-success-pop .5s cubic-bezier(.22, 1, .36, 1) .08s both;
+}
+
+.ct-error-circle svg {
+    width: 36px;
+    height: 36px;
+}
+
+.ct-x-path {
+    animation: ct-x-draw .4s ease .38s forwards;
+}
+
+.ct-error-title {
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: calc(-.5px * var(--track));
+    margin: 0 0 10px;
+}
+
+.ct-error-msg {
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.75;
+    margin: 0 0 24px;
+    max-width: 300px;
+}
+
+.ct-error-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--red-l);
+    border: 1px solid rgba(220, 38, 38, .16);
+    color: var(--red);
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+}
+
+.ct-error-reset {
+    background: none;
+    border: 1px solid var(--mist);
+    color: var(--slate);
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ct-error-reset:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-l);
+}
+
+/* ══════════════════════════════════════
+   SOCIAL CARD
+══════════════════════════════════════ */
+.ct-social-card {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.ct-social-left {
+    flex-shrink: 0;
+}
+
+.ct-social-label {
+    font-weight: 400;
+    color: var(--ink2);
+    margin: 0 0 2px;
+}
+
+.ct-social-sub {
+    font-weight: 600;
+    color: var(--silver);
+    margin: 0;
+    font-weight: 400;
+}
+
+.ct-socials {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ct-social {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition: .22s;
+    flex-shrink: 0;
+}
+
+.ct-social:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: var(--sh-dark);
+}
+
+.ct-social--linkedin {
+    background: #0a66c2;
+}
+
+.ct-social--facebook {
+    background: #1877f2;
+}
+
+.ct-social--twitter {
+    background: #000;
+}
+
+.ct-social--youtube {
+    background: var(--red);
+}
+
+/* ══════════════════════════════════════
+   WHATSAPP SPLIT
+══════════════════════════════════════ */
+.ct-wa-split {
+    display: grid;
+    /* Side by side while each card has 200px; under each other when the
+       column is narrower (a tablet's half column, a small laptop) - never
+       squeezed until the number and the names are cut. */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.ct-wa-half {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+    border-radius: var(--r-xl);
+    background: var(--snow);
+    border: 1px solid var(--mist);
+    text-decoration: none;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+}
+
+.ct-wa-half::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .25s;
+}
+
+.ct-wa-half--sales {
+    background: linear-gradient(140deg, var(--white), var(--green-l));
+}
+
+.ct-wa-half--sales::before {
+    background: linear-gradient(140deg, var(--green-xl), var(--green-xl));
+}
+
+.ct-wa-half--mgmt {
+    background: linear-gradient(140deg, var(--white), var(--green-l));
+}
+
+.ct-wa-half--mgmt::before {
+    background: linear-gradient(140deg, var(--green-xl), var(--green-xl));
+}
+
+/* The two WhatsApp doors, one shape: a face (Ghaith's spark, or WhatsApp's
+   mark), a name with one line under it, the number, what tapping does.
+   Ghaith's says it is an AI without shouting - a thin border in his colours,
+   an «AI» tag. Light like the rest of the page. */
+.ct-wa-half--ai,
+.ct-wa-half--mgmt { background: #fff; border: 1px solid #e2e8f0; }
+.ct-wa-half--ai::before, .ct-wa-half--mgmt::before { display: none; }
+.ct-wa-half--ai {
+    border-color: transparent;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(135deg, #6366f1, #22d3ee 55%, #22c55e) border-box;
+    box-shadow: none;
+}
+.ct-wa-half--ai:hover { box-shadow: none; }
+.ctg-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ctg-av {
+    position: relative; width: 42px; height: 42px; border-radius: 13px; flex: none;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #22d3ee);
+}
+.ctg-av svg { width: 21px; height: 21px; }
+/* Ghaith: WhatsApp's bubble with the AI spark where the handset would be -
+   one sign for «the AI, on WhatsApp». The bubble stays still; the spark
+   breathes and its small star blinks. */
+.ctg-av .ctg-wai { width: 26px; height: 26px; overflow: visible; }
+.ctg-wai-s { transform-origin: 11.6px 11.8px; animation: ctg-wai 3.2s ease-in-out infinite; }
+.ctg-wai-s path:last-child { animation: ctg-wai-blink 3.2s ease-in-out infinite; }
+@keyframes ctg-wai { 50% { transform: scale(.82) rotate(12deg); } }
+@keyframes ctg-wai-blink { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+.ctg-b {
+    position: absolute; bottom: -4px; inset-inline-start: -4px; width: 18px; height: 18px; border-radius: 50%;
+    display: grid; place-items: center; background: #22c55e; border: 2px solid #fff; color: #fff; font-size: 10px;
+}
+.ctg-av--wa { background: #22c55e; }
+.ctg-av--wa i { font-size: 20px; }
+.ctg-n { display: flex; flex-direction: column; line-height: 1.3; text-align: start; min-width: 0; }
+.ctg-n b { display: flex; align-items: center; gap: 7px; font-size: 1.02rem; font-weight: 800; color: #0f172a; }
+.ctg-n b em { font-style: normal; direction: ltr; font-size: .62rem; font-weight: 800; color: #4f46e5; background: #eef2ff; border-radius: 6px; padding: 2px 6px; }
+.ctg-n small { margin-top: 2px; font-size: .78rem; font-weight: 600; color: #64748b; }
+.ctg-num { position: relative; z-index: 1; margin-bottom: 12px; font-size: 1.02rem; font-weight: 800; color: #0f172a; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+.ctg-cta { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-top: auto; font-size: .95rem; font-weight: 800; color: #4f46e5; }
+.ctg-cta--wa { color: #16a34a; }
+/* The two cards read as one row: the same rows at the same heights (subgrid),
+   so a subtitle that wraps in one card never pushes its number below the
+   other's; one 16px step between the parts, 20px around them. Side by side
+   only - on a phone the cards stack and keep their own layout. */
+@media (min-width: 601px) {
+    .ct-wa-split { grid-template-rows: auto auto auto; }
+    .ct-wa-split > .ct-wa-half { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+    /* Each part as wide as its content, at the start: a grid stretches them,
+       and the number (dir=ltr) then sat at the LEFT of an Arabic card. */
+    .ct-wa-split > .ct-wa-half > * { justify-self: start; }
+    .ct-wa-split .ctg-top { margin-bottom: 16px; align-self: center; }
+    .ct-wa-split .ctg-num { margin: 0 0 16px; }
+    .ct-wa-split .ctg-cta { align-self: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ctg-wai-s, .ctg-wai-s path { animation: none; }
+}
+
+.ct-wa-half:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sh-ok);
+}
+
+.ct-wa-half:hover::before {
+    opacity: 1;
+}
+
+.ct-wa-half-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--wa);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+.ct-wa-half-role {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: calc(1.2px * var(--track));
+    color: var(--wa-d);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 4px;
+}
+
+.ct-wa-half-num {
+    font-weight: 700;
+    color: var(--ink2);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    word-break: break-all;
+}
+
+.ct-wa-half-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--wa-d);
+    position: relative;
+    z-index: 1;
+    transition: gap .2s;
+}
+
+.ct-wa-half:hover .ct-wa-half-cta {
+    gap: 8px;
+}
+
+/* ══════════════════════════════════════
+   INFO CARDS
+══════════════════════════════════════ */
+.ct-info-card {
+    padding: 22px;
+}
+
+.ct-info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.ct-info-icon--blue {
+    background: var(--blue-l);
+    color: var(--blue);
+}
+
+.ct-info-icon--green {
+    background: var(--green-l);
+    color: var(--green);
+}
+
+.ct-info-icon--slate {
+    background: var(--snow);
+    color: var(--slate);
+    border: 1px solid var(--mist);
+}
+
+.ct-card .ct-info-title {
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 6px;
+}
+
+.ct-info-text {
+    font-weight: 600;
+    color: var(--slate);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ══════════════════════════════════════
+   BROWSING INFO CARD
+══════════════════════════════════════ */
+.ct-browse-card {
+    padding: 22px;
+}
+
+.ct-browse-table {
+    display: flex;
+    flex-direction: column;
+    margin-top: 4px;
+}
+
+.ct-browse-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--mist);
+    gap: 12px;
+}
+
+.ct-browse-row:last-child {
+    border-bottom: none;
+}
+
+.ct-browse-key {
+    font-weight: 600;
+    color: var(--slate);
+    flex-shrink: 0;
+    min-width: 80px;
+}
+
+.ct-browse-val {
+    font-weight: 700;
+    color: var(--ink);
+    text-align: end;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ct-browse-code {
+    font-weight: 700;
+    color: var(--silver);
+    font-weight: 700;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 900px) {
+    .ct-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-col-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .ct-card {
+        margin-bottom: 0;
+    }
+
+    .ct-wa-split {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .ct-hero {
+        padding: 56px 20px 48px;
+    }
+
+    .ct-card-icon {
+        display: none;
+    }
+
+    .ct-h1 {
+        letter-spacing: calc(-1.5px * var(--track));
+    }
+
+    .ct-col-info {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-field {
+        padding: 0 20px;
+    }
+
+    .ct-submit-btn {
+        margin: 20px 20px 24px;
+        width: calc(100% - 40px);
+    }
+
+    .ct-card-head {
+        padding: 22px 20px 0;
+    }
+
+    .ct-wa-split {
+        grid-template-columns: 1fr;
+    }
+
+    .ct-wa-half {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-content: center;
+        column-gap: 14px;
+        padding: 16px;
+    }
+
+    .ct-wa-half-icon {
+        grid-row: 1 / span 2;
+        margin-bottom: 0;
+    }
+
+    .ct-wa-half-role {
+        margin-bottom: 2px;
+        line-height: 1.2;
+    }
+
+    .ct-wa-half-num {
+        margin-bottom: 0;
+        line-height: 1.2;
+    }
+
+    .ct-wa-half-cta {
+        display: none;
+    }
+
+    .ct-success-state {
+        padding: 40px 22px 36px;
+        min-height: 300px;
+    }
+
+    .ct-error-state {
+        padding: 40px 22px 36px;
+        min-height: 300px;
+    }
+
+    .ct-social-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* The form leaves upwards when it is sent, and comes back from below. The
+   script only switches these two classes. */
+#ct-form-inner {
+    transition: opacity .28s ease, transform .28s ease;
+}
+
+#ct-form-inner.is-leaving {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+#ct-form-inner.is-entering {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: none;
+}
+
+/* THE WHATSAPP CODE (contact.js, «THE WHATSAPP CODE»). With WhatsApp
+   mandatory, «Send» opens a code box under the number; the send button steps
+   aside while it is open (the sixth digit sends), and a proven number wears a
+   green field and «Verified». */
+.cv {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0 28px;
+    transition: grid-template-rows .35s cubic-bezier(.2, .8, .2, 1), margin .35s;
+}
+.cv.is-open { grid-template-rows: 1fr; margin-top: 10px; }
+.cv > div { overflow: hidden; }
+.cv-box { border: 1px solid #d1fae5; background: #f0fdf4; border-radius: 14px; padding: 14px 16px; }
+.cv-head { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #065f46; }
+.cv-head i { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #25d366; color: #fff; font-size: 16px; }
+.cv-head small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 500; color: #047857; opacity: .85; }
+.cv-num { unicode-bidi: isolate; }
+.cv-otp { display: flex; justify-content: center; gap: 8px; margin: 14px 0 10px; direction: ltr; }
+.cv-otp input {
+    width: 44px; height: 52px; padding: 0; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff;
+    text-align: center; font-size: 22px; font-weight: 700; color: #0f172a; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.cv-otp input:focus { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+.cv-otp input:disabled { opacity: .6; }
+.cv-otp.is-bad input { border-color: #f87171; animation: cv-shake .3s; }
+@keyframes cv-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.cv-err { margin: -2px 0 8px; text-align: center; font-size: 12.5px; font-weight: 600; color: #dc2626; }
+.cv-foot { display: flex; justify-content: space-between; font-size: 12.5px; color: #64748b; }
+.cv-foot a { font-weight: 600; color: #2563eb; text-decoration: none; cursor: pointer; }
+.cv-foot a[aria-disabled="true"] { color: #94a3b8; pointer-events: none; }
+.mph.is-verified { border-color: #86efac !important; background: #f0fdf4 !important; }
+.cv-badge { display: none; align-items: center; gap: 5px; margin-inline-start: auto; white-space: nowrap; font-size: 12px; font-weight: 700; color: #16a34a; }
+.mph.is-verified .cv-badge { display: inline-flex; }
+/* One check, not two: the field's own «valid» tick (phone-field.js, injected
+   after this sheet, same specificity) gives way to «Verified». */
+.mph.is-verified .mph-ok { display: none !important; }
+.ct-submit-btn { transition: opacity .25s, max-height .3s, margin .3s, padding .3s; max-height: 80px; }
+.ct-submit-btn.is-waiting {
+    max-height: 0; margin-block: 0 !important; padding-block: 0 !important;
+    overflow: hidden; opacity: 0; pointer-events: none;
+}
+@media (max-width: 600px) {
+    .cv { padding: 0 20px; }
+    .cv-otp { gap: 6px; }
+    .cv-otp input { width: 40px; height: 48px; font-size: 20px; }
+}
+
+/* THE PAGE'S GRID, ONE RULE PER WIDTH. 16px between every card everywhere.
+   Desktop: the form (and «Follow us») beside the WhatsApp cards, hours and
+   address; the two columns end on one line (the last card of each grows).
+   («Your connection info» is gone: it told a visitor nothing they needed.)
+   Tablet: the WhatsApp cards take a whole row, hours and address
+   share the next. Phone: one column, nothing wider than the screen. */
+@media (min-width: 901px) {
+    .ct-grid { align-items: stretch; }
+    .ct-col-form, .ct-col-info { display: flex; flex-direction: column; }
+    .ct-col-form > :last-child, .ct-col-info > :last-child { margin-bottom: 0; }
+    .ct-col-info > .ct-info-card:last-of-type, .ct-col-form > .ct-form-card { flex: 1; }
+}
+@media (max-width: 900px) {
+    .ct-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .ct-grid > * { min-width: 0; }
+    .ct-col-info > .ct-wa-split { grid-column: 1 / -1; }
+    .ct-col-form { display: flex; flex-direction: column; gap: 16px; }
+}
+@media (max-width: 600px) {
+    .ct-col-info { grid-template-columns: minmax(0, 1fr); }
+    .ct-wa-split { gap: 16px; }
+    .ct-wa-split > .ct-wa-half { display: flex; flex-direction: column; align-items: flex-start; padding: 18px; }
+    .ct-wa-split .ctg-top { margin-bottom: 14px; }
+    .ct-wa-split .ctg-num { margin: 0 0 14px; }
+}
+
+/* «This number is now linked to your account» on the success card. */
+.ct-linked { margin: 6px 0 0; font-size: .85rem; font-weight: 600; color: #0f766e; }

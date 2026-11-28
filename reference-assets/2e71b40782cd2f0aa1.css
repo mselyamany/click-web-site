@@ -1,0 +1,3 @@
+/* PAGE: delivery | uses shared .appx-* from globals; accent from design tokens */
+.pg-delivery { --app-accent: var(--blue); }
+
